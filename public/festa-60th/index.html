@@ -2244,6 +2244,7 @@
     <noscript><style>.keyvisual-opening-video { display: none !important; }</style></noscript>
     <link rel="stylesheet" href="../assets/css/festa60-home-compact.css?v=20261116-1">
     <link rel="stylesheet" href="../assets/css/festa60-shorts.css?v=20261116-1">
+    <link rel="stylesheet" href="../assets/css/festa60-faq-chat.css?v=20261212-1">
   </head>
   <body><div class="page">
       <header class="header">
@@ -2331,6 +2332,8 @@
                 <a href="./support/">参加費・寄付を見る</a>
                 <a href="#dance-tickets">ダンスチケットとは</a>
                 <a href="#sixty-year-film">60年の歩みをたどる</a>
+                <button class="festa-chat-launch" type="button" data-festa-chat-open hidden>FESTAに質問</button>
+                <a href="./faq/">よくある質問</a>
                 <a class="keyvisual-contact-link" href="https://tus-fantasista.pages.dev/contact/">お問い合わせ</a>
               </nav>
             </div>
@@ -2664,7 +2667,14 @@
                 <h2 id="home-guide-title">よくある質問・お問い合わせ</h2>
                 <p>申込・支払い・当日のご質問はFAQへ。その他は事務局へお問い合わせください。</p>
               </div>
+              <nav class="home-compact-links" aria-label="よくある質問の主な項目">
+                <a href="#overview">会場・アクセス</a>
+                <a href="./faq/#entry">参加対象・申込</a>
+                <a href="./faq/#day">当日の過ごし方・服装</a>
+                <a href="./faq/#payment">参加費・支払い</a>
+              </nav>
               <div class="cta-row footer-links" id="footer-cta">
+                <button class="btn btn--ghost" type="button" data-festa-chat-open hidden>FESTAに質問</button>
                 <a class="btn btn--primary" href="../festa60-register/">参加申込へ進む</a>
                 <a class="btn btn--ghost" href="./faq/">よくある質問</a>
                 <a class="btn btn--ghost" href="https://tus-fantasista.pages.dev/contact/">お問い合わせ</a>
@@ -2968,7 +2978,32 @@
         </div>
       </footer>
     </div>
+    <dialog id="festa-chat" class="festa-chat" aria-labelledby="festa-chat-title">
+      <header class="festa-chat__header">
+        <h2 id="festa-chat-title">FESTA ご案内</h2>
+        <form method="dialog">
+          <button class="festa-chat__close" type="submit" aria-label="質問を閉じる">×</button>
+        </form>
+      </header>
+      <div class="festa-chat__main">
+        <p class="festa-chat__lead">会場や申込、当日のことを質問できます。</p>
+        <div class="festa-chat__topics" role="group" aria-label="よくある質問">
+          <button type="button" data-festa-chat-question="会場とアクセスを教えて">会場・アクセス</button>
+          <button type="button" data-festa-chat-question="参加申込と締切を教えて">申込・締切</button>
+          <button type="button" data-festa-chat-question="当日の服装は？">当日の服装</button>
+          <button type="button" data-festa-chat-question="踊らなくても参加できる？">踊らなくても参加？</button>
+        </div>
+        <div class="festa-chat__messages" role="log" aria-label="案内のやり取り" aria-live="polite"></div>
+      </div>
+      <form class="festa-chat__form">
+        <label class="sr-only" for="festa-chat-question">FESTAへの質問</label>
+        <input id="festa-chat-question" name="question" type="text" maxlength="180" autocomplete="off" placeholder="例：懇親会は何階ですか？" aria-describedby="festa-chat-privacy" required>
+        <button class="festa-chat__send" type="submit">送信</button>
+        <p id="festa-chat-privacy">質問によってOpenAIで案内先を選びます。氏名・連絡先・受付番号は入力しないでください。<a href="./faq/">公式FAQ</a></p>
+      </form>
+    </dialog>
     <script src="../assets/js/site.js?v=20261002-1" defer=""></script>
+    <script type="module" src="../assets/js/festa60-faq-chat-ui.js?v=20261212-1"></script>
     <script src="../assets/js/photo-library.js?v=20260809-3" defer=""></script>
     <script src="../assets/js/festa60-film-hero.js?v=20260830-5" defer=""></script>
     <script src="../assets/js/festa60-keyvisual-opening.js?v=20261126-3" defer=""></script>

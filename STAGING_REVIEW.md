@@ -48,6 +48,10 @@ npx wrangler pages deploy public \
   --config wrangler.staging.jsonc
 ```
 
+## 公開FAQチャットの確認
+
+公開FAQは標準設定で動作します。OpenAIによる質問の振り分けも試す場合は、ステージング専用の暗号化シークレット `FESTA60_CHAT_OPENAI_API_KEY` と、申込用D1と別の専用データベースを `FESTA60_CHAT_QUOTA` に割り当てます。この専用データベースだけに `migrations/chat/20261212_add_festa60_chat_quota.sql` を適用します。公開案内の質問、個別の申込・入金の問い合わせ、空欄や長すぎる入力、OpenAI停止時の案内を確認してください。質問文や個人情報は利用枠テーブルへ保存せず、日本時間の日付別に呼出回数だけを記録します。
+
 ## 反映後の確認
 
 - トップ、60周年特設、申込、FAQ、問い合わせの対象ページが表示できる。
