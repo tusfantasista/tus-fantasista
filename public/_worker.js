@@ -1,3 +1,4 @@
+import { onRequestFaqChat } from "./festa60-faq-chat.js";
 import { handleContactRequest } from "./contact-api.js";
 import { enforceRateLimit, publicSummaryCacheKey } from "./cloudflare-protection.js";
 import { resolveEarlyCoupon, onRequestCoupon, onRequestAdminCoupons, onRequestAdminCouponBatch, reserveCoupon,
@@ -5514,6 +5515,9 @@ var fantasista_worker_default = {
       const rateLimited = await enforceRateLimit(request, env, "CONTACT_RATE_LIMITER", "contact");
       if (rateLimited) return rateLimited;
       return handleContactRequest(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/festa60/faq-chat") {
+      return onRequestFaqChat({ request, env });
     }
     return pages_template_worker_default.fetch(request, env, workerContext);
   }

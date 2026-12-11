@@ -14,6 +14,7 @@ const expectedApiRoutes = [
   "/api/festa60/applications",
   "/api/festa60/config",
   "/api/festa60/coupon",
+  "/api/festa60/faq-chat",
   "/api/festa60/page-events",
   "/api/festa60/public-summary",
   "/api/festa60/video-events",
@@ -43,6 +44,7 @@ const implementedApiRouteSet = new Set(
 if (worker.includes('pathname === "/api/contact"')) implementedApiRouteSet.add("/api/contact");
 // A configured splat covers literal child handlers too. Pages rejects a
 // redundant literal alongside that splat, even though the Worker routes differ.
+if (worker.includes('pathname === "/api/festa60/faq-chat"')) implementedApiRouteSet.add("/api/festa60/faq-chat");
 const implementedApiRoutes = [...implementedApiRouteSet].filter((route) =>
   ![...implementedApiRouteSet].some((pattern) => pattern.endsWith("/*") && pattern !== route && route.startsWith(pattern.slice(0, -1)))
 ).sort();
