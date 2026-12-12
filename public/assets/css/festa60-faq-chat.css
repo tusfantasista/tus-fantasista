@@ -1,17 +1,19 @@
 .festa-chat-launch {
-  border: 0;
-  border-radius: 3px;
-  padding: 0;
-  background: transparent;
-  color: #ffe29d;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  border-color: #be9b62;
+  background: #172235;
+  color: #fff1c9;
+  font-family: inherit;
   cursor: pointer;
 }
+.festa-chat-launch:hover { background: #24334c; }
 [data-festa-chat-open][hidden] { display: none; }
+@media (min-width: 901px) {
+  .keyvisual-cta:has(.festa-chat-launch:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .festa-chat {
   --chat-ink: #fff3d4;
   --chat-muted: #d4c7a9;
@@ -58,7 +60,7 @@
 .festa-chat__topics button { padding: 5px 10px; font-size: 0.8rem; }
 .festa-chat button:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--chat-gold); }
 .festa-chat button:disabled, .festa-chat button[aria-disabled="true"] { opacity: 0.65; cursor: wait; }
-.festa-chat-launch:focus-visible, .festa-chat :focus-visible { outline: 2px solid #f1cf81; outline-offset: 3px; }
+[data-festa-chat-open]:focus-visible, .festa-chat :focus-visible { outline: 2px solid #f1cf81; outline-offset: 3px; }
 .festa-chat__messages:not(:empty) { display: grid; gap: 10px; margin-top: 16px; }
 .festa-chat__message {
   min-width: 0;
