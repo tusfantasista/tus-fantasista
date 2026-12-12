@@ -14,6 +14,11 @@
       "binding": "DB",
       "database_name": "festa60_staging",
       "database_id": "b7b6640d-a39f-49fc-b8e1-f4d286129911"
+    },
+    {
+      "binding": "FESTA60_CHAT_QUOTA",
+      "database_name": "festa60_chat_quota_staging",
+      "database_id": "d6a23e48-b3d8-4cc5-a319-5a1f3bac5f8f"
     }
   ]
 }
