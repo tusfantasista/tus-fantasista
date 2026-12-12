@@ -29,7 +29,7 @@ const env = {
   get DB() { assert.fail("The application database must never be accessed"); },
 };
 let calls = [];
-let modelTopics = ["venue"];
+let modelAnswer = "会場をご案内します。[[venue.main]]";
 let failApi = false;
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (url, options) => {
@@ -38,9 +38,11 @@ globalThis.fetch = async (url, options) => {
   const body = JSON.parse(options.body);
   assert.equal(body.model, "gpt-6-luna");
   assert.equal(body.reasoning.effort, "none");
-  assert.equal(body.max_output_tokens, 80);
+  assert.equal(body.max_output_tokens, 220);
   assert.equal(body.store, false);
   assert.equal(body.text.format.strict, true);
+  assert.match(body.instructions, /会場|展示室/);
+  assert.match(body.instructions, /質問に含まれる数値や前提を根拠として使いません/);
   assert.equal(body.tools, undefined);
   calls.push(body.input);
   if (failApi) return new Response(null, { status: 503 });
@@ -48,7 +50,7 @@ globalThis.fetch = async (url, options) => {
     status: "completed",
     output: [{
       type: "message",
-      content: [{ type: "output_text", text: JSON.stringify({ topics: modelTopics }) }],
+      content: [{ type: "output_text", text: JSON.stringify({ answer: modelAnswer }) }],
     }],
   });
 };
@@ -70,16 +72,17 @@ async function textFor(question, options) {
 }
 
 try {
-  assert.match(await textFor("会場は何階？"), /台東館6階展示室/);
-  assert.match(await textFor("踊らなくても参加できますか？"), /参加できます/);
-  assert.match(await textFor("当日の服装は？"), /決まり次第/);
-  assert.match(await textFor("参加申込の締切はいつ？"), /2027年1月31日/);
-  assert.match(await textFor("開催はいつ？"), /2027年2月11日/);
-  assert.match(await textFor("開演と受付は何時ですか"), /14:00/);
-  const trial = await textFor("トライアルはどうやって申し込むの？");
+  const offline = { requestEnv: { FAQ_CHAT_RATE_LIMITER: env.FAQ_CHAT_RATE_LIMITER } };
+  assert.match(await textFor("会場は何階？", offline), /台東館6階展示室/);
+  assert.match(await textFor("踊らなくても参加できますか？", offline), /参加できます/);
+  assert.match(await textFor("当日の服装は？", offline), /決まり次第/);
+  assert.match(await textFor("参加申込の締切はいつ？", offline), /2027年1月31日/);
+  assert.match(await textFor("開催はいつ？", offline), /2027年2月11日/);
+  assert.match(await textFor("開演と受付は何時ですか", offline), /14:00/);
+  const trial = await textFor("トライアルはどうやって申し込むの？", offline);
   assert.match(trial, /トライアルの参加方法/);
   assert.doesNotMatch(trial, /参加申込ページ/);
-  const composite = await request("会場、申し込み、服装、踊らない人");
+  const composite = await request("会場、申し込み、服装、踊らない人", offline);
   assert.equal((await composite.json()).answers.length, 4);
   for (const query of [
     "連絡先はprohibited@example.comです", "０９０－１２３４－５６７８", "氏名：仮名",
@@ -110,14 +113,33 @@ try {
   assert.match(await textFor(ambiguous), /台東館6階展示室/);
   assert.equal(calls.length, 1);
 
+  const reception = "懇親会は何時で、何階ですか？";
+  modelAnswer = "懇親会にいらっしゃる方へのご案内です。[[venue.reception]][[time.reception]]";
+  const receptionResult = await (await request(reception)).json();
+  assert.match(receptionResult.answers[0].answer, /^懇親会にいらっしゃる方へのご案内です。.*9階.*18:00〜20:00を予定しています。$/);
+  assert.doesNotMatch(receptionResult.answers[0].answer, /6階|14:00|17:30/);
+  assert.equal(receptionResult.answers[0].links.length, 2);
+  modelAnswer = "見るだけのご参加も歓迎です。[[watch.activities]]";
+  assert.match(await textFor("踊らなくても参加できますか？"), /^見るだけのご参加も歓迎です。/);
+  assert.deepEqual(calls.slice(-2), [reception.normalize("NFKC"), "踊らなくても参加できますか?"]);
+
+  modelAnswer = "懇親会は17:30からです。[[time.reception]]";
+  assert.doesNotMatch(await textFor("懇親会は何時に始まりますか？"), /懇親会は17:30からです/);
+  modelAnswer = "正装が必須です。[[clothing.clothes]]";
+  const clothing = await textFor("当日の服装は？");
+  assert.match(clothing, /決まり次第/);
+  assert.doesNotMatch(clothing, /必須/);
+  modelAnswer = "こちらの申込をご覧ください。https://other.example/ [[registration.deadline]]";
+  assert.doesNotMatch(await textFor("申込締切はいつ？"), /other\.example/);
+
   failApi = true;
   assert.match(await textFor(ambiguous), /公開案内の中では確認できません/);
   failApi = false;
-  modelTopics = ["javascript:alert(1)"];
+  modelAnswer = "[[imaginary.url]]";
   assert.match(await textFor(ambiguous), /公開案内の中では確認できません/);
-  modelTopics = ["venue", "registration", "watch"];
+  modelAnswer = "";
   assert.match(await textFor(ambiguous), /公開案内の中では確認できません/);
-  modelTopics = ["venue"];
+  modelAnswer = "こちらが会場です。[[venue.main]]";
   const before = calls.length;
   db.exec("UPDATE festa60_chat_quota SET request_count = 118");
   const concurrent = await Promise.all(Array.from({ length: 16 }, () => textFor(ambiguous)));
