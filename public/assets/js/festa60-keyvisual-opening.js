@@ -30,6 +30,38 @@
 
   video.muted = true;
 
+  // Once the final image is still, hand its colour to the original WebP already beneath it.
+  function blendToArtwork(mediaTime) {
+    if (!Number.isFinite(video.duration)) return;
+    const elapsed = mediaTime - (video.duration - 1.125);
+    if (elapsed < 0) {
+      if (stage.hasAttribute("data-film-handoff")) {
+        stage.removeAttribute("data-film-handoff");
+        stage.style.removeProperty("--opening-video-opacity");
+      }
+      return;
+    }
+    const t = Math.min(1, elapsed / 0.8);
+    stage.setAttribute("data-film-handoff", "");
+    stage.style.setProperty("--opening-video-opacity", String(1 - t * t * (3 - 2 * t)));
+  }
+
+  if ("requestVideoFrameCallback" in video) {
+    let frameId = 0;
+    function trackFilmFrame() {
+      if (frameId) return;
+      frameId = video.requestVideoFrameCallback((_, frame) => {
+        frameId = 0;
+        blendToArtwork(frame.mediaTime);
+        if (!video.paused && !video.ended) trackFilmFrame();
+      });
+    }
+    video.addEventListener("playing", trackFilmFrame);
+  } else {
+    video.addEventListener("timeupdate", () => blendToArtwork(video.currentTime));
+  }
+  video.addEventListener("seeked", () => blendToArtwork(video.currentTime));
+
   function syncPlayback() {
     const blocked = reducedMotion.matches || connection?.saveData || unavailable;
     stage.dataset.openingView = !blocked && preview ? "intro" : "poster";
