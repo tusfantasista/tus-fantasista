@@ -17,6 +17,7 @@
     "/api/festa60/applications",
     "/api/festa60/config",
     "/api/festa60/public-summary",
+    "/api/festa60/voice-session",
     "/api/stripe/webhook"
   ],
   "exclude": []

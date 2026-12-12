@@ -2122,6 +2122,7 @@
     <link rel="stylesheet" href="../assets/css/enhancements.css?v=20260718-2">
     <link rel="stylesheet" href="../assets/css/photo-library.css">
     <link rel="stylesheet" href="../assets/css/festa60-film-hero.css?v=20260830-11">
+    <link rel="stylesheet" href="../assets/css/festa60-voice.css">
   </head>
   <body><div class="page">
       <header class="header">
@@ -2808,6 +2809,22 @@
               <p>質問を4つのカテゴリに整理しました。詳しい回答はFAQページで確認できます。</p>
             </div>
 
+            <section class="festa-voice" data-festa-voice aria-labelledby="festa-voice-title" hidden>
+              <div class="festa-voice__intro">
+                <h3 id="festa-voice-title">日本語で音声相談</h3>
+                <p>「会場はどこですか？」など、FESTAについて声で質問できます。AIが公式案内をもとにお答えします。</p>
+              </div>
+              <div class="festa-voice__controls">
+                <p id="festa-voice-notice" class="festa-voice__notice">運営向け試用です。音声はGoogleに送信され、サービス改善に利用されることがあります。氏名・連絡先・受付番号は話さないでください。</p>
+                <label class="festa-voice__consent"><input type="checkbox" data-voice-consent aria-describedby="festa-voice-notice"><span>18歳以上で、音声の取り扱いを確認しました</span></label>
+                <p class="festa-voice__status" data-voice-status role="status">確認後、音声相談を開始できます。</p>
+                <div class="festa-voice__actions">
+                  <button type="button" data-voice-start disabled>音声相談を始める</button>
+                  <button type="button" data-voice-stop disabled>終了する</button>
+                </div>
+              </div>
+            </section>
+
             <div class="story-grid">
               <article class="story-card"><h3>参加・申込</h3><p>参加対象、同伴者、申込後の変更など。</p><a class="btn btn--ghost" href="./faq/#entry">参加・申込のFAQを見る</a></article>
               <article class="story-card"><h3>当日の過ごし方</h3><p>服装、ダンスタイム、トライアルなど。</p><a class="btn btn--ghost" href="./faq/#day">当日のFAQを見る</a></article>
@@ -2943,6 +2960,7 @@
     <script src="../assets/js/photo-library.js?v=20260809-3" defer=""></script>
     <script src="../assets/js/festa60-film-hero.js?v=20260830-5" defer=""></script>
     <script type="module" src="../assets/js/festa60-public-summary.js?v=20260810-3"></script>
+    <script type="module" src="../assets/js/festa60-voice.js"></script>
 
 
 

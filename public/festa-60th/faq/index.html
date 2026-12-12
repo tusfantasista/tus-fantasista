@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Oswald:wght@500;600;700&display=optional" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/festa60-pages.css?v=20260811-6">
     <link rel="stylesheet" href="../../assets/css/festa60-navigation.css?v=20260810-1">
+    <link rel="stylesheet" href="../../assets/css/festa60-voice.css">
   </head>
   <body>
     <header class="header"><div class="wrap header__inner">
@@ -28,7 +29,24 @@
     </div></header>
     <main>
       <section class="subpage-hero"><div class="wrap subpage-hero__inner"><p class="eyebrow">Frequently Asked Questions</p><h1>よくある質問</h1><p class="subpage-hero__lead">知りたい内容をカテゴリから選んでください。決定前の情報は、公開予定もあわせてお知らせします。</p></div></section>
-      <section class="festa-band festa-band--soft"><div class="wrap"><nav class="faq-jump" aria-label="FAQカテゴリ"><a href="#entry">参加・申込</a><a href="#day">当日の過ごし方</a><a href="#payment">参加費・支払い</a><a href="#support">寄付・返礼・協賛</a></nav></div></section>
+      <section class="festa-band festa-band--soft"><div class="wrap">
+        <section class="festa-voice" data-festa-voice aria-labelledby="festa-voice-title" hidden>
+          <div class="festa-voice__intro">
+            <h2 id="festa-voice-title">日本語で音声相談</h2>
+            <p>「会場はどこですか？」など、FESTAについて声で質問できます。AIが公式案内をもとにお答えします。</p>
+          </div>
+          <div class="festa-voice__controls">
+            <p id="festa-voice-notice" class="festa-voice__notice">運営向け試用です。音声はGoogleに送信され、サービス改善に利用されることがあります。氏名・連絡先・受付番号は話さないでください。</p>
+            <label class="festa-voice__consent"><input type="checkbox" data-voice-consent aria-describedby="festa-voice-notice"><span>18歳以上で、音声の取り扱いを確認しました</span></label>
+            <p class="festa-voice__status" data-voice-status role="status">確認後、音声相談を開始できます。</p>
+            <div class="festa-voice__actions">
+              <button type="button" data-voice-start disabled>音声相談を始める</button>
+              <button type="button" data-voice-stop disabled>終了する</button>
+            </div>
+          </div>
+        </section>
+        <nav class="faq-jump" aria-label="FAQカテゴリ"><a href="#entry">参加・申込</a><a href="#day">当日の過ごし方</a><a href="#payment">参加費・支払い</a><a href="#support">寄付・返礼・協賛</a></nav>
+      </div></section>
       <section class="festa-band"><div class="wrap">
         <details id="entry" class="faq-group"><summary class="faq-group__summary"><span>参加・申込</span><small>5件の質問</small></summary><div class="faq-list">
           <details><summary>誰が参加できますか</summary><p>東京理科大学舞踏研究部のOBOG、現役生、舞踏研究部やFANTASISTA会に関わりのある方を対象としています。参加対象について迷う場合は事務局へお問い合わせください。</p></details>
@@ -83,5 +101,6 @@
     </main>
     <footer class="subpage-footer"><div class="wrap subpage-footer__inner"><a class="subpage-footer__main-link" href="https://tus-fantasista.pages.dev/">FANTASISTA会公式サイトへ</a><nav class="subpage-footer__links" aria-label="申込条件・法令・プライバシー"><a href="../terms/">FESTA参加申込条件</a><a href="../legal/">特定商取引法に基づく表記</a><a href="../privacy/">プライバシーポリシー</a><a href="https://tus-fantasista.pages.dev/terms/">サイト利用条件</a></nav><span>© All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</span></div></footer>
     <script src="../../assets/js/site.js?v=20260811-2" defer></script>
+    <script type="module" src="../../assets/js/festa60-voice.js"></script>
   </body>
 </html>

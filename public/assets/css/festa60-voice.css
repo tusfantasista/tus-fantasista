@@ -1,0 +1,113 @@
+.festa-voice {
+  --voice-accent: #ffd21c;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(18px, 4vw, 44px);
+  align-items: start;
+  margin: 0 0 28px;
+  padding: clamp(20px, 4vw, 36px);
+  color: #fff4d0;
+  border: 1px solid #66541d;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #232012, #13110d 65%);
+}
+
+.festa-voice[hidden] {
+  display: none;
+}
+
+.festa-voice .festa-voice__intro :is(h2, h3) {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.3;
+}
+
+.festa-voice__intro p,
+.festa-voice__notice {
+  margin: 0;
+  color: #d3c7a8;
+  line-height: 1.65;
+}
+
+.festa-voice__notice { font-size: 0.86rem; }
+
+.festa-voice__consent {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.festa-voice__consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--voice-accent);
+}
+
+.festa-voice__status {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 9px 0 12px;
+  font-size: 0.9rem;
+}
+
+.festa-voice__status::before {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b5a789;
+  content: "";
+}
+
+.festa-voice[data-voice-state="connecting"] .festa-voice__status::before { background: var(--voice-accent); }
+.festa-voice:is([data-voice-state="live"], [data-voice-state="speaking"]) .festa-voice__status::before { background: #8be1ad; }
+.festa-voice[data-voice-state="error"] .festa-voice__status::before { background: #ffab99; }
+
+.festa-voice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.festa-voice__actions button {
+  min-height: 46px;
+  padding: 9px 16px;
+  color: #fff4d0;
+  border: 1px solid #85734a;
+  border-radius: 5px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.festa-voice__actions [data-voice-start]:not(:disabled) {
+  color: #171306;
+  border-color: var(--voice-accent);
+  background: var(--voice-accent);
+}
+
+.festa-voice__actions button:disabled {
+  color: #b5a789;
+  border-color: #51482f;
+  cursor: default;
+}
+
+.festa-voice :is(button, input):focus-visible {
+  outline: 2px solid var(--voice-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .festa-voice { grid-template-columns: minmax(0, 1fr); }
+}

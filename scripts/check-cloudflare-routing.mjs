@@ -10,6 +10,7 @@ const expectedApiRoutes = [
   "/api/festa60/applications",
   "/api/festa60/config",
   "/api/festa60/public-summary",
+  "/api/festa60/voice-session",
   "/api/stripe/webhook",
 ];
 const expectedProtectedRoutes = [
@@ -33,7 +34,9 @@ const implementedApiRouteSet = new Set(
   [...worker.matchAll(/routePath:\s*"(\/api\/[^"]+)"/g)]
     .map((match) => match[1].replace(/\/:[^/]+/g, "/*"))
 );
-if (worker.includes('pathname === "/api/contact"')) implementedApiRouteSet.add("/api/contact");
+for (const match of worker.matchAll(/pathname === "(\/api\/[^"]+)"/g)) {
+  implementedApiRouteSet.add(match[1]);
+}
 const implementedApiRoutes = [...implementedApiRouteSet].sort();
 const configuredApiRoutes = routes.include.filter((route) => route.startsWith("/api/")).sort();
 

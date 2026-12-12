@@ -66,3 +66,9 @@ npx wrangler pages deploy public \
 - レビュー対象コミットとレビューURLを管理者へ提示する。
 
 レビュー完了後も、管理者から明示的な本番許可が出るまで、`main`へのマージ、本番Pagesへのデプロイ、Stripe live設定、本番D1や本番メール設定の変更は行いません。
+
+## FESTAの音声相談を試用する場合
+
+1. Google AI Studioで請求を有効にしていない専用プロジェクトのキーを用意する。手元で試す場合は `.dev.vars` に、承認済みのレビュー環境で試す場合はCloudflareの暗号化シークレットに、`FESTA_VOICE_GEMINI_API_KEY` として設定する。
+2. 手元では `npx wrangler pages dev public --config wrangler.staging.jsonc` で起動し、`http://localhost:8788/festa-60th/faq/` を開く。Cloudflare上で試す場合は、成人の運営メンバーだけを許可するCloudflare Accessで対象のレビューホストを保護し、アプリの発行者URLを `FESTA_VOICE_ACCESS_ISSUER`、Application Audienceを `FESTA_VOICE_ACCESS_AUD` に設定する。
+3. トップとFAQで音声相談の表示を確認する。マイクを許可し、日本語で会場や申込締切を質問する。応答中に質問を続けられること、「終了する」でマイクが停止すること、未認証時はカードが表示されないことを確認する。無料枠での試用には公開FAQで回答できる質問を使い、個人情報は話さない。

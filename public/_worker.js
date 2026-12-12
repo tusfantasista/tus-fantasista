@@ -1,4 +1,5 @@
 import { handleContactRequest } from "./contact-api.js";
+import { handleFestaVoiceSession } from "./festa60-voice-api.js";
 import { enforceRateLimit, publicSummaryCacheKey } from "./cloudflare-protection.js";
 import {
   ABSENT_DONATION_TOTALS as SHARED_ABSENT_DONATION_TOTALS,
@@ -4734,7 +4735,9 @@ var cloneResponse = /* @__PURE__ */ __name((response) => (
 ), "cloneResponse");
 var fantasista_worker_default = {
   async fetch(request, env, workerContext) {
-    if (new URL(request.url).pathname === "/api/contact") {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/festa60/voice-session") return handleFestaVoiceSession(request, env);
+    if (pathname === "/api/contact") {
       const rateLimited = await enforceRateLimit(request, env, "CONTACT_RATE_LIMITER", "contact");
       if (rateLimited) return rateLimited;
       return handleContactRequest(request, env);
