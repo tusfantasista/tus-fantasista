@@ -41,7 +41,7 @@
   border-bottom: 1px solid var(--chat-line);
 }
 .festa-chat__header h2 { margin: 0; color: var(--chat-ink); font-size: 1.2rem; letter-spacing: 0.03em; }
-.festa-chat__close, .festa-chat__topics button, .festa-chat__send {
+.festa-chat__close, .festa-chat__topics button, .festa-chat__followups button, .festa-chat__send {
   min-height: 44px;
   border: 1px solid var(--chat-line);
   border-radius: 5px;
@@ -56,8 +56,8 @@
 .festa-chat__lead { margin: 0 0 12px; font-size: 0.95rem; }
 .festa-chat__topics { display: flex; flex-wrap: wrap; gap: 6px; }
 .festa-chat__topics button { padding: 5px 10px; font-size: 0.8rem; }
-.festa-chat button:hover:not(:disabled) { border-color: var(--chat-gold); }
-.festa-chat button:disabled { opacity: 0.65; cursor: wait; }
+.festa-chat button:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--chat-gold); }
+.festa-chat button:disabled, .festa-chat button[aria-disabled="true"] { opacity: 0.65; cursor: wait; }
 .festa-chat-launch:focus-visible, .festa-chat :focus-visible { outline: 2px solid #f1cf81; outline-offset: 3px; }
 .festa-chat__messages:not(:empty) { display: grid; gap: 10px; margin-top: 16px; }
 .festa-chat__message {
@@ -75,6 +75,29 @@
 .festa-chat__message p { margin: 0; }
 .festa-chat__message h3 { margin: 0 0 4px; font-size: 0.98rem; }
 .festa-chat__sources { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 7px; font-size: 0.86rem; }
+.festa-chat__followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #445069;
+}
+.festa-chat__followups .festa-chat__followups-label {
+  flex: 0 0 100%;
+  color: var(--chat-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.festa-chat__followups button {
+  max-width: 100%;
+  padding: 5px 10px;
+  color: var(--chat-gold);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
 .festa-chat a { color: var(--chat-gold); text-underline-offset: 3px; }
 .festa-chat__form {
   flex: none;
