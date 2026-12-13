@@ -1,7 +1,7 @@
 import { enforceRateLimit } from "./cloudflare-protection.js";
 import { generateRealtimeSpeech } from "./festa60-realtime-speech.js";
 
-const MODEL = "gpt-realtime-mini";
+const MODEL = "gpt-realtime-2.1-mini";
 const REVIEW_HOST = "fantasista-review-202605-staging.pages.dev";
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const estimateTool = {
