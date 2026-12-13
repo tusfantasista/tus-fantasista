@@ -19,11 +19,31 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
     answer.textContent = text;
     answer.hidden = false;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    const session = active;
+    if (!session) return;
+    clearTimeout(session.resumeMicTimer);
+    session.pendingSpeech = (session.pendingSpeech || 0) + 1;
+    session.stream?.getAudioTracks().forEach((track) => { track.enabled = false; });
+    show("live", "回答を読み上げています。読み上げ後にお話しください。");
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "ja-JP";
     const voice = speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("ja"));
     if (voice) utterance.voice = voice;
-    speechSynthesis.speak(utterance);
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      session.pendingSpeech--;
+      if (session.pendingSpeech || active !== session) return;
+      session.resumeMicTimer = setTimeout(() => {
+        if (active !== session || session.pendingSpeech) return;
+        session.stream?.getAudioTracks().forEach((track) => { track.enabled = true; });
+        show("live", "相談中です。日本語でお話しください。");
+      }, 500);
+    };
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    try { speechSynthesis.speak(utterance); } catch { finish(); }
   }
 
   function show(state, text) {
@@ -38,6 +58,7 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
     if (!session) return;
     active = null;
     clearTimeout(session.timer);
+    clearTimeout(session.resumeMicTimer);
     session.abort.abort();
     session.channel?.close();
     session.peer?.close();
@@ -52,9 +73,6 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
     if (active !== session) return;
     let event;
     try { event = JSON.parse(message.data); } catch { return; }
-    if (event.type === "input_audio_buffer.speech_started") {
-      window.speechSynthesis?.cancel();
-    }
     if (event.type === "error") {
       stop("音声相談でエラーが発生しました。もう一度お試しください。", "error");
       return;
@@ -88,12 +106,13 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
         estimate.hidden = false;
         speak(text);
         result = { ok: true, message: "計算結果を画面と音声で案内しました。金額は繰り返さないでください。" };
+      } else {
+        speak(result.error);
       }
       session.channel.send(JSON.stringify({ type: "conversation.item.create", item: {
         type: "function_call_output", call_id: call.call_id, output: JSON.stringify(result),
       } }));
     }
-    if (calls.length) session.channel.send(JSON.stringify({ type: "response.create" }));
   }
 
   async function start() {
