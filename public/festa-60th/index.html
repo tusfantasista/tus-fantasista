@@ -2245,6 +2245,7 @@
     <link rel="stylesheet" href="../assets/css/festa60-home-compact.css?v=20261116-1">
     <link rel="stylesheet" href="../assets/css/festa60-shorts.css?v=20261116-1">
     <link rel="stylesheet" href="../assets/css/festa60-faq-chat.css?v=20261212-1">
+  <link rel="stylesheet" href="../assets/css/festa60-voice.css">
   </head>
   <body><div class="page">
       <header class="header">
@@ -2667,6 +2668,13 @@
                 <h2 id="home-guide-title">よくある質問・お問い合わせ</h2>
                 <p>申込・支払い・当日のご質問はFAQへ。その他は事務局へお問い合わせください。</p>
               </div>
+              <section class="festa-voice" data-festa-voice aria-labelledby="festa-voice-title" hidden>
+  <div class="festa-voice__intro"><h2 id="festa-voice-title">日本語で音声相談</h2><p>FESTAについて声で相談できます。参加条件を伺い、参加費や申込をご案内します。</p></div>
+  <div class="festa-voice__controls"><p id="festa-voice-notice" class="festa-voice__notice">運営向け試用です。音声はOpenAIへ送信します。氏名・連絡先・受付番号・決済情報は話さないでください。<a href="./privacy/">プライバシーポリシー</a></p>
+  <label class="festa-voice__consent"><input type="checkbox" data-voice-consent aria-describedby="festa-voice-notice"><span>音声の取り扱いを確認しました</span></label>
+  <p class="festa-voice__status" data-voice-status role="status">内容を確認してから音声相談を開始してください。</p>
+  <div class="festa-voice__actions"><button type="button" data-voice-start disabled>音声相談を始める</button><button type="button" data-voice-stop disabled>終了する</button><a class="festa-voice__register" href="../festa60-register/">参加申込へ進む</a></div></div>
+</section>
               <nav class="home-compact-links" aria-label="よくある質問の主な項目">
                 <a href="#overview">会場・アクセス</a>
                 <a href="./faq/#entry">参加対象・申込</a>
@@ -3017,4 +3025,5 @@
 
 
 
-</body></html>
+<script type="module" src="../assets/js/festa60-voice.js"></script>
+  </body></html>

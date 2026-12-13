@@ -22,6 +22,7 @@
     "/api/festa60/config",
     "/api/festa60/coupon",
     "/api/festa60/faq-chat",
+    "/api/festa60/voice-session",
     "/api/festa60/page-events",
     "/api/festa60/public-summary",
     "/api/festa60/video-events",
