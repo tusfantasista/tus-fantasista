@@ -74,6 +74,13 @@ img { max-width: 100%; }
 .btn--ghost { background: transparent; color: var(--f60-cream); }
 .btn:hover, .btn:focus-visible { transform: translateY(-1px); outline: 3px solid rgba(255, 210, 28, 0.25); outline-offset: 2px; }
 
+.program-overview { margin: 0 0 2.5rem; padding: 1.5rem; border: 1px solid var(--f60-line); border-radius: 8px; background: #101c2d; }
+.program-overview h3 { margin: 0 0 .5rem; color: var(--f60-cream); }
+.program-overview p { margin: 0 0 1rem; color: var(--f60-muted); }
+.program-overview dl { margin: 0; }
+.program-overview dl div { display: grid; grid-template-columns: 5em 1fr; gap: 1rem; padding: .45rem 0; }
+.program-overview dt { color: var(--f60-gold); font-weight: 700; }
+.program-overview dd { margin: 0; color: var(--f60-cream); }
 .program-list { display: grid; gap: 0; border-top: 1px solid var(--f60-line); }
 .program-session + .program-session { margin-top: 54px; }
 .program-session__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 18px; }
