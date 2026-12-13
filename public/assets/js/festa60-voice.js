@@ -33,7 +33,7 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
       session.resumeMicTimer = setTimeout(() => {
         if (active !== session || session.pendingSpeech) return;
         session.stream?.getAudioTracks().forEach((track) => { track.enabled = true; });
-        show("live", "相談中です。日本語でお話しください。");
+        show("live", session.fallbackSpeech ? "AI音声を利用できないため、端末の音声で読み上げました。相談を続けられます。" : "相談中です。日本語でお話しください。");
       }, 500);
     };
     const play = async () => {
@@ -61,6 +61,7 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
         }
       } catch {
         if (active !== session || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+        session.fallbackSpeech = true;
         await new Promise((resolve) => {
           const utterance = new SpeechSynthesisUtterance(text);
           utterance.lang = "ja-JP";

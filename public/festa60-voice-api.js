@@ -1,4 +1,5 @@
 import { enforceRateLimit } from "./cloudflare-protection.js";
+import { generateRealtimeSpeech } from "./festa60-realtime-speech.js";
 
 const MODEL = "gpt-realtime-mini";
 const REVIEW_HOST = "fantasista-review-202605-staging.pages.dev";
@@ -92,14 +93,12 @@ export async function handleFestaVoiceSpeech(request, env) {
     if (body.length > 4096) return json({ error: "invalid_text" }, 400);
     const { text } = JSON.parse(body);
     if (typeof text !== "string" || !text.trim() || text.length > 500) return json({ error: "invalid_text" }, 400);
-    const response = await fetch("https://api.openai.com/v1/audio/speech", {
-      method: "POST", redirect: "manual", signal: AbortSignal.timeout(20_000),
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "marin", input: text,
-        instructions: "自然で聞き取りやすい日本語で、落ち着いた丁寧な接客の口調で、文章を省略せず正確に読み上げてください。", response_format: "mp3" }),
+    const response = await fetch("https://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini", {
+      headers: { Authorization: `Bearer ${apiKey}`, Upgrade: "websocket" }, signal: AbortSignal.timeout(10_000),
     });
-    if (!response.ok || !response.body) return json({ error: "voice_unavailable" }, 503);
-    return new Response(response.body, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+    if (!response.webSocket) return json({ error: "voice_unavailable" }, 503);
+    const audio = await generateRealtimeSpeech(response.webSocket, text);
+    return new Response(audio, { headers: { "Content-Type": "audio/wav", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   } catch { return json({ error: "voice_unavailable" }, 503); }
 }
 
