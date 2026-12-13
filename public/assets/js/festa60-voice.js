@@ -1,4 +1,5 @@
 import { calculateVoiceEstimate } from "./festa60-voice-pricing.js";
+import { guardVoiceReply } from "./festa60-voice-guard.js";
 
 const endpoint = "/api/festa60/voice-session";
 const reviewHost = ".fantasista-review-202605-staging.pages.dev";
@@ -10,7 +11,20 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
   const stopButton = root.querySelector("[data-voice-stop]");
   const status = root.querySelector("[data-voice-status]");
   const consent = root.querySelector("[data-voice-consent]");
+  const estimate = root.querySelector("[data-voice-estimate]");
+  const answer = root.querySelector("[data-voice-answer]");
   let active = null;
+
+  function speak(text) {
+    answer.textContent = text;
+    answer.hidden = false;
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "ja-JP";
+    const voice = speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("ja"));
+    if (voice) utterance.voice = voice;
+    speechSynthesis.speak(utterance);
+  }
 
   function show(state, text) {
     root.dataset.voiceState = state;
@@ -28,6 +42,7 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
     session.channel?.close();
     session.peer?.close();
     session.stream?.getTracks().forEach((track) => track.stop());
+    window.speechSynthesis?.cancel();
     session.audio?.pause();
     if (session.audio) session.audio.srcObject = null;
     show(state, message);
@@ -37,6 +52,9 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
     if (active !== session) return;
     let event;
     try { event = JSON.parse(message.data); } catch { return; }
+    if (event.type === "input_audio_buffer.speech_started") {
+      window.speechSynthesis?.cancel();
+    }
     if (event.type === "error") {
       stop("音声相談でエラーが発生しました。もう一度お試しください。", "error");
       return;
@@ -46,12 +64,31 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
       stop("音声相談の応答に失敗しました。もう一度お試しください。", "error");
       return;
     }
+    if (event.response?.status !== "completed") return;
     const calls = (event.response?.output || []).filter((item) => item.type === "function_call");
+    for (const item of event.response?.output || []) {
+      if (item.type !== "message") continue;
+      const text = (item.content || []).filter((part) => part.type === "output_text").map((part) => part.text).join(" ");
+      if (text) speak(guardVoiceReply(text));
+    }
     for (const call of calls) {
       let result = { error: "条件を確認できません。申込画面をご確認ください。" };
+      let args;
+      estimate.hidden = true;
       try {
-        if (call.name === "calculate_festa_fee") result = calculateVoiceEstimate(JSON.parse(call.arguments), session.pricing);
+        args = JSON.parse(call.arguments);
+        if (call.name === "calculate_festa_fee") result = calculateVoiceEstimate(args, session.pricing);
       } catch { /* Send a safe error instead of guessing a fee. */ }
+      if (Number.isSafeInteger(result.amount_jpy) && result.amount_jpy >= 0) {
+        const cohorts = { obog: "卒部11年目以上", obog_6_10: "卒部6〜10年目", obog_5_under: "卒部1〜5年目" };
+        const plans = { none: "通常参加", bronze: "ブロンズ", silver: "シルバー", gold: "ゴールド", platinum: "プラチナ" };
+        const detail = `${cohorts[args.cohort]}、${plans[args.plan]}、懇親会${args.reception === "attending" ? "参加" : "不参加"}、同伴者${args.companions.length}人`;
+        const text = `${detail}の場合、参加費は合計${result.amount_jpy.toLocaleString("ja-JP")}円です。申込画面でもご確認ください。`;
+        estimate.textContent = text;
+        estimate.hidden = false;
+        speak(text);
+        result = { ok: true, message: "計算結果を画面と音声で案内しました。金額は繰り返さないでください。" };
+      }
       session.channel.send(JSON.stringify({ type: "conversation.item.create", item: {
         type: "function_call_output", call_id: call.call_id, output: JSON.stringify(result),
       } }));
@@ -66,6 +103,8 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
       return;
     }
     const session = { abort: new AbortController() };
+    estimate.hidden = true;
+    answer.hidden = true;
     active = session;
     show("connecting", "マイクを準備しています。許可を求められた場合は、マイクを許可してください。");
     session.timer = setTimeout(() => stop("接続に時間がかかりました。もう一度お試しください。", "error"), 45000);
