@@ -18,17 +18,12 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
   function speak(text) {
     answer.textContent = text;
     answer.hidden = false;
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     const session = active;
     if (!session) return;
     clearTimeout(session.resumeMicTimer);
     session.pendingSpeech = (session.pendingSpeech || 0) + 1;
     session.stream?.getAudioTracks().forEach((track) => { track.enabled = false; });
     show("live", "回答を読み上げています。読み上げ後にお話しください。");
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ja-JP";
-    const voice = speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("ja"));
-    if (voice) utterance.voice = voice;
     let finished = false;
     const finish = () => {
       if (finished) return;
@@ -41,9 +36,44 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
         show("live", "相談中です。日本語でお話しください。");
       }, 500);
     };
-    utterance.onend = finish;
-    utterance.onerror = finish;
-    try { speechSynthesis.speak(utterance); } catch { finish(); }
+    const play = async () => {
+      if (active !== session) return;
+      try {
+        const response = await fetch("/api/festa60/voice-speech", { method: "POST", signal: session.abort.signal,
+          headers: { "content-type": "application/json", "X-Festa-Voice-Consent": "accepted" }, body: JSON.stringify({ text }) });
+        if (!response.ok) throw new Error("speech_unavailable");
+        const blob = await response.blob();
+        if (active !== session) return;
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        session.speechAudio = audio;
+        try {
+          await new Promise((resolve, reject) => {
+            session.cancelSpeech = resolve;
+            audio.onended = resolve;
+            audio.onerror = reject;
+            audio.play().catch(reject);
+          });
+        } finally {
+          URL.revokeObjectURL(url);
+          if (session.speechAudio === audio) session.speechAudio = null;
+          session.cancelSpeech = null;
+        }
+      } catch {
+        if (active !== session || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+        await new Promise((resolve) => {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "ja-JP";
+          const voice = speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("ja"));
+          if (voice) utterance.voice = voice;
+          utterance.onend = resolve;
+          utterance.onerror = resolve;
+          session.cancelSpeech = resolve;
+          try { speechSynthesis.speak(utterance); } catch { resolve(); }
+        });
+      }
+    };
+    session.speechQueue = (session.speechQueue || Promise.resolve()).then(play).finally(finish);
   }
 
   function show(state, text) {
@@ -63,6 +93,8 @@ for (const root of document.querySelectorAll("[data-festa-voice]")) {
     session.channel?.close();
     session.peer?.close();
     session.stream?.getTracks().forEach((track) => track.stop());
+    session.speechAudio?.pause();
+    session.cancelSpeech?.();
     window.speechSynthesis?.cancel();
     session.audio?.pause();
     if (session.audio) session.audio.srcObject = null;

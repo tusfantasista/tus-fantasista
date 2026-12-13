@@ -74,6 +74,35 @@ async function hasReviewAccess(request, env) {
   }
 }
 
+export async function handleFestaVoiceSpeech(request, env) {
+  const url = new URL(request.url);
+  const local = LOOPBACK.has(url.hostname);
+  const review = env.ENVIRONMENT === "staging" && url.protocol === "https:" && url.hostname.endsWith(`.${REVIEW_HOST}`);
+  if (env.ENVIRONMENT === "production" || (!local && !review)) return json({ error: "voice_unavailable" }, 404);
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+  if (review && !await hasReviewAccess(request, env)) return json({ error: "review_access_required" }, 401);
+  if (request.headers.get("Origin") !== url.origin || request.headers.get("X-Festa-Voice-Consent") !== "accepted") return json({ error: "voice_consent_required" }, 403);
+  const apiKey = typeof env.FESTA60_CHAT_OPENAI_API_KEY === "string" ? env.FESTA60_CHAT_OPENAI_API_KEY.trim() : "";
+  if (!apiKey) return json({ error: "voice_unavailable" }, 503);
+  const rateLimited = await enforceRateLimit(request, env, "FESTA_VOICE_SPEECH_RATE_LIMITER", "festa60-voice-speech");
+  if (rateLimited) return rateLimited;
+  try {
+    if (Number(request.headers.get("content-length")) > 4096) return json({ error: "invalid_text" }, 400);
+    const body = await request.text();
+    if (body.length > 4096) return json({ error: "invalid_text" }, 400);
+    const { text } = JSON.parse(body);
+    if (typeof text !== "string" || !text.trim() || text.length > 500) return json({ error: "invalid_text" }, 400);
+    const response = await fetch("https://api.openai.com/v1/audio/speech", {
+      method: "POST", redirect: "manual", signal: AbortSignal.timeout(20_000),
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "marin", input: text,
+        instructions: "自然で聞き取りやすい日本語で、落ち着いた丁寧な接客の口調で、文章を省略せず正確に読み上げてください。", response_format: "mp3" }),
+    });
+    if (!response.ok || !response.body) return json({ error: "voice_unavailable" }, 503);
+    return new Response(response.body, { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+  } catch { return json({ error: "voice_unavailable" }, 503); }
+}
+
 async function readPublicText(env, origin, path, selector) {
   const response = await env.ASSETS.fetch(new Request(new URL(path, origin)));
   if (!response.ok) throw new Error("public_source_unavailable");

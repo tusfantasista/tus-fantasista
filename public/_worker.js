@@ -1,5 +1,5 @@
 import { onRequestFaqChat } from "./festa60-faq-chat.js";
-import { handleFestaVoiceSession } from "./festa60-voice-api.js";
+import { handleFestaVoiceSession, handleFestaVoiceSpeech } from "./festa60-voice-api.js";
 import { handleContactRequest } from "./contact-api.js";
 import { enforceRateLimit, publicSummaryCacheKey } from "./cloudflare-protection.js";
 import { resolveEarlyCoupon, onRequestCoupon, onRequestAdminCoupons, onRequestAdminCouponBatch, reserveCoupon,
@@ -5762,6 +5762,9 @@ var fantasista_worker_default = {
     }
     if (new URL(request.url).pathname === "/api/festa60/voice-session") {
       return handleFestaVoiceSession(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/festa60/voice-speech") {
+      return handleFestaVoiceSpeech(request, env);
     }
     return pages_template_worker_default.fetch(request, env, workerContext);
   }
