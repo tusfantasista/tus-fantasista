@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>お問い合わせ | 東京理科大学舞踏研究部 OBOG会</title>
-    <meta name="description" content="FANTASISTA会へのお問い合わせ、60周年FESTA参加、写真・資料提供、協賛相談、近況・住所変更をメールで受け付けます。" />
+    <meta name="description" content="FANTASISTA会へのお問い合わせ、写真・資料提供、協賛相談、近況・住所変更をフォームとメールで受け付けます。" />
     <link rel="canonical" href="https://tus-fantasista.pages.dev/contact/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,8 +31,10 @@
       }
     </style>
     <!-- REVIEW_CONTACT_PREPUBLISH_STYLE_END -->
+    <link rel="stylesheet" href="../assets/css/fantasista.css?v=20261213" />
   </head>
-  <body><header class="site-header">
+  <body data-fantasista="contact"><a href="#main-content" class="skip-main">本文へ移動</a>
+    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../" aria-label="FANTASISTA ホームへ戻る">
           <img class="brand__logo" src="../assets/img/logo-wordmark-dark.png" alt="東京理科大学舞踏研究部" />
@@ -50,7 +52,8 @@
           <a href="../contact/" aria-current="page"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
-                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -71,14 +74,14 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="page-hero">
         <div class="page-hero__grid" aria-hidden="true"></div>
         <img class="page-hero__seal" src="../assets/img/university-seal.png" alt="" aria-hidden="true" />
         <div class="container page-hero__inner">
           <p class="page-hero__eyebrow"><span class="label-ja">お問い合わせ</span><span class="label-en">Contact</span></p>
           <h1 class="page-hero__title">お問い合わせ</h1>
-          <p class="page-hero__lead">卒部生の近況連絡や住所変更、FESTA・60周年記念FESTAに関するお問い合わせ、写真・資料提供などをメールで承ります。</p>
+          <p class="page-hero__lead">近況や住所変更のご連絡、写真や資料のご提供、現役支援やFESTAのご相談を受け付けています。</p>
         </div>
       </section>
 
@@ -100,10 +103,10 @@
           </div>
 
           <div id="contact-form" class="contact-card contact-form-card">
-            <p class="panel__eyebrow"><span class="label-ja">参加・問い合わせフォーム</span><span class="label-en">Contact Form</span></p>
+            <p class="panel__eyebrow"><span class="label-ja">お問い合わせフォーム</span><span class="label-en">Contact Form</span></p>
             <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z" /><path d="M4 8l8 6 8-6" /></svg></span>
-            <h2>メールで問い合わせる</h2>
-            <p>必要事項を入力し、内容を確認して送信すると、FANTASISTA会事務局へ直接届きます。ご自身でメール本文を作成したり、コピーしたりする必要はありません。</p>
+            <h2>事務局へのお問い合わせ</h2>
+            <p>入力後に内容を確認してから送信できます。60周年記念FESTAへの参加は、<a class="register-ref" href="https://tus-fantasista-festa60.pages.dev/festa60-register/">専用の申込フォーム</a>をご利用ください。</p>
             <form class="static-contact-form" method="post" data-mailto-form="general-contact" data-contact-api="/api/contact" data-mailto-recipient="tus.festa.office@gmail.com" data-mailto-subject-prefix="【FANTASISTA会お問い合わせ】">
               <div class="form-honeypot" aria-hidden="true">
                 <label>この欄は入力しないでください
@@ -162,6 +165,6 @@
         <p>&copy; All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</p>
       </div>
     </footer>
-    <script src="../assets/js/site.js?v=20260809-2" defer></script>
+    <script src="../assets/js/site.js?v=20261213" defer></script>
   </body>
 </html>
