@@ -78,7 +78,8 @@
   gap: 10px;
 }
 
-.festa-voice__actions button {
+.festa-voice__actions button,
+.festa-voice__register {
   min-height: 46px;
   padding: 9px 16px;
   color: #fff4d0;
@@ -89,6 +90,12 @@
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+.festa-voice__register {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .festa-voice__actions [data-voice-start]:not(:disabled) {
@@ -103,7 +110,7 @@
   cursor: default;
 }
 
-.festa-voice :is(button, input):focus-visible {
+.festa-voice :is(button, input, a):focus-visible {
   outline: 2px solid var(--voice-accent);
   outline-offset: 3px;
 }

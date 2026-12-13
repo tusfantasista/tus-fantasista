@@ -1,3 +1,5 @@
+import { calculateVoiceEstimate } from "./festa60-voice-pricing.js";
+
 const sessionEndpoint = "/api/festa60/voice-session";
 const socketEndpoint = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained";
 const microphoneMimeType = "audio/pcm;rate=16000";
@@ -133,6 +135,15 @@ document.querySelectorAll("[data-festa-voice]").forEach((root) => {
           stop("音声相談に接続できませんでした。時間をおいてお試しください。", "error");
           return;
         }
+        if (message.toolCall?.functionCalls) {
+          const responses = message.toolCall.functionCalls.map((call) => {
+            const result = call.name === "calculate_festa_fee"
+              ? calculateVoiceEstimate(call.args, session.pricing)
+              : { error: "この機能は利用できません。" };
+            return { id: call.id, name: call.name, response: { result } };
+          });
+          socket.send(JSON.stringify({ toolResponse: { functionResponses: responses } }));
+        }
         const content = message.serverContent;
         if (content?.interrupted) stopPlayback(session);
         for (const part of content?.modelTurn?.parts ?? []) {
@@ -228,6 +239,9 @@ document.querySelectorAll("[data-festa-voice]").forEach((root) => {
       session.capture.connect(session.audio.destination);
       show("connecting", "音声相談に接続しています。");
 
+      const pricingResponse = await fetch("/api/festa60/config", { cache: "no-store", signal: session.abort.signal });
+      session.pricing = pricingResponse.ok ? await pricingResponse.json() : null;
+      if (active !== session) return;
       const response = await fetch(sessionEndpoint, {
         method: "POST",
         cache: "no-store",
