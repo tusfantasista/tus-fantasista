@@ -9,8 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Oswald:wght@500;600;700&display=optional" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/festa60-pages.css?v=20260811-6">
     <link rel="stylesheet" href="../../assets/css/festa60-navigation.css?v=20260810-1">
+    <link rel="stylesheet" href="../../assets/css/festa60-edition-pages.css?v=20261213">
+    <link rel="stylesheet" href="../../assets/css/festa60-edition-nav.css?v=20261213">
   </head>
-  <body>
+  <body class="f60-edition faq-edition">
+    <a class="f60-skip" href="#f60-main">本文へ移動</a>
     <header class="header"><div class="wrap header__inner">
       <a class="brand" href="../" aria-label="60周年記念FESTAトップへ戻る"><small>FANTASISTA会</small><strong>東京理科大学舞踏研究部 60周年記念FESTA</strong></a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span class="sr-only">メニューを開閉</span><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span></button>
@@ -26,10 +29,20 @@
         <a class="nav-register" href="../../festa60-register/"><span class="nav-copy"><span class="nav-ja">参加申込</span><span class="nav-en">Register</span></span></a>
       </nav>
     </div></header>
-    <main>
-      <section class="subpage-hero"><div class="wrap subpage-hero__inner"><p class="eyebrow">Frequently Asked Questions</p><h1>よくある質問</h1><p class="subpage-hero__lead">知りたい内容をカテゴリから選んでください。決定前の情報は、公開予定もあわせてお知らせします。</p></div></section>
-      <section class="festa-band festa-band--soft"><div class="wrap"><nav class="faq-jump" aria-label="FAQカテゴリ"><a href="#entry">参加・申込</a><a href="#day">当日の過ごし方</a><a href="#payment">参加費・支払い</a><a href="#support">寄付・チケット・返礼・協賛</a></nav></div></section>
-      <section class="festa-band"><div class="wrap">
+    <main id="f60-main">
+      <section class="subpage-hero"><div class="wrap subpage-hero__inner"><p class="eyebrow">Frequently Asked Questions</p><h1>よくある質問</h1><p class="subpage-hero__lead">申込方法、当日の服装、チケットの使い方など、気になることをお探しください。</p></div></section>
+      <section class="festa-band edition-paper" aria-label="質問を探す">
+        <div class="wrap edition-split">
+          <nav class="section-directory edition-chapter faq-index" aria-label="FAQカテゴリ"><a href="#entry">参加・申込</a><a href="#day">当日の過ごし方</a><a href="#payment">参加費・支払い</a><a href="#support">寄付・チケット・返礼・協賛</a></nav>
+          <div class="faq-results">
+            <div class="faq-find" hidden>
+              <label for="find-question">質問・回答を検索</label>
+              <div class="faq-find__field">
+                <input id="find-question" type="search" placeholder="例　服装、振込、同伴者" autocomplete="off">
+                <button type="button" hidden>クリア</button>
+              </div>
+              <p role="status"></p>
+            </div>
         <details id="entry" class="faq-group"><summary class="faq-group__summary"><span>参加・申込</span><small>5件の質問</small></summary><div class="faq-list">
           <details><summary>誰が参加できますか</summary><p>東京理科大学舞踏研究部のOBOG、現役生、舞踏研究部やFANTASISTA会に関わりのある方を対象としています。参加対象について迷う場合は事務局へお問い合わせください。</p></details>
           <details><summary>参加申込の締切はいつですか</summary><p><strong>2027年1月31日（日）です。</strong>2026年10月31日までは2,000円引き、2026年11月1日〜12月31日は1,000円引き、2027年1月1日〜1月31日は通常料金で受け付けます。</p><p>締切後の新規申込はできません。申込済み内容の確認や上位寄付プランへの変更は、受付番号を添えてFESTA事務局へお問い合わせください。</p></details>
@@ -83,9 +96,12 @@
           <details><summary>企業・団体として協賛や広告の相談はできますか</summary><p>できます。広告掲載や物品協力を含め、<a href="mailto:tus.festa.office@gmail.com?subject=FESTA60%20Sponsorship">FESTA事務局へメール</a>でご相談ください。</p></details>
         </div></details>
         <div class="cta-row"><a class="btn btn--primary" href="../../festa60-register/">参加申込へ進む</a><a class="btn btn--ghost" href="mailto:tus.festa.office@gmail.com?subject=FESTA60%20Inquiry">解決しない質問を問い合わせる</a></div>
-      </div></section>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="subpage-footer"><div class="wrap subpage-footer__inner"><a class="subpage-footer__main-link" href="https://tus-fantasista.pages.dev/">FANTASISTA会公式サイトへ</a><nav class="subpage-footer__links" aria-label="申込条件・法令・プライバシー"><a href="../terms/">FESTA参加申込条件</a><a href="../legal/">特定商取引法に基づく表記</a><a href="../privacy/">プライバシーポリシー</a><a href="https://tus-fantasista.pages.dev/terms/">サイト利用条件</a></nav><span>© All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</span></div></footer>
-    <script src="../../assets/js/site.js?v=20260811-2" defer></script>
+    <script src="../../assets/js/site.js?v=20261213" defer></script>
+    <script src="../../assets/js/festa60-edition-faq.js?v=20261213" defer></script>
   </body>
 </html>

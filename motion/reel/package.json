@@ -1,0 +1,26 @@
+{
+  "name": "fantasista-archive-reel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src.tsx --public-dir=../../public/assets/img",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src.tsx Alumni out/alumni.mp4 --codec=h264 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --muted --public-dir=../../public/assets/img --gl=angle --concurrency=3 --crf=21",
+    "inserts": "remotion render src.tsx Interludes out/history.mp4 --codec=h264 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --muted --public-dir=../../public/assets/img --gl=angle --concurrency=3 --crf=13",
+    "champions": "remotion render src.tsx Quickstep out/quickstep.mp4 --codec=h264 --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=95 --muted --public-dir=../../public/assets/img --gl=angle --concurrency=3 --crf=13"
+  },
+  "dependencies": {
+    "@fontsource-variable/playfair-display": "5.3.0",
+    "@fontsource/noto-sans-jp": "5.3.1",
+    "@fontsource/noto-serif-jp": "5.3.1",
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

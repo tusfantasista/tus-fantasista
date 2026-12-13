@@ -43,7 +43,7 @@
       </script>
 
     <link rel="stylesheet" href="./assets/css/festa60-keyvisual.css">
-    <link rel="stylesheet" href="./assets/css/fantasista-home.css?v=20261213">
+    <link rel="stylesheet" href="./assets/css/fantasista-home.css?v=20261213-reel">
     <link rel="stylesheet" href="./assets/css/fantasista.css?v=20261213" />
   </head>
   <body data-fantasista="index"><a href="#main-content" class="skip-main">本文へ移動</a>
@@ -89,10 +89,15 @@
 
     <main id="main-content">
       <span id="top"></span>
-      <section class="cover" aria-label="舞研の写真" aria-roledescription="スライドショー">
+      <section class="cover" aria-label="舞研の映像と写真" aria-roledescription="スライドショー">
         <div class="cover-scenes">
           <figure class="cover-frame is-current">
-            <img src="./assets/img/fantasista/terakado.webp" width="1044" height="1566" alt="赤いドレスでフロアを舞う寺門組" fetchpriority="high">
+            <div class="reel-window">
+              <img src="./assets/img/fantasista/terakado.webp" width="1044" height="1566" alt="赤いドレスでフロアを舞う寺門組" fetchpriority="high">
+              <video id="heritage-reel" width="1248" height="864" muted playsinline preload="none"
+                data-src="./assets/img/fantasista/heritage-reel.mp4" aria-hidden="true"></video>
+            </div>
+            <span class="reel-caption" aria-hidden="true">舞研の歩み</span>
             <figcaption>寺門駿・寺門彩香組 <span>Photo by HIDE / DANCEWAVE</span></figcaption>
           </figure>
           <figure class="cover-frame" aria-hidden="true">
@@ -101,7 +106,7 @@
           </figure>
           <figure class="cover-frame" aria-hidden="true">
             <img src="./assets/img/fantasista/yajima-shimogaito.webp" width="1567" height="1045" alt="紫のドレスを広げて踊る矢嶋組" fetchpriority="low" decoding="async">
-            <figcaption>矢嶋太門・下垣内咲帆組</figcaption>
+            <figcaption>矢嶋太門・下垣内咲帆組 <span>Photo by HIDEAKI WADA</span></figcaption>
           </figure>
           <figure class="cover-frame" aria-hidden="true">
             <img src="./assets/img/gallery/festa-2025/festa-2025-08.jpg" alt="FESTAで踊りを披露するペア" fetchpriority="low" decoding="async">
@@ -125,6 +130,8 @@
             <span class="scene-track" aria-hidden="true"></span>
             <span class="scene-length" aria-hidden="true">04</span>
             <button type="button" class="scene-play" aria-label="写真の自動切り替えを停止"></button>
+            <button type="button" class="scene-reel" aria-label="映像を再生" aria-controls="heritage-reel" aria-describedby="reel-description">映像</button>
+            <span class="sr-only" id="reel-description">寺門組の写真から舞研の歴史をたどる無音映像です。矢印で写真に切り替わります。</span>
             <span class="sr-only" role="status"></span>
           </div>
         </div>
@@ -253,6 +260,6 @@
       </div>
     </footer>
   <script src="./assets/js/site.js?v=20261213" defer=""></script>
-    <script src="./assets/js/fantasista-home.js?v=20261213" defer></script>
+    <script src="./assets/js/fantasista-home.js?v=20261213-reel" defer></script>
   </body>
 </html>

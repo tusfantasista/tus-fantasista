@@ -23,6 +23,7 @@
       period: "21〜30年",
       years: "1987〜1996",
       milestones: [
+        { year: "1989", text: "夏全 団体5位" },
         { year: "1996", text: "冬全サンバ優勝。理科大初の全日本制覇" },
       ],
     },
@@ -32,6 +33,7 @@
       milestones: [
         { year: "1999", text: "夏全ラテン優勝" },
         { year: "2004", text: "Ⅰ部校へ昇格" },
+        { year: "2005", text: "冬全で6組が決勝へ。団体3位" },
         { year: "2006", text: "夏全ラテン総合・冬全チャチャチャ優勝" },
       ],
     },
@@ -39,7 +41,7 @@
       period: "41〜50年",
       years: "2007〜2016",
       milestones: [
-        { year: "2008〜2009", text: "別の組が優勝し、理科大として冬全クイックステップ2年連続優勝" },
+        { year: "2008〜2009", text: "松本・水島組、若代・伊藤組が冬全クイックステップで連覇" },
         { year: "2014", text: "OBOGの支援を受け活動再開" },
         { year: "2016", text: "創部50周年・冬全ルンバ優勝・FM春東部2位" },
       ],
@@ -51,7 +53,7 @@
         { year: "2017", text: "冬全クイックステップ優勝" },
         { year: "2018", text: "冬全ルンバ優勝・冬全フォーメーション初出場" },
         { year: "2019", text: "冬全タンゴ優勝" },
-        { year: "2026", text: "創部60周年" },
+        { year: "2026", text: "創部60周年。東部Ⅰ部校に復帰" },
       ],
     },
   };
@@ -272,7 +274,7 @@
     }));
 
     function move(direction) {
-      rail.scrollBy({ left: direction * Math.max(280, rail.clientWidth * 0.8), behavior: "smooth" });
+      rail.scrollBy({ left: direction * Math.max(280, rail.clientWidth * 0.8), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
     previous.addEventListener("click", function () { move(-1); });
     next.addEventListener("click", function () { move(1); });
@@ -290,7 +292,44 @@
       const albumPhotos = grouped.get(albumSlug) || [];
       return albumPhotos.length ? createShelf(albumSlug, albumPhotos, siteRootUrl) : null;
     }).filter(Boolean);
-    container.replaceChildren.apply(container, shelves);
+    if (!container.hasAttribute("data-select-decade") || !shelves.length) {
+      container.replaceChildren(...shelves);
+      return;
+    }
+
+    const selector = document.createElement("div");
+    selector.className = "album-years";
+    selector.setAttribute("role", "group");
+    selector.setAttribute("aria-label", "アルバムの年代");
+    const choices = shelves.map(shelf => {
+      const label = shelf.querySelector("h3");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label.textContent;
+      shelf.id = "album-" + label.id.slice("photo-decade-".length);
+      button.setAttribute("aria-controls", shelf.id);
+      button.addEventListener("click", () => {
+        show(shelf);
+        history.replaceState(history.state, "", "#" + shelf.id);
+      });
+      return button;
+    });
+    function show(active) {
+      shelves.forEach((shelf, i) => {
+        shelf.hidden = active !== shelf;
+        choices[i].setAttribute("aria-pressed", String(shelf === active));
+      });
+    }
+    function followLink() {
+      const value = location.hash.slice(1).replace(/^photo-decade-/, "album-");
+      const match = shelves.find(shelf => shelf.id === value);
+      if (match) show(match);
+    }
+    selector.append(...choices);
+    show(shelves[0]);
+    followLink();
+    window.addEventListener("hashchange", followLink);
+    container.replaceChildren(selector, ...shelves);
   }
 
   async function render(container) {
@@ -319,12 +358,13 @@
           return createPhotoCard(photo, siteRootUrl);
         }));
       }
-      if (status && container.dataset.layout !== "flow") status.textContent = visiblePhotos.length + "枚の写真を表示しています。";
+      if (status && container.hasAttribute("data-select-decade")) status.hidden = true;
+      else if (status && container.dataset.layout !== "flow") status.textContent = visiblePhotos.length + "枚の写真を表示しています。";
       const countLabel = container.parentElement.querySelector("[data-photo-library-count]");
       if (countLabel) countLabel.textContent = visiblePhotos.length + "枚掲載";
       if (container.dataset.layout !== "shelves") setupFilters(container, status);
     } catch (error) {
-      if (status) status.textContent = "写真候補を読み込めませんでした。ローカルサーバーからご確認ください。";
+      if (status) status.textContent = "写真を読み込めませんでした。時間をおいてもう一度お試しください。";
     }
   }
 

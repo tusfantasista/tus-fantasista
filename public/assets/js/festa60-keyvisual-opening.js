@@ -8,6 +8,7 @@
   const artwork = stage.querySelector(".keyvisual-artwork");
   const video = stage.querySelector(".keyvisual-opening-video");
   const toggle = stage.querySelector("[data-keyvisual-toggle]");
+  const skip = stage.querySelector("[data-keyvisual-skip]");
   const light = stage.querySelector(".keyvisual-film-light");
   const lightToggle = stage.querySelector("[data-keyvisual-light-toggle]");
   if (!artwork || !video || !toggle || !video.canPlayType('video/mp4; codecs="avc1.64001f"')) {
@@ -66,6 +67,7 @@
     const blocked = reducedMotion.matches || connection?.saveData || unavailable;
     stage.dataset.openingView = !blocked && preview ? "intro" : "poster";
     toggle.hidden = Boolean(blocked);
+    if (skip) skip.hidden = blocked || !preview;
     toggle.textContent = ended ? "もう一度再生" : wantsPlayback ? "映像を一時停止" : "映像を再生";
 
     const showLight = Boolean(ended && !blocked && supportsLight);
@@ -96,7 +98,7 @@
   toggle.addEventListener("click", () => {
     wantsPlayback = !wantsPlayback;
     if (wantsPlayback) {
-      if (ended) {
+      if (ended && video.readyState > 0 && video.currentTime > 0) {
         // Keep the poster in place until the first replay frame has decoded.
         restarting = true;
         preview = false;
@@ -118,11 +120,17 @@
     lightPaused = !lightPaused;
     syncPlayback();
   });
-  video.addEventListener("ended", () => {
+  function finish() {
+    restarting = false;
     ended = true;
     preview = false;
     wantsPlayback = false;
     syncPlayback();
+  }
+  video.addEventListener("ended", finish);
+  skip?.addEventListener("click", () => {
+    finish();
+    toggle.focus({preventScroll: true});
   });
   video.addEventListener("error", () => {
     unavailable = true;
@@ -143,4 +151,55 @@
   }
 
   syncPlayback();
+})();
+
+// The independent 3D loop should only cost bandwidth when it comes into view.
+(() => {
+  const video = document.getElementById("sculpture-reel");
+  const control = document.querySelector('[aria-controls="sculpture-reel"]');
+  if (!video || !control || !video.canPlayType("video/mp4")) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const network = navigator.connection;
+  let visible = !("IntersectionObserver" in window);
+  let play = !reduced.matches && !network?.saveData;
+
+  function update() {
+    control.textContent = play ? "一時停止" : "映像を再生";
+    if (!play || !visible || document.hidden) {
+      video.pause();
+      return;
+    }
+    video.muted = true;
+    if (!video.hasAttribute("src")) video.src = video.dataset.src;
+    if (!video.paused) return;
+    video.play().catch(error => {
+      if (error.name === "AbortError") return;
+      play = false;
+      update();
+    });
+  }
+
+  function preferencesChanged() {
+    if (reduced.matches || network?.saveData) play = false;
+    update();
+  }
+  control.hidden = false;
+  control.addEventListener("click", () => {
+    play = !play;
+    update();
+  });
+  video.addEventListener("error", () => {
+    play = false;
+    control.hidden = true;
+  });
+  if (!visible) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(video);
+  }
+  document.addEventListener("visibilitychange", update);
+  reduced.addEventListener("change", preferencesChanged);
+  network?.addEventListener?.("change", preferencesChanged);
+  update();
 })();
