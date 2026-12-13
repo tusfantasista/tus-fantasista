@@ -20,1755 +20,255 @@
     <link rel="stylesheet" href="../assets/css/enhancements.css" />
     <style>
       :root {
-        --history-black: #0f1115;
-        --history-black-soft: #1a1e26;
-        --history-gold: #fec000;
-        --history-gold-deep: #d5a000;
-        --history-ivory: #fffaf0;
-        --history-line: rgba(255, 255, 255, 0.12);
-        --history-text: #59606b;
-        --history-head: #191f2a;
+        --history-navy: #0b182b;
+        --history-gold: #dfbd7c;
+        --history-bronze: #795725;
+        --history-rule: #d6d5cf;
+        --history-muted: #465365;
       }
 
-      .history-hero {
-        position: relative;
-        overflow: hidden;
-        background:
-          radial-gradient(circle at 16% 18%, rgba(254, 192, 0, 0.18), transparent 24%),
-          radial-gradient(circle at 84% 16%, rgba(254, 192, 0, 0.10), transparent 20%),
-          linear-gradient(180deg, #0d0f13 0%, #1a1e26 100%);
+      .history-index {
+        background: #fff;
+        color: var(--history-navy);
+        border-bottom: 1px solid var(--history-rule);
       }
 
-      .history-hero::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(254, 192, 0, 0.9) 18%, rgba(254, 192, 0, 0.18) 100%);
-      }
-
-      .history-hero .page-hero__eyebrow,
-      .history-hero .page-hero__title,
-      .history-hero .page-hero__lead {
-        color: #ffffff;
-      }
-
-      .history-hero-note {
-        max-width: 780px;
-        margin-top: 16px;
-        color: rgba(255, 255, 255, 0.82);
-        line-height: 1.9;
-      }
-
-      .history-jump {
+      .history-index__primary,
+      .history-index__other {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 26px;
-      }
-
-      .history-jump a {
-        display: inline-flex;
         align-items: center;
-        min-height: 42px;
-        padding: 0 16px;
-        border: 1px solid rgba(254, 192, 0, 0.22);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.04);
-        color: #ffffff;
-        font-size: 0.92rem;
-        font-weight: 800;
+        gap: 0 clamp(12px, 3vw, 40px);
       }
 
-      .history-opening {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-        gap: 28px;
-        align-items: stretch;
-      }
-
-      .history-card,
-      .history-bib-wall,
-      .history-era,
-      .history-milestone,
-      .history-school-summary,
-      .history-anniversary {
-        border-radius: 28px;
-        background: #ffffff;
-        box-shadow: 0 18px 44px rgba(12, 18, 28, 0.08);
-      }
-
-      .history-card {
-        padding: 34px;
-      }
-
-      .history-card p {
-        margin: 0 0 16px;
-        color: var(--history-text);
-        line-height: 1.95;
-      }
-
-      .history-card p:last-child {
-        margin-bottom: 0;
-      }
-
-      .history-card strong {
-        color: var(--history-head);
-      }
-
-      .history-bib-wall {
-        position: relative;
-        overflow: hidden;
-        padding: 30px;
-        background:
-          linear-gradient(180deg, rgba(254, 192, 0, 0.08) 0%, rgba(254, 192, 0, 0) 100%),
-          linear-gradient(180deg, #111419 0%, #191d25 100%);
-      }
-
-      .history-bib-wall::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.03) 50%, transparent 100%);
-        pointer-events: none;
-      }
-
-      .history-bib-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-      }
-
-      .history-bib {
-        position: relative;
-        overflow: hidden;
-        padding: 22px 18px 20px;
-        border: 1px solid rgba(254, 192, 0, 0.16);
-        border-radius: 24px;
-        background: rgba(0, 0, 0, 0.26);
-      }
-
-      .history-bib--wide {
-        grid-column: 1 / -1;
-      }
-
-      .history-bib__number {
-        color: var(--history-gold);
-        font-family: "Oswald", sans-serif;
-        font-size: clamp(2.8rem, 6vw, 4.8rem);
-        line-height: 1;
-        letter-spacing: 0.04em;
-      }
-
-      .history-bib__line {
-        width: 100%;
-        height: 3px;
-        margin: 12px 0 10px;
-        background: linear-gradient(90deg, var(--history-gold) 0%, rgba(254, 192, 0, 0.24) 100%);
-      }
-
-      .history-bib__name {
-        color: #ffffff;
-        font-size: 1rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-      }
-
-      .history-bib__caption {
-        margin-top: 12px;
-        color: rgba(255, 255, 255, 0.74);
-        line-height: 1.8;
-        font-size: 0.95rem;
-      }
-
-      .history-kpis {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .history-kpi {
-        padding: 24px 22px;
-        border-radius: 24px;
-        background: linear-gradient(180deg, #fffdfa 0%, #fff7e8 100%);
-        box-shadow: 0 18px 44px rgba(12, 18, 28, 0.08);
-      }
-
-      .history-kpi span {
-        display: block;
-        margin-bottom: 10px;
-        color: #8a6a00;
-        font-size: 0.84rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .history-kpi strong {
-        display: block;
-        margin-bottom: 8px;
-        color: var(--history-head);
-        font-size: clamp(1.7rem, 3vw, 2.4rem);
-        line-height: 1;
-      }
-
-      .history-kpi p {
-        margin: 0;
-        color: var(--history-text);
-        line-height: 1.8;
-      }
-
-      .history-era-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .history-era {
-        position: relative;
-        overflow: hidden;
-        min-height: 220px;
-        padding: 26px 24px;
-        background: linear-gradient(180deg, #fffdfa 0%, #fff6e5 100%);
-      }
-
-      .history-era::after {
-        content: "";
-        position: absolute;
-        right: -30px;
-        bottom: -30px;
-        width: 116px;
-        height: 116px;
-        border-radius: 50%;
-        background: rgba(254, 192, 0, 0.12);
-      }
-
-      .history-era__year {
-        display: inline-block;
-        margin-bottom: 12px;
-        color: #8a6a00;
-        font-family: "Oswald", sans-serif;
-        font-size: 0.98rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .history-era h3 {
-        margin: 0 0 10px;
-        color: var(--history-head);
-      }
-
-      .history-era p {
-        margin: 0;
-        color: var(--history-text);
-        line-height: 1.85;
-      }
-
-      .history-section-note {
-        max-width: 860px;
-        margin: 0 auto 28px;
-        color: var(--history-text);
-        text-align: center;
-        line-height: 1.9;
-      }
-
-      .history-school-timeline-wrap {
-        overflow-x: auto;
-        padding-bottom: 10px;
-      }
-
-      .history-school-timeline {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(230px, 1fr));
-        gap: 0;
-        min-width: 1260px;
-      }
-
-      .history-school-item {
-        position: relative;
-        padding: 36px 18px 0;
-      }
-
-      .history-school-item::before {
-        content: "";
-        position: absolute;
-        top: 12px;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: rgba(25, 31, 42, 0.12);
-      }
-
-      .history-school-item::after {
-        content: "";
-        position: absolute;
-        top: 5px;
-        left: 18px;
-        width: 14px;
-        height: 14px;
-        border: 3px solid #ffffff;
-        border-radius: 50%;
-        background: var(--history-gold);
-        box-shadow: 0 0 0 2px var(--history-gold);
-      }
-
-      .history-school-item:first-child::before {
-        left: 18px;
-      }
-
-      .history-school-item:last-child::before {
-        right: calc(100% - 18px);
-      }
-
-      .history-school-year {
-        display: inline-block;
-        margin-bottom: 12px;
-        color: #8a6a00;
-        font-family: "Oswald", sans-serif;
-        font-size: 0.98rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .history-school-body {
-        min-height: 226px;
-        padding: 22px 20px;
-        border-radius: 24px;
-        background: #ffffff;
-        box-shadow: 0 18px 44px rgba(12, 18, 28, 0.08);
-      }
-
-      .history-school-body h3 {
-        margin: 0 0 10px;
-        color: var(--history-head);
-      }
-
-      .history-school-body p {
-        margin: 0;
-        color: var(--history-text);
-        line-height: 1.85;
-      }
-
-      .history-school-summary {
-        margin-top: 22px;
-        padding: 24px 22px;
-        background: linear-gradient(180deg, #fffdfa 0%, #fff7eb 100%);
-      }
-
-      .history-school-summary p {
-        margin: 0;
-        color: var(--history-text);
-        line-height: 1.95;
-      }
-
-      .history-number-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .history-number-card {
-        position: relative;
-        overflow: hidden;
-        padding: 0;
-        border-radius: 28px;
-        background: linear-gradient(180deg, #0f1115 0%, #1b2028 100%);
-        box-shadow: 0 18px 44px rgba(12, 18, 28, 0.12);
-      }
-
-      .history-number-card__inner {
-        padding: 26px 22px 24px;
-      }
-
-      .history-number-card__meta {
-        margin-top: 16px;
-        color: rgba(255, 255, 255, 0.76);
-        line-height: 1.85;
-      }
-
-      .history-timeline {
-        position: relative;
-        margin-left: 12px;
-        padding-left: 30px;
-      }
-
-      .history-timeline::before {
-        content: "";
-        position: absolute;
-        top: 10px;
-        bottom: 10px;
-        left: 0;
-        width: 2px;
-        background: linear-gradient(180deg, var(--history-gold) 0%, rgba(254, 192, 0, 0.2) 100%);
-      }
-
-      .history-milestone {
-        position: relative;
-        margin-bottom: 20px;
-        padding: 24px 24px 24px 26px;
-      }
-
-      .history-milestone:last-child {
-        margin-bottom: 0;
-      }
-
-      .history-milestone::before {
-        content: "";
-        position: absolute;
-        top: 30px;
-        left: -38px;
-        width: 14px;
-        height: 14px;
-        border: 4px solid #ffffff;
-        border-radius: 50%;
-        background: var(--history-gold);
-        box-shadow: 0 0 0 2px var(--history-gold);
-      }
-
-      .history-milestone time {
-        display: inline-block;
-        margin-bottom: 8px;
-        color: #8a6a00;
-        font-size: 0.86rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .history-milestone h3 {
-        margin: 0 0 8px;
-        color: var(--history-head);
-      }
-
-      .history-milestone p {
-        margin: 0;
-        color: var(--history-text);
-        line-height: 1.9;
-      }
-
-      .history-anniversary {
-        position: relative;
-        overflow: hidden;
-        padding: 34px;
-        background:
-          radial-gradient(circle at 84% 20%, rgba(254, 192, 0, 0.18), transparent 24%),
-          linear-gradient(180deg, #fffdfa 0%, #fff7ea 100%);
-      }
-
-      .history-anniversary::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 10px;
-        background: linear-gradient(180deg, var(--history-gold) 0%, var(--history-gold-deep) 100%);
-      }
-
-      .history-anniversary h2 {
-        margin: 0 0 12px;
-        color: var(--history-head);
-      }
-
-      .history-anniversary p {
-        margin: 0 0 14px;
-        color: var(--history-text);
-        line-height: 1.95;
-      }
-
-      .history-anniversary p:last-child {
-        margin-bottom: 0;
-      }
-
-      @media (max-width: 1080px) {
-        .history-opening,
-        .history-kpis,
-        .history-era-grid,
-        .history-number-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      @media (max-width: 820px) {
-        .history-opening,
-        .history-kpis,
-        .history-era-grid,
-        .history-number-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 720px) {
-        .history-card,
-        .history-bib-wall,
-        .history-anniversary {
-          padding: 24px 20px;
-        }
-
-        .history-school-timeline {
-          grid-template-columns: 1fr;
-          min-width: 0;
-        }
-
-        .history-school-item {
-          padding: 0 0 18px 26px;
-        }
-
-        .history-school-item::before {
-          top: 0;
-          bottom: 0;
-          left: 6px;
-          right: auto;
-          width: 2px;
-          height: auto;
-        }
-
-        .history-school-item::after {
-          top: 18px;
-          left: -1px;
-        }
-
-        .history-school-item:first-child::before,
-        .history-school-item:last-child::before {
-          right: auto;
-        }
-
-        .history-school-body {
-          min-height: 0;
-        }
-
-        .history-timeline {
-          margin-left: 6px;
-          padding-left: 22px;
-        }
-
-        .history-milestone {
-          padding: 20px 18px 20px 20px;
-        }
-
-        .history-milestone::before {
-          left: -30px;
-        }
-      }
-          /* History pictogram tune */
-      .history-card .section-head .icon-badge,
-      .history-kpi .icon-badge,
-      .history-era .icon-badge {
-        width: 34px;
-        height: 34px;
-        margin-bottom: 9px;
-        border-radius: 10px;
-      }
-
-      .history-card .section-head .icon-badge svg,
-      .history-kpi .icon-badge svg,
-      .history-era .icon-badge svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      @media (max-width: 720px) {
-        .history-card .section-head .icon-badge,
-        .history-kpi .icon-badge,
-        .history-era .icon-badge {
-          width: 30px;
-          height: 30px;
-          margin-bottom: 8px;
-        }
-
-        .history-card .section-head .icon-badge svg,
-        .history-kpi .icon-badge svg,
-        .history-era .icon-badge svg {
-          width: 16px;
-          height: 16px;
-        }
-      }
-    
-      /* History pictogram position fix */
-      .history-era {
-        position: relative;
-      }
-
-      .history-era .icon-badge {
-        position: absolute;
-        top: 18px;
-        right: 18px;
-        width: 34px;
-        height: 34px;
-        margin: 0;
-        border-radius: 10px;
-        z-index: 1;
-      }
-
-      .history-era .icon-badge svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .history-era__year {
-        display: block;
-        margin-bottom: 12px;
-        padding-right: 48px;
-      }
-
-      @media (max-width: 720px) {
-        .history-era .icon-badge {
-          top: 16px;
-          right: 16px;
-          width: 30px;
-          height: 30px;
-        }
-
-        .history-era .icon-badge svg {
-          width: 16px;
-          height: 16px;
-        }
-
-        .history-era__year {
-          padding-right: 42px;
-        }
-      }
-    
-      /* History KPI pictogram position fix */
-      .history-kpi {
-        position: relative;
-      }
-
-      .history-kpi > .icon-badge {
-        position: absolute;
-        top: 18px;
-        right: 18px;
-        width: 34px;
-        height: 34px;
-        margin: 0;
-        border-radius: 10px;
-      }
-
-      .history-kpi > .icon-badge svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .history-kpi > .icon-badge + span {
-        display: block;
-        padding-right: 48px;
-      }
-
-      @media (max-width: 720px) {
-        .history-kpi > .icon-badge {
-          top: 16px;
-          right: 16px;
-          width: 30px;
-          height: 30px;
-        }
-
-        .history-kpi > .icon-badge svg {
-          width: 16px;
-          height: 16px;
-        }
-
-        .history-kpi > .icon-badge + span {
-          padding-right: 42px;
-        }
-      }
-    
-      /* History pictogram centering fix */
-      .history-kpi > .icon-badge,
-      .history-era > .icon-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        line-height: 1;
-        font-size: 0;
-        letter-spacing: 0;
-        text-transform: none;
-      }
-
-      .history-kpi > .icon-badge svg,
-      .history-era > .icon-badge svg {
-        display: block;
-        flex: none;
-      }</style>
-      <!-- REVIEW_HISTORY_MOTION_STYLE_START -->
-    <style>
-      .history-digital-stage {
-        display: grid;
-        grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
-        gap: clamp(18px, 2.4vw, 28px);
-        margin-top: 28px;
-      }
-
-      .history-digital-panel,
-      .history-digital-stat,
-      .history-flow-current,
-      .history-flow-card,
-      .history-data-card {
-        border-radius: 28px;
-        box-shadow: 0 18px 44px rgba(12, 18, 28, 0.08);
-      }
-
-      .history-digital-panel {
-        position: relative;
-        overflow: hidden;
-        padding: clamp(22px, 3vw, 32px);
-        border: 1px solid rgba(254, 192, 0, 0.16);
-        background:
-          linear-gradient(180deg, rgba(254, 192, 0, 0.08) 0%, rgba(254, 192, 0, 0.02) 100%),
-          rgba(255, 255, 255, 0.06);
-      }
-
-      .history-digital-panel::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.04) 50%, transparent 100%);
-        pointer-events: none;
-      }
-
-      .history-digital-panel__eyebrow {
-        margin: 0 0 10px;
-        color: rgba(255, 255, 255, 0.72);
-        font-size: 0.82rem;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .history-digital-counter {
-        color: #ffffff;
-        font-family: "Oswald", sans-serif;
-        font-size: clamp(3.3rem, 8vw, 6.8rem);
-        line-height: 0.92;
-        letter-spacing: 0.08em;
-        text-shadow: 0 0 24px rgba(254, 192, 0, 0.12);
-      }
-
-      .history-digital-counter.is-changing {
-        animation: historyDigitFlip 0.34s ease;
-      }
-
-      .history-digital-subline {
+      .history-index__primary a, .history-index summary, .history-index__other a {
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 14px;
-      }
-
-      .history-digital-subline span {
-        display: inline-flex;
         align-items: center;
-        min-height: 36px;
-        padding: 0 12px;
-        border-radius: 999px;
-        border: 1px solid rgba(254, 192, 0, 0.18);
-        background: rgba(255, 255, 255, 0.06);
-        color: #ffffff;
-        font-size: 0.88rem;
+        gap: 9px;
+        min-height: 56px;
         font-weight: 700;
+        cursor: pointer;
       }
 
-      .history-digital-note,
-      .history-hero-footnote {
-        color: rgba(255, 255, 255, 0.82);
-        line-height: 1.85;
+      .history-index__primary a::after,
+      .history-index summary::after {
+        content: "↓";
+        color: var(--history-bronze);
+        font-size: 1rem;
       }
 
-      .history-digital-note {
-        margin: 16px 0 0;
-        max-width: 54rem;
+      .history-index summary {
+        list-style: none;
+        font-size: .9rem;
       }
 
-      .history-hero-footnote {
-        margin: 16px 0 0;
-        font-size: 0.88rem;
-      }
+      .history-index summary::-webkit-details-marker { display: none; }
+      .history-index summary::after { content: "＋"; }
+      .history-index details[open] summary::after { content: "−"; }
+      .history-index__primary { display: grid; grid-template-columns: repeat(4, max-content) 1fr; }
+      .history-index details { display: contents; }
+      .history-index details::details-content { grid-column: 1 / -1; }
+      .history-index__other { grid-column: 1 / -1; }
+      .history-index__other { border-top: 1px solid var(--history-rule); }
+      .history-index__other a { min-height: 44px; font-size: .9rem; }
+      .history-index a:hover, .history-index summary:hover { color: var(--history-bronze); }
 
-      .history-digital-track {
+      .history-flow-shell, .history-data-grid, .history-number-grid, .history-data-stack {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 8px;
-        margin-top: 18px;
-      }
-
-      .history-digital-track span {
-        display: grid;
-        place-items: center;
-        min-height: 42px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.06);
-        color: rgba(255, 255, 255, 0.82);
-        font-family: "Oswald", sans-serif;
-        letter-spacing: 0.08em;
-      }
-
-      .history-digital-stats {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .history-digital-stat {
-        padding: 18px 16px 16px;
-        background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%);
-      }
-
-      .history-digital-stat span:first-child {
-        display: block;
-        margin-bottom: 8px;
-        color: #8a6a00;
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .history-digital-stat strong {
-        display: block;
-        margin-bottom: 6px;
-        color: var(--history-head);
-        font-size: clamp(1.24rem, 2.2vw, 1.74rem);
-        line-height: 1.18;
-      }
-
-      .history-digital-stat p {
-        margin: 0;
-        color: var(--history-text);
-        line-height: 1.65;
-        font-size: 0.9rem;
-      }
-
-      .history-flow-shell {
-        display: grid;
-        grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-        gap: clamp(18px, 2.4vw, 30px);
+        gap: clamp(20px, 3vw, 42px);
         align-items: start;
       }
 
+      .history-flow-shell { grid-template-columns: minmax(222px, 26%) minmax(0, 1fr); }
       .history-flow-current {
         position: sticky;
-        top: 112px;
-        padding: 24px 22px;
-        background: linear-gradient(180deg, #151a21 0%, #202630 100%);
-        color: #ffffff;
+        top: 100px;
+        color: #fff;
+        background: var(--history-navy);
+        padding: clamp(18px, 2vw, 28px);
       }
 
-      .history-flow-current__eyebrow {
-        margin: 0 0 8px;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+      .history-flow-current__eyebrow, .decade-nav__label {
+        margin: 0 0 10px;
+        color: var(--history-gold);
+        font-size: .84rem;
+        letter-spacing: .12em;
       }
 
-      .history-flow-current__year {
-        font-family: "Oswald", sans-serif;
-        font-size: clamp(3rem, 6vw, 5rem);
-        line-height: 0.92;
-        letter-spacing: 0.08em;
+      .history-flow-current__year, .history-flow-card__year {
+        font-family: Georgia, "Times New Roman", serif;
+        font-variant-numeric: lining-nums;
+        line-height: 1.2;
       }
 
-      .history-flow-current__label {
-        margin: 10px 0 0;
-        color: rgba(255, 255, 255, 0.88);
-        line-height: 1.65;
-      }
-
-      .history-flow-progress {
-        height: 8px;
-        margin-top: 16px;
-        overflow: hidden;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.12);
-      }
-
-      .history-flow-progress__bar {
-        display: block;
-        width: 0;
-        height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--history-gold) 0%, #ffd867 100%);
-        transition: width 0.32s ease;
-      }
-
-      .history-flow-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
-      }
-
+      .history-flow-current__year { font-size: clamp(1.55rem, 3vw, 2.6rem); white-space: nowrap; }
+      .history-flow-current__label { margin: 8px 0; min-height: 3.4em; }
+      .history-flow-progress { height: 3px; background: #32405a; margin: 18px 0 26px; }
+      .history-flow-progress__bar { display: block; width: 0; height: 100%; background: var(--history-gold); }
+      .history-flow-chips { display: flex; flex-wrap: wrap; gap: 5px; }
       .history-flow-chip {
-        display: inline-flex;
-        align-items: center;
-        min-height: 34px;
-        padding: 0 12px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 999px;
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.04);
-        font-size: 0.82rem;
-        font-weight: 700;
-      }
-
-      .history-flow-chip.is-active {
-        color: #191f2a;
-        background: var(--history-gold);
-        border-color: transparent;
-      }
-
-      .history-flow-list {
         display: grid;
-        gap: 14px;
+        place-items: center;
+        min-width: 64px;
+        min-height: 44px;
+        border: 1px solid #43516a;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .history-flow-chip:is(.is-active, :hover, :focus-visible) {
+        color: var(--history-navy);
+        background: var(--history-gold);
+      }
+
+      .history-flow-card, .history-milestone, .history-school-item {
+        border-top: 1px solid var(--history-rule);
+        padding: clamp(20px, 2.5vw, 32px) 0;
       }
 
       .history-flow-card {
-        position: relative;
-        overflow: hidden;
-        padding: 22px 22px 18px;
-        border: 1px solid rgba(25, 31, 42, 0.08);
-        background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%);
-        transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+        display: flow-root;
+        padding-left: clamp(18px, 2vw, 28px);
+        border-left: 3px solid transparent;
       }
 
-      .history-flow-card::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 6px;
-        background: linear-gradient(180deg, rgba(254, 192, 0, 0.92) 0%, rgba(254, 192, 0, 0.3) 100%);
+      .history-flow-card.is-active { border-left-color: var(--history-gold); }
+      .history-flow-card__year { color: var(--history-bronze); font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 10px; }
+      .history-flow-card h3, .history-milestone h3, .history-school-body h3, .history-data-card h3, .history-context-cta h3 {
+        margin: 0 0 .5em;
+        color: var(--history-navy);
+        font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+        line-height: 1.5;
       }
 
-      .history-flow-card.is-active {
-        transform: translateY(-2px);
-        border-color: rgba(254, 192, 0, 0.24);
-        box-shadow: 0 20px 46px rgba(12, 18, 28, 0.10);
-      }
-
-      .history-flow-card__year {
-        display: inline-flex;
-        align-items: center;
-        min-height: 34px;
-        margin-bottom: 10px;
-        padding: 0 12px;
-        border-radius: 999px;
-        background: rgba(254, 192, 0, 0.12);
-        color: #8a6a00;
-        font-family: "Oswald", sans-serif;
-        font-size: 0.94rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .history-flow-card h3 {
-        margin: 0 0 8px;
-        color: var(--history-head);
-      }
-
-      .history-flow-card p {
-        margin: 0;
-        color: var(--history-text);
+      .history-flow-card p, .history-milestone p, .history-school-body p, .history-data-card p,
+      .history-section-note, .history-term-list, .history-context-cta p, .history-anniversary p:not(.section-head__kicker) {
+        margin: .6em 0 0;
+        color: var(--history-muted);
         line-height: 1.85;
       }
 
-      .history-flow-card__meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-
-      .history-flow-badge {
-        display: inline-flex;
-        align-items: center;
-        min-height: 30px;
-        padding: 0 10px;
-        border-radius: 999px;
-        background: rgba(25, 31, 42, 0.06);
-        color: #4f5661;
-        font-size: 0.82rem;
+      .history-flow-card p a, .regular-history p a, .history-context-cta a, .history-anniversary a, .history-cta-card {
+        color: #66481b;
+        text-decoration: underline;
+        text-underline-offset: 4px;
         font-weight: 700;
       }
 
-      .history-flow-badge--peak {
-        background: rgba(254, 192, 0, 0.18);
-        color: #8a6a00;
+      .history-flow-card figure {
+        float: right;
+        margin: 0 0 10px 4%;
+        width: 36%;
       }
+      .history-flow-card img { width: 100%; height: auto; }
+      .history-flow-card figcaption { margin-top: 6px; color: var(--history-muted); font-size: .85rem; }
+      .history-flow-card__meta { display: flex; gap: 5px 18px; flex-wrap: wrap; margin-top: 12px; }
+      .history-flow-badge { color: var(--history-bronze); font-weight: 700; font-size: .9rem; }
 
-      .history-flow-card__meter {
-        height: 6px;
-        margin-top: 14px;
-        overflow: hidden;
-        border-radius: 999px;
-        background: rgba(25, 31, 42, 0.08);
-      }
-
-      .history-flow-card__meter span {
-        display: block;
-        height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--history-gold) 0%, #ffd867 100%);
-      }
-
-      .history-data-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.04fr) minmax(280px, 0.96fr);
-        gap: clamp(18px, 2.4vw, 28px);
-        align-items: start;
-      }
-
-      .history-data-stack {
-        display: grid;
-        gap: 16px;
-      }
-
-      .history-data-card {
-        padding: 24px 22px;
-        background: #ffffff;
-      }
-
-      .history-data-card h3 {
-        margin: 0 0 8px;
-        color: var(--history-head);
-      }
-
-      .history-data-card p {
-        margin: 0 0 14px;
-        color: var(--history-text);
-        line-height: 1.8;
-      }
-
-      .history-data-note {
-        margin: 14px 0 0;
-        color: #6a7079;
-        line-height: 1.7;
-        font-size: 0.88rem;
-      }
-
-      .history-decade-bars,
-      .history-lineage {
-        display: grid;
-        gap: 12px;
-      }
-
-      .history-decade-bar__head,
-      .history-lineage__head {
+      .history-data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+      .history-data-card { min-width: 0; }
+      .history-data-note { color: var(--history-muted); font-size: .9rem; }
+      .history-decade-bars, .history-lineage, .history-peak-list { display: grid; gap: 14px; margin-top: 18px; }
+      .history-decade-bar__head, .history-lineage__head {
         display: flex;
-        align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 6px;
+        gap: 10px;
+        margin-bottom: 5px;
       }
-
-      .history-decade-bar__head strong,
-      .history-lineage__head strong {
-        color: var(--history-head);
-      }
-
-      .history-decade-bar__head span,
-      .history-lineage__head span {
-        color: var(--history-text);
-        font-weight: 700;
-      }
-
-      .history-decade-bar__track,
-      .history-lineage__track {
-        height: 16px;
-        overflow: hidden;
-        border-radius: 999px;
-        background: rgba(25, 31, 42, 0.08);
-      }
-
-      .history-decade-bar__track span,
-      .history-lineage__track span {
-        display: block;
-        height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--history-gold) 0%, #ffd867 100%);
-      }
-
-      .history-lineage__fill--alt {
-        background: linear-gradient(90deg, #273142 0%, #46556e 100%) !important;
-      }
-
-      .history-peak-list {
-        display: grid;
-        gap: 8px;
-      }
-
+      .history-decade-bar__track, .history-lineage__track { height: 10px; background: #eae9e5; }
+      .history-decade-bar__track span, .history-lineage__track span { display: block; height: 100%; background: #987133; }
+      .history-lineage__track .history-lineage__fill--alt { background: var(--history-navy); }
+      .history-peak-list { gap: 0; border-top: 1px solid var(--history-rule); }
       .history-peak-item {
         display: grid;
-        grid-template-columns: auto 1fr auto;
-        gap: 8px 10px;
-        align-items: center;
-        padding: 12px 14px;
-        border-radius: 16px;
-        background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%);
+        grid-template-columns: 3em 1fr auto;
+        gap: 10px;
+        align-items: baseline;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--history-rule);
+        font-variant-numeric: tabular-nums;
       }
+      .history-peak-item strong, .history-milestone time, .history-school-year { color: var(--history-bronze); font-weight: 700; }
+      .history-peak-item em { color: var(--history-navy); font-style: normal; font-weight: 700; }
+      .history-cta-card, .history-context-cta { display: block; margin-top: 22px; }
+      .history-context-cta a { display: inline-block; margin-top: 12px; }
 
-      .history-peak-item strong {
-        color: #8a6a00;
-        font-size: 0.84rem;
+      .history-school-item, .history-milestone {
+        display: grid;
+        grid-template-columns: minmax(140px, 22%) 1fr;
+        gap: 0 16px;
       }
-
-      .history-peak-item span {
-        color: var(--history-head);
-        font-weight: 700;
-        line-height: 1.45;
+      .history-milestone time { grid-row: 1 / 3; }
+      .history-milestone p { margin-top: 0; }
+      .history-number-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+      .history-bib {
+        background: #101112;
+        padding: 20px 24px;
+        max-width: 260px;
+        margin: 0 auto 16px;
+        text-align: center;
+        color: #ffd347;
       }
+      .history-bib__number { font: 700 clamp(3.8rem, 6vw, 5rem)/1 "Oswald", sans-serif; letter-spacing: .04em; }
+      .history-bib__line { height: 3px; background: currentColor; margin: 9px 0 6px; }
+      .history-bib__name { font-size: 1.1rem; font-weight: 800; letter-spacing: .12em; }
+      .history-number-card__meta { color: var(--history-muted); line-height: 1.85; }
+      .history-supplement-note summary { cursor: pointer; font-weight: 700; }
+      .history-term-list { padding-left: 1.2em; }
+      .history-term-list strong { margin-right: .6em; color: var(--history-navy); }
 
-      .history-peak-item em {
-        color: var(--history-head);
-        font-style: normal;
-        font-size: 1rem;
-        font-weight: 800;
-        white-space: nowrap;
+      .history-winter {
+        margin: 16px 0 32px;
+        padding: clamp(16px, 3vw, 32px);
+        background: var(--history-navy);
+        color: white;
       }
-
-      .history-peak-item--top {
-        box-shadow: inset 0 0 0 1px rgba(254, 192, 0, 0.18);
+      .history-winter h3 { margin: 0; color: var(--history-gold); font-size: clamp(1rem, 2vw, 1.35rem); }
+      .history-winter p { color: #e9edf3; margin: .25em 0 1em; }
+      .history-winter dl { margin: 0; }
+      .history-winter dl div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 14px 0;
+        border-top: 1px solid #485265;
+        gap: 4px 16px;
       }
+      .history-winter dt { font-weight: 700; }
+      .history-winter dd { display: flex; justify-content: space-between; gap: 4px; margin: 0; }
+      .history-winter strong { color: var(--history-gold); white-space: nowrap; }
+      .history-winter a { color: var(--history-gold); text-decoration: underline; text-underline-offset: 4px; }
 
-      @keyframes historyDigitFlip {
-        0% {
-          opacity: 0.45;
-          transform: translateY(8px);
-        }
-        100% {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      @media (max-width: 880px) {
+        .history-flow-shell, .history-data-grid { grid-template-columns: minmax(0, 1fr); }
+        .history-flow-current { position: static; }
+        .history-flow-current__eyebrow, .history-flow-current__year, .history-flow-current__label, .history-flow-progress { display: none; }
+        .history-flow-chip { flex: 1; }
+        .history-index__primary, .history-index__other { display: grid; grid-template-columns: 1fr 1fr; }
+        .history-index__primary a { font-size: .92rem; min-height: 48px; gap: 4px; }
+        .history-index summary { grid-column: 1 / -1; min-height: 44px; }
+        .history-winter dl div, .history-number-grid { grid-template-columns: minmax(0, 1fr); }
+        .history-bib { max-width: 178px; }
       }
-
-      @media (max-width: 1080px) {
-        .history-digital-stage,
-        .history-data-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .history-flow-shell {
-          grid-template-columns: 1fr;
-        }
-
-        .history-flow-current {
-          position: relative;
-          top: auto;
-        }
+      @media (max-width: 600px) {
+        .history-flow-card figure { float: none; width: 100%; margin: 0 0 12px; }
+        .history-flow-card { padding-left: 12px; }
+        .history-school-item, .history-milestone { grid-template-columns: 1fr; }
+        .history-school-year, .history-milestone time { margin-bottom: 8px; }
+        .history-peak-item { font-size: .9rem; gap: 6px; }
       }
-
-      @media (max-width: 820px) {
-        .history-digital-stats {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .history-digital-track {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
+      @media (max-width: 360px) {
+        .history-index__primary a::after { content: none; }
+        .history-index__primary a { font-size: .875rem; }
+        .history-winter dd { font-size: .9rem; }
       }
-
-      @media (max-width: 640px) {
-        .history-digital-panel,
-        .history-data-card,
-        .history-flow-current,
-        .history-flow-card {
-          border-radius: 22px;
-        }
-
-        .history-digital-panel,
-        .history-data-card,
-        .history-flow-current {
-          padding: 20px 16px;
-        }
-
-        .history-flow-card {
-          padding: 18px 16px 16px;
-        }
-
-        .history-digital-stats {
-          grid-template-columns: 1fr;
-          gap: 10px;
-        }
-
-        .history-digital-track {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .history-digital-subline span,
-        .history-flow-chip {
-          min-height: 32px;
-          padding: 0 10px;
-          font-size: 0.78rem;
-        }
-
-        .history-flow-card__meta {
-          gap: 6px;
-        }
-
-        .history-flow-badge {
-          font-size: 0.78rem;
-        }
-
-        .history-peak-item {
-          grid-template-columns: auto 1fr auto;
-          padding: 10px 12px;
-        }
-
-        .history-peak-item span {
-          font-size: 0.88rem;
-        }
-
-        .history-peak-item em {
-          font-size: 0.92rem;
-        }
+      @media (prefers-reduced-motion: no-preference) {
+        .history-flow-progress__bar { transition: width .24s ease-out; }
+        .history-flow-card { transition: border-left-color .24s ease-out; }
       }
-
-      @media (prefers-reduced-motion: reduce) {
-        .history-digital-counter.is-changing,
-        .history-flow-card,
-        .history-flow-progress__bar {
-          animation: none !important;
-          transition: none !important;
-        }
-
-        html {
-          scroll-behavior: auto;
-        }
-      }</style>
-    <!-- REVIEW_HISTORY_MOTION_STYLE_END -->      <!-- REVIEW_HISTORY_LINK_STYLE_START -->
-      <style>
-        .history-jump-desktop {
-          display: block;
-          margin-top: 28px;
-        }
-
-        .history-jump-mobile {
-          display: none;
-          margin-top: 24px;
-        }
-
-        .history-jump__label {
-          margin: 0 0 10px;
-          color: #f3d78d;
-          font-size: 0.82rem;
-          font-weight: 800;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-
-        .history-jump__links {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-
-        .history-jump__links a {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          min-height: 42px;
-          padding: 0 16px;
-          border: 1px solid rgba(138, 106, 0, 0.35);
-          border-radius: 999px;
-          background: #fffaf0;
-          color: #2b2418;
-          font-size: 0.92rem;
-          font-weight: 800;
-          text-decoration: none;
-        }
-
-        .history-jump__links a::after {
-          content: "↓";
-          font-size: 0.82em;
-          color: #8a6a00;
-        }
-
-        .history-jump__links a[href="./context/"]::after {
-          content: "→";
-        }
-
-        .history-jump-mobile__primary {
-          margin: 0;
-        }
-
-        .history-jump-mobile__primary .button {
-          min-height: 46px;
-        }
-
-        .history-jump-details {
-          margin-top: 12px;
-          border: 1px solid rgba(138, 106, 0, 0.28);
-          border-radius: 18px;
-          background: rgba(255, 255, 255, 0.06);
-        }
-
-        .history-jump-details summary {
-          display: flex;
-          align-items: center;
-          min-height: 46px;
-          padding: 12px 16px;
-          cursor: pointer;
-          color: #ffffff;
-          font-weight: 800;
-          list-style: none;
-        }
-
-        .history-jump-details summary::-webkit-details-marker {
-          display: none;
-        }
-
-        .history-jump-details[open] summary {
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .history-jump-details .history-jump__links {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 10px;
-          padding: 12px 14px 14px;
-        }
-
-        .history-jump-details .history-jump__links a {
-          justify-content: flex-start;
-          min-height: 44px;
-        }
-
-        .decade-nav {
-          margin-top: 16px;
-          padding: 14px;
-          border-radius: 18px;
-          background: rgba(254, 192, 0, 0.08);
-        }
-
-        .decade-nav__label {
-          margin: 0 0 8px;
-          font-size: 0.78rem;
-          font-weight: 800;
-          letter-spacing: 0.08em;
-          color: #f3d78d;
-          text-transform: uppercase;
-        }
-
-        .history-flow-chips {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-        }
-
-        .history-flow-chip {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          min-height: 34px;
-          padding: 0 10px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.04);
-          color: #ffffff;
-          font-weight: 800;
-          text-decoration: underline;
-          text-decoration-thickness: 1.5px;
-          text-underline-offset: 4px;
-        }
-
-        .history-flow-chip::after {
-          content: "↓";
-          font-size: 0.82em;
-          color: #fec000;
-        }
-
-        .history-flow-chip.is-active {
-          color: #ffd867;
-          background: rgba(254, 192, 0, 0.12);
-          text-decoration-thickness: 2px;
-        }
-
-        .history-cta-card,
-        .history-context-cta {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) auto;
-          gap: 18px;
-          align-items: center;
-          margin-top: 18px;
-          padding: 22px;
-          border-radius: 24px;
-          box-shadow: 0 18px 44px rgba(12, 18, 28, 0.08);
-        }
-
-        .history-cta-card {
-          background: linear-gradient(180deg, #fff8e4 0%, #fffdf7 100%);
-          color: inherit;
-          text-decoration: none;
-        }
-
-        .history-cta-card__copy {
-          display: grid;
-          gap: 6px;
-        }
-
-        .history-cta-card__eyebrow,
-        .history-context-cta__eyebrow {
-          display: inline-block;
-          color: #6f5600;
-          font-size: 0.76rem;
-          font-weight: 800;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-
-        .history-cta-card strong,
-        .history-context-cta h3 {
-          color: var(--history-head);
-          font-size: 1.1rem;
-          line-height: 1.35;
-        }
-
-        .history-cta-card span,
-        .history-context-cta p {
-          color: var(--history-text);
-          line-height: 1.78;
-        }
-
-        .history-cta-card em,
-        .history-cta-button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          min-height: 46px;
-          padding: 0 18px;
-          border-radius: 999px;
-          background: #fec000;
-          color: #191f2a;
-          font-style: normal;
-          font-weight: 800;
-          text-decoration: none;
-          white-space: nowrap;
-        }
-
-        .history-context-cta {
-          background: linear-gradient(180deg, #fff7de 0%, #fffdf8 100%);
-        }
-
-        .history-context-cta__copy {
-          display: grid;
-          gap: 6px;
-        }
-
-        .history-context-cta h3,
-        .history-context-cta p {
-          margin: 0;
-        }
-
-        .history-cta-card,
-        .history-context-cta .history-cta-button,
-        .history-jump__links a,
-        .history-flow-chip {
-          transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
-        }
-
-        .history-cta-card:hover,
-        .history-cta-card:focus-visible,
-        .history-jump__links a:hover,
-        .history-jump__links a:focus-visible,
-        .history-flow-chip:hover,
-        .history-flow-chip:focus-visible,
-        .history-context-cta .history-cta-button:hover,
-        .history-context-cta .history-cta-button:focus-visible {
-          transform: translateY(-1px);
-          box-shadow: 0 16px 34px rgba(12, 18, 28, 0.14);
-        }
-
-        .history-jump__links a:hover,
-        .history-jump__links a:focus-visible {
-          background: #fec000;
-          color: #191f2a;
-        }
-
-        .history-flow-chip:hover,
-        .history-flow-chip:focus-visible {
-          background: rgba(254, 192, 0, 0.18);
-          color: #ffffff;
-        }
-
-        .history-cta-card:focus-visible,
-        .history-cta-button:focus-visible,
-        .history-jump__links a:focus-visible,
-        .history-flow-chip:focus-visible,
-        .history-jump-details summary:focus-visible {
-          outline: 3px solid rgba(254, 192, 0, 0.45);
-          outline-offset: 3px;
-        }
-
-        .history-flow-badge,
-        .history-bib,
-        .history-kpi,
-        .history-digital-stat,
-        .history-era__year {
-          cursor: default;
-        }
-
-        .history-supplement-note p:last-of-type {
-          margin-bottom: 0;
-        }
-
-        @media (max-width: 860px) {
-          .history-jump-desktop {
-            display: none;
-          }
-
-          .history-jump-mobile {
-            display: block;
-          }
-        }
-
-        @media (max-width: 760px) {
-          .history-cta-card,
-          .history-context-cta {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 14px;
-          }
-
-          .history-cta-card em,
-          .history-context-cta .history-cta-button {
-            width: 100%;
-            min-height: 46px;
-            justify-content: center;
-            padding-block: 10px;
-            text-align: center;
-            white-space: normal;
-            overflow-wrap: anywhere;
-          }
-
-          .history-jump-details summary {
-            min-height: 46px;
-          }
-        }
-      </style>
-      <!-- REVIEW_HISTORY_LINK_STYLE_END -->      <!-- REVIEW_HISTORY_HERO_BALANCE_STYLE_START -->
-      <style>
-        .history-digital-stats {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: clamp(12px, 1.4vw, 18px);
-          align-content: stretch;
-        }
-
-        .history-digital-stat {
-          min-width: 0;
-          min-height: 164px;
-          padding: clamp(20px, 1.8vw, 24px);
-          border-radius: 28px;
-          background: linear-gradient(180deg, #fffdfa 0%, #fff8ee 100%);
-        }
-
-        .history-digital-stat > span.history-digital-stat__label {
-          display: block;
-          margin-bottom: 12px;
-          color: #8a6a00;
-          font-size: clamp(1rem, 1.1vw, 1.08rem);
-          font-weight: 800;
-          letter-spacing: 0.02em;
-        }
-
-        .history-digital-stat .history-digital-stat__number {
-          display: inline-flex;
-          align-items: baseline;
-          flex-wrap: nowrap;
-          gap: 0.12em;
-          white-space: nowrap;
-          color: #111827;
-          font-family: "Oswald", "Noto Sans JP", sans-serif;
-          font-size: clamp(1.9rem, 2.35vw, 2.25rem);
-          font-weight: 700;
-          line-height: 1.05;
-          letter-spacing: 0.005em;
-        }
-
-        .history-digital-stat .history-digital-stat__number--range {
-          font-size: clamp(1.75rem, 2.2vw, 2.1rem);
-          letter-spacing: -0.01em;
-        }
-
-        .history-digital-stat .history-digital-stat__number--minor {
-          font-size: clamp(1.9rem, 2.35vw, 2.25rem);
-          letter-spacing: 0;
-        }
-
-        .history-digital-stat span.history-digital-stat__unit {
-          display: inline;
-          margin: 0;
-          color: inherit;
-          font-size: 0.66em;
-          font-family: "Noto Sans JP", sans-serif;
-          font-weight: 800;
-          line-height: 1;
-          letter-spacing: 0;
-          text-transform: none;
-        }
-
-        .history-digital-stat span.history-digital-stat__separator {
-          display: inline;
-          margin: 0;
-          color: #8a6a00;
-          font-size: 0.78em;
-          font-family: "Noto Sans JP", sans-serif;
-          font-weight: 800;
-          line-height: 1;
-          letter-spacing: 0;
-          text-transform: none;
-        }
-
-        .history-digital-stat .history-digital-stat__sub {
-          display: block;
-          margin-top: 8px;
-          color: #8a6a00;
-          font-size: clamp(1rem, 1.2vw, 1.08rem);
-          font-weight: 800;
-          line-height: 1.45;
-        }
-
-        .history-digital-stat .history-digital-stat__sub--range {
-          max-width: 18rem;
-          font-size: clamp(1.5rem, 1.8vw, 1.75rem);
-          letter-spacing: -0.01em;
-        }
-
-        .history-digital-stat .history-digital-stat__text {
-          margin-top: 10px !important;
-          color: #4b5563;
-          line-height: 1.6;
-          font-size: clamp(1.125rem, 1.3vw, 1.2rem);
-        }
-
-        .history-digital-stat strong {
-          margin-bottom: 0;
-        }
-
-        .history-digital-stat span.history-digital-stat__value {
-          display: inline;
-          margin: 0;
-          color: inherit;
-          font-size: inherit;
-          font-family: inherit;
-          font-weight: inherit;
-          letter-spacing: inherit;
-          line-height: inherit;
-          text-transform: none;
-          white-space: nowrap;
-        }
-
-        @media (max-width: 640px) {
-          .history-digital-stat {
-            min-height: 0;
-          }
-
-          .history-digital-stat .history-digital-stat__number,
-          .history-digital-stat .history-digital-stat__number--minor {
-            font-size: clamp(1.8rem, 7vw, 2.1rem);
-          }
-
-          .history-digital-stat .history-digital-stat__sub--range {
-            font-size: clamp(1.25rem, 5vw, 1.45rem);
-          }
-        }
-
-        .history-hero-milestones {
-          margin-top: 26px;
-          display: grid;
-          gap: 16px;
-        }
-
-        .history-hero-milestone-group {
-          display: grid;
-          gap: 10px;
-        }
-
-        .history-hero-milestone-title {
-          margin: 0;
-          color: rgba(255, 255, 255, 0.72);
-          font-size: 0.78rem;
-          font-weight: 800;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-
-        .history-hero-milestone-list {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 9px;
-        }
-
-        .history-hero-milestone {
-          display: inline-grid;
-          grid-template-columns: auto;
-          gap: 2px;
-          min-height: 44px;
-          padding: 8px 13px;
-          border-radius: 16px;
-          background: rgba(255, 255, 255, 0.10);
-          border: 1px solid rgba(254, 192, 0, 0.24);
-          color: #ffffff;
-          cursor: default;
-        }
-
-        .history-hero-milestone b {
-          font-family: "Oswald", sans-serif;
-          font-size: 1.15rem;
-          line-height: 1;
-          letter-spacing: 0.04em;
-        }
-
-        .history-hero-milestone span {
-          font-size: 0.78rem;
-          line-height: 1.35;
-          color: rgba(255, 255, 255, 0.86);
-          font-weight: 800;
-        }
-
-        .history-hero-milestone--key {
-          background: rgba(254, 192, 0, 0.20);
-          border-color: rgba(254, 192, 0, 0.55);
-        }
-
-        .history-hero-milestone--anniversary {
-          background: rgba(255, 255, 255, 0.16);
-          border-color: rgba(255, 255, 255, 0.30);
-        }
-
-        @media (max-width: 860px) {
-          .history-digital-stats {
-            grid-template-columns: 1fr;
-          }
-
-          .history-digital-stat {
-            min-height: auto;
-          }
-
-          .history-digital-stat__number {
-            font-size: clamp(2.4rem, 11vw, 3.35rem);
-          }
-
-          .history-digital-stat__number--range {
-            font-size: clamp(2rem, 8vw, 2.8rem);
-          }
-        }
-
-        @media (max-width: 760px) {
-          .history-hero-milestone-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-
-          .history-hero-milestone {
-            min-width: 0;
-          }
-
-          .history-hero-milestone span {
-            font-size: 0.74rem;
-          }
-        }
-      </style>
-      <!-- REVIEW_HISTORY_HERO_BALANCE_STYLE_END -->
-</head>
-  <body><header class="site-header">
+    </style>
+    <link rel="stylesheet" href="../assets/css/fantasista.css?v=20261213" />
+  </head>
+  <body data-fantasista="history"><a href="#main-content" class="skip-main">本文へ移動</a>
+    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../" aria-label="FANTASISTA ホームへ戻る">
           <img class="brand__logo" src="../assets/img/logo-wordmark-dark.png" alt="東京理科大学舞踏研究部 FANTASISTA" />
@@ -1786,7 +286,8 @@
           <a href="../contact/"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
-                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -1807,136 +308,47 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="page-hero history-hero">
         <div class="page-hero__grid" aria-hidden="true"></div>
         <img class="page-hero__seal" src="../assets/img/university-seal.png" alt="" aria-hidden="true" />
         <div class="container page-hero__inner">
           <p class="page-hero__eyebrow"><span class="label-ja">歩み</span><span class="label-en">History</span></p>
-          <h1 class="page-hero__title"><span class="title-break-unit">東京理科大学</span><wbr><span class="title-break-unit">舞踏研究部</span><wbr><span class="title-break-unit">HISTORY</span></h1>
-          <p class="page-hero__lead">
-            1966年の創部から、世代を超えて受け継がれてきたダンスとつながりの記録。
-          </p>
-          <p class="history-hero-note">
-            年表では、創部期から現在までの主な節目を年代順に整理します。1966年創部の舞踏研究部は2026年に60周年を迎え、その記念FESTAを2026年度内の2027年2月11日に開催します。
-          </p>
+          <h1 class="page-hero__title">舞研の歩み</h1>
+          <p class="page-hero__lead">1966年の創部から、東京理科大学舞踏研究部が60周年を迎えた2026年まで。仲間を集めた先輩たちの足跡と、フロアに残した記録をたどります。</p>
+        </div>
+      </section>
 
-                                        <!-- REVIEW_HISTORY_HERO_STATS_START -->
-          <div class="history-digital-stage" aria-label="歴史の主要数字">
-            <div class="history-digital-panel">
-              <p class="history-digital-panel__eyebrow">東京理科大学舞踏研究部 HISTORY</p>
-              <div class="history-digital-counter" data-history-hero-year data-sequence="1966,1996,2004,2006,2016,2018,2019,2026" data-final="1966-2026">1966-2026</div>
-              <div class="history-digital-subline">
-                <span>1966 創部</span>
-                <span>60年の歩み</span>
-                <span>560名の卒部年度記録</span>
-              </div>
-              <p class="history-digital-note">
-                1966年の創部から、1996年の冬全サンバ優勝による初の全日本制覇、2004年のⅠ部校昇格、2006年の夏全・冬全での優勝へ。2016年の50周年とフォーメーションの躍進、2018年の冬全フォーメーション初出場、2019年まで続く全国大会での成果を経て、舞踏研究部の歩みは60周年へとつながっています。
-              </p>
-
-              <div class="history-hero-milestones" aria-label="歴史の重要な節目">
-                <div class="history-hero-milestone-group">
-                  <p class="history-hero-milestone-title">部の始まりと節目</p>
-                  <div class="history-hero-milestone-list">
-                    <span class="history-hero-milestone history-hero-milestone--anniversary"><b>1966</b><span>創部</span></span>
-                    <span class="history-hero-milestone history-hero-milestone--anniversary"><b>2026</b><span>60周年</span></span>
-                  </div>
-                </div>
-
-                <div class="history-hero-milestone-group">
-                  <p class="history-hero-milestone-title">競技史の転機</p>
-                  <div class="history-hero-milestone-list">
-                    <span class="history-hero-milestone"><b>1996</b><span>冬全初制覇</span></span>
-                    <span class="history-hero-milestone"><b>2004</b><span>Ⅰ部校昇格</span></span>
-                    <span class="history-hero-milestone history-hero-milestone--key"><b>2006</b><span>夏全・冬全優勝</span></span>
-                  </div>
-                </div>
-
-                <div class="history-hero-milestone-group">
-                  <p class="history-hero-milestone-title">近年の躍進</p>
-                  <div class="history-hero-milestone-list">
-                    <span class="history-hero-milestone history-hero-milestone--key"><b>2016</b><span>50周年・FM躍進</span></span>
-                    <span class="history-hero-milestone"><b>2018</b><span>冬全FM初出場</span></span>
-                    <span class="history-hero-milestone"><b>2019</b><span>冬全4年連続優勝</span></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="history-digital-stats">
-              <article class="history-digital-stat">
-                <span class="history-digital-stat__label">創部</span>
-                <strong class="history-digital-stat__number">1966<span class="history-digital-stat__unit">年</span></strong>
-                <p class="history-digital-stat__text">現在につながる本格的な歩みの始まりです。</p>
-              </article>
-
-              <article class="history-digital-stat">
-                <span class="history-digital-stat__label">卒部年度記録</span>
-                <strong class="history-digital-stat__number"><span class="history-digital-stat__value" data-count-to="560">560</span><span class="history-digital-stat__unit">名</span></strong>
-                <p class="history-digital-stat__text">卒部年度を確認できる公開用集計です。</p>
-              </article>
-
-              <article class="history-digital-stat">
-                <span class="history-digital-stat__label">最多年度</span>
-                <strong class="history-digital-stat__number">2003<span class="history-digital-stat__unit">年</span><span class="history-digital-stat__separator">/</span><span class="history-digital-stat__number history-digital-stat__number--minor"><span class="history-digital-stat__value" data-count-to="20">20</span><span class="history-digital-stat__unit">名</span></span></strong>
-                <p class="history-digital-stat__text">卒部年度別集計で人数が最も多い年度です。</p>
-              </article>
-
-              <article class="history-digital-stat">
-                <span class="history-digital-stat__label">最も厚かった4年間</span>
-                <strong class="history-digital-stat__number"><span class="history-digital-stat__value" data-count-to="68">68</span><span class="history-digital-stat__unit">名</span></strong>
-                <span class="history-digital-stat__sub history-digital-stat__sub--range">2002-2005年卒 / 2003-2006年卒</span>
-                <p class="history-digital-stat__text">4年間で見た世代の厚みが最も大きい時期です。</p>
-              </article>
-            </div>
-          </div>
-
-          <p class="history-hero-footnote">※FANTASISTAの登録記録総数562名のうち、このページでは卒部年度を確認できる560名を集計対象にしています。記録対象期間は1968年卒〜2025年卒です。</p>
-          <!-- REVIEW_HISTORY_HERO_STATS_END -->
-                                                                                                                                  <!-- REVIEW_HISTORY_POLISH_JUMP_START -->
-          <div class="history-jump-desktop">
-            <p class="history-jump__label">このページの目次</p>
-            <div class="history-jump__links">
-              <a href="#history-flow">あゆみ</a>
-              <a href="#history-data-story">卒部年度記録</a>
-              <a href="#history-schools">共同加盟校</a>
-              <a href="#history-numbers">背番号</a>
-              <a href="#history-results">競技史</a>
-              <a href="#history-competition-context">競技ダンスの補助線</a>
-              <a href="#history-anniversary">60周年</a>
-              <a href="./context/">競技ダンス背景資料</a>
-            </div>
-          </div>
-
-          <div class="history-jump-mobile">
-            <p class="history-jump-mobile__primary">
-              <a class="button button--ghost" href="./context/">競技ダンス背景資料を見る</a>
-            </p>
-
-            <details class="history-jump-details">
-              <summary>このページの目次を開く</summary>
-              <div class="history-jump__links">
-                <a href="#history-flow">あゆみ</a>
+      <nav class="history-index" aria-label="舞研の歩みの目次">
+        <div class="container">
+          <div class="history-index__primary">
+            <a href="#history-flow">60年の年表</a>
+            <a href="#history-results">夏全・冬全の戦績</a>
+            <a href="#history-regular">東部戦の団体成績</a>
+            <a href="#winter-2026">2026年冬全</a>
+            <details>
+              <summary>その他の記録</summary>
+              <div class="history-index__other">
                 <a href="#history-data-story">卒部年度記録</a>
                 <a href="#history-schools">共同加盟校</a>
                 <a href="#history-numbers">背番号</a>
-                <a href="#history-results">競技史</a>
-                <a href="#history-competition-context">競技ダンスの補助線</a>
-                <a href="#history-anniversary">60周年</a>
+                <a href="#history-terms">用語メモ</a>
+                <a href="#history-record-notes">理工戦・東部戦の補足</a>
+                <a href="#history-competition-context">競技種目と大会の変遷</a>
                 <a href="./context/">競技ダンス背景資料</a>
+                <a href="#history-anniversary">60周年</a>
               </div>
             </details>
           </div>
-          <!-- REVIEW_HISTORY_POLISH_JUMP_END -->
         </div>
-      </section><!-- REVIEW_HISTORY_FLOW_START -->
+      </nav>
+
+      <!-- REVIEW_HISTORY_FLOW_START -->
       <section class="page-section page-section--light" id="history-flow">
         <div class="container">
           <div class="section-head">
             <p class="section-head__kicker">Chronicle</p>
-            <h2>東京理科大学舞踏研究部の歩み</h2>
-            <p>年表では、創部期から現在までの主な節目を年代順に整理します。</p>
+            <h2>60年の年表</h2>
           </div>
 
           <div class="history-flow-shell">
@@ -1950,7 +362,7 @@
 
               <div class="decade-nav" aria-label="年代へ移動">
                 <p class="decade-nav__label">年代へ移動</p>
-                <div class="history-flow-chips" aria-label="年代チップ">
+                <div class="history-flow-chips" aria-label="年代別の年表">
                   <a class="history-flow-chip is-active" data-decade-chip="1960s" href="#history-prep">1960s</a>
                   <a class="history-flow-chip" data-decade-chip="1970s" href="#history-1970s">1970s</a>
                   <a class="history-flow-chip" data-decade-chip="1980s" href="#history-1980s">1980s</a>
@@ -1963,170 +375,140 @@
             </aside>
 
             <div class="history-flow-list">
-              <article id="history-prep" class="history-flow-card is-active" data-year="1965" data-display="1965" data-label="準備の始まり" data-decade="1960s" data-progress="0">
+              <article id="history-prep" class="history-flow-card is-active" data-display="1965" data-decade="1960s">
                 <div class="history-flow-card__year">1965</div>
                 <h3>準備の始まり</h3>
-                <p>1960年代半ば、現在につながる東京理科大学舞踏研究部の歩みが始まります。のちのFANTASISTAへとつながる土台が、この時期に形づくられていきました。</p>
-                <div class="history-flow-card__meter"><span style="width: 3%;"></span></div>
+                <p>大学の近くにあった小柳ダンス教室で、理科大の学生たちが顔を合わせました。学内でも踊れるようにと声をかけ合い、仲間を集め始めます。</p>
               </article>
 
-              <article class="history-flow-card" data-year="1966" data-display="1966" data-label="創部" data-decade="1960s" data-progress="5">
+              <article class="history-flow-card" data-display="1966" data-decade="1960s">
                 <div class="history-flow-card__year">1966</div>
-                <h3>創部</h3>
-                <p>1966年、東京理科大学舞踏研究部としての歩みが本格的に始まりました。現在まで続く歴史の起点として、部の記憶に刻まれている節目です。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">1966 創部</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 8%;"></span></div>
+                <figure>
+                  <img src="../assets/img/festa60/founding-decade/1960s-training.webp" width="1400" height="927" alt="1960年代後半、創部初期に部員が組んでダンスを練習する様子" loading="lazy" decoding="async" />
+                  <figcaption>1960年代後半 創部初期の練習風景</figcaption>
+                </figure>
+                <h3>自分たちで舞研をつくる</h3>
+                <p>同級生を誘う人、大学への届出を進める人。役割を分け合って、東京理科大学舞踏研究部を立ち上げました。練習場所の確保から音楽の準備まで、部員たちが担いました。</p>
               </article>
 
-              <article class="history-flow-card" data-year="1968" data-display="1968" data-label="初期卒部世代" data-decade="1960s" data-progress="10">
+              <article class="history-flow-card" data-display="1968" data-decade="1960s">
                 <div class="history-flow-card__year">1968</div>
-                <h3>初期卒部世代</h3>
-                <p>卒部年度の記録は1968年から確認できます。1968年は2名、1969年は5名と、初期の小さな歩みが後の大きな広がりにつながっていきました。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge">1968年 2名</span>
-                  <span class="history-flow-badge">1969年 5名</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 14%;"></span></div>
+                <h3>理工科系の大学に声をかける</h3>
+                <p>理科大も優勝を目指せる大会を自分たちで開こう。山本俊彦さんが理工科系の大学に呼びかけ、10月20日に第1回の理工戦が開かれました。理科大は第1回から団体10連覇を果たします。<a href="#history-record-notes">理工戦の沿革を見る</a></p>
+                <p>FANTASISTAに残る卒部年度の記録もこの年から始まります。1968年卒は2名、翌年は5名です。</p>
               </article>
 
-              <article id="history-1970s" class="history-flow-card" data-year="1975" data-display="1975" data-label="1970年代 組織の基礎" data-decade="1970s" data-progress="22">
+              <article id="history-1970s" class="history-flow-card" data-display="1970s" data-decade="1970s">
                 <div class="history-flow-card__year">1970年代</div>
-                <h3>組織体制の基礎が形づくられる</h3>
-                <p>1970年代、Ⅰ部・Ⅱ部それぞれの活動を経て、後の組織体制の基礎が形づくられていきました。卒部年度別の集計人数も増え、世代の広がりが見え始めます。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge">1970年代 93名</span>
-                  <span class="history-flow-badge">ピーク 1975年 15名</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 26%;"></span></div>
+                <h3>仲間でつくったフォーメーション</h3>
+                <p>1974年、部員たちが振り付けや隊形を考え、フォーメーションを踊りました。競技で頭角を現した年でしたが、翌年以降は苦戦が続きます。1976年には創部10周年を迎え、赤羽会館で記念祝賀会を開きました。</p>
+                <div class="history-flow-card__meta"><span class="history-flow-badge">1970年代卒は93名、最多は1975年卒の15名</span></div>
               </article>
 
-              <article id="history-1980s" class="history-flow-card" data-year="1987" data-display="1987" data-label="1980年代 連携と成長" data-decade="1980s" data-progress="35">
+              <article id="history-1980s" class="history-flow-card" data-display="1980s" data-decade="1980s">
                 <div class="history-flow-card__year">1980年代</div>
-                <h3>パートナー校との連携と競技面の成長</h3>
-                <p>1980年代、東京成徳大学との連携を深めながら、競技面でも着実に力をつけていきました。卒部年度別の集計から見ても、厚みのある時代だったことがうかがえます。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge">1980年代 114名</span>
-                  <span class="history-flow-badge history-flow-badge--peak">1987年 17名</span>
-                  <span class="history-flow-badge">1984-1987年卒 54名</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 40%;"></span></div>
+                <figure>
+                  <img src="../assets/img/archive/1987-1996/1107692152682240.webp" width="1600" height="1119" alt="1987年 夏合宿" loading="lazy" decoding="async" />
+                  <figcaption>1987年 夏合宿</figcaption>
+                </figure>
+                <h3>一部と二部で練習をともにし、夏全団体5位へ</h3>
+                <p>東京成徳や女子栄養大学の仲間と活動を重ね、1980年代後半には理科大の一部生と二部生が一緒に活動するようになりました。1989年、夏の全日本戦（夏全）で理科大は団体5位に入りました。</p>
+                <div class="history-flow-card__meta"><span class="history-flow-badge">1980年代卒は114名、最多は1987年卒の17名</span></div>
               </article>
 
-              <article id="history-1996" class="history-flow-card" data-year="1996" data-display="1996" data-label="初の全日本優勝" data-decade="1990s" data-progress="47">
+              <article id="history-1996" class="history-flow-card" data-display="1996" data-decade="1990s">
                 <div class="history-flow-card__year">1996</div>
-                <h3>初の全日本優勝</h3>
-                <p>1996年、田中・木戸組が冬全サンバの部で優勝。理科大舞踏研究部として初の全日本優勝を果たし、部の歴史を語るうえで大きな節目となりました。映画『Shall we ダンス？』やテレビ番組をきっかけとした社交ダンスブームも重なり、新入部員が大きく増加。ALL理科大舞踏研究部としての一体感が高まっていきます。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">1996 冬全サンバ 優勝</span>
-                  <span class="history-flow-badge">理科大舞踏研究部初の全日本優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 51%;"></span></div>
+                <h3>理科大初の全日本優勝</h3>
+                <p>1990年代前半の低迷を経て、理科大の一部・二部、成徳、栄大の四つの舞研が「ALL理科大」として結束。映画『Shall we ダンス？』やテレビ番組で社交ダンスが注目され、新入部員も増えました。</p>
+                <p>冬の全日本戦（冬全）で田中・木戸組がサンバを制し、理科大に初めての全日本優勝をもたらしました。</p>
               </article>
 
-              <article class="history-flow-card" data-year="1999" data-display="1999" data-label="全国大会での成果" data-decade="1990s" data-progress="55">
+              <article class="history-flow-card" data-display="1999" data-decade="1990s">
                 <div class="history-flow-card__year">1999</div>
-                <h3>夏全ラテン優勝</h3>
-                <p>1999年、伊從・大崎組が夏全ラテンで優勝。1996年に続く全国大会での大きな成果として、部の競技史に鮮やかな節目を刻みました。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">1999 夏全ラテン 優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 58%;"></span></div>
+                <h3>夏全でも初優勝</h3>
+                <p>伊從彰造・大崎真由子組が夏全ラテン総合で優勝。冬全での初制覇から3年、夏全でも初めて理科大の選手が頂点に立ちました。</p>
               </article>
 
-              <article id="history-2001" class="history-flow-card" data-year="2001" data-display="2001" data-label="団体優勝と存在感" data-decade="2000s" data-progress="62">
+              <article id="history-2001" class="history-flow-card" data-display="2001" data-decade="2000s">
                 <div class="history-flow-card__year">2001</div>
-                <h3>団体と個人の両面で成果</h3>
-                <p>2001年、東部Ⅱ部戦で団体優勝。三森・高橋組が夏全モダン総合で準優勝し、冬全クイックステップでも準優勝するなど、個人成績でも全国大会上位入賞が続き、競技面での存在感を大きく高めました。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">東部Ⅱ部戦 団体優勝</span>
-                  <span class="history-flow-badge">2001 夏全モダン 準優勝</span>
-                  <span class="history-flow-badge">2001 冬全クイック 準優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 65%;"></span></div>
+                <h3>東部Ⅱ部戦の団体優勝から、秋のⅠ部戦へ</h3>
+                <p>杉野貴史主将の代が東部Ⅱ部戦で団体優勝し、秋のⅠ部戦に出場。個人では三森秀明・高橋里穂組が夏全モダン総合、冬全クイックステップでともに準優勝しました。</p>
               </article>
 
-              <article class="history-flow-card" data-year="2004" data-display="2004-2005" data-label="Ⅰ部校昇格" data-decade="2000s" data-progress="69">
-                <div class="history-flow-card__year">2004 - 2005</div>
-                <h3>Ⅰ部校昇格と団体上位</h3>
-                <p>2004年、Ⅰ部校へ昇格。2005年には夏全団体5位、冬全団体3位を記録しました。個人戦でもクイックステップ準優勝、ワルツ・ルンバ・パソドブレ4位など複数種目で上位進出が続き、層の厚いチームとして大きな成果を残しました。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">Ⅰ部校昇格</span>
-                  <span class="history-flow-badge">2005 冬全団体 3位</span>
-                  <span class="history-flow-badge">2005 冬全クイック 準優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 72%;"></span></div>
+              <article class="history-flow-card" data-display="2004–2005" data-decade="2000s">
+                <div class="history-flow-card__year">2004–2005</div>
+                <figure>
+                  <img src="../assets/img/archive/1997-2006/1107721079346014.webp" width="1123" height="815" alt="2005年 冬全" loading="lazy" decoding="async" />
+                  <figcaption>2005年 冬全</figcaption>
+                </figure>
+                <h3>東部Ⅰ部校に昇格、冬全で団体3位</h3>
+                <p>2004年に東部Ⅰ部校へ昇格。翌年は春も秋も東部戦で団体4位に入り、夏全は団体5位。冬全ではクイックステップ準優勝をはじめ、ワルツ、ルンバ、パソドブレで4位、タンゴ、サンバで5位に入り、団体3位を収めました。</p>
               </article>
 
-              <article class="history-flow-card" data-year="2006" data-display="2006" data-label="競技史に残る一年" data-decade="2000s" data-progress="75">
+              <article class="history-flow-card" data-display="2006" data-decade="2000s">
                 <div class="history-flow-card__year">2006</div>
-                <h3>競技史に残る一年</h3>
-                <p>2006年、豊嶋・岸野組が夏全ラテン総合で優勝し、冬全チャチャチャでは理科大初優勝。室伏・前川組の冬全ワルツ3位、長谷川・吉田組の冬全サンバ4位もあり、部の競技史に残る一年となりました。2000年代前半は、卒部年度別の集計人数でもとくに層の厚い時期です。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">2006 夏全ラテン 優勝</span>
-                  <span class="history-flow-badge">2006 冬全チャチャチャ 優勝</span>
-                  <span class="history-flow-badge">2002・2003年 4年間 68名</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 78%;"></span></div>
+                <h3>豊嶋・岸野組が夏と冬の全日本を制す</h3>
+                <p>豊嶋・岸野組が夏全ラテン総合に続き、冬全チャチャチャで理科大初の優勝。同じ冬全で室伏・前川組がワルツ3位、長谷川・吉田組がサンバ4位に入りました。</p>
+                <div class="history-flow-card__meta"><span class="history-flow-badge">2002〜2005年卒、2003〜2006年卒は各68名</span></div>
               </article>
 
-              <article class="history-flow-card" data-year="2008" data-display="2008-2009" data-label="冬全クイック連覇" data-decade="2000s" data-progress="82">
-                <div class="history-flow-card__year">2008 - 2009</div>
-                <h3>冬全クイック連覇と上位進出の広がり</h3>
-                <p>2008年、松本・水島組が冬全クイックステップの部で優勝。2009年には別の組である若代・伊藤組も同種目で優勝し、理科大として冬全クイック2年連続優勝を達成しました。あわせて2009年には夏全ラテン3位、冬全ルンバ準優勝、冬全チャチャチャ3位など、全国大会での上位進出が広がりました。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge history-flow-badge--peak">2008 冬全クイック 優勝</span>
-                  <span class="history-flow-badge">2009 冬全クイック 優勝</span>
-                  <span class="history-flow-badge">2009 冬全ルンバ 準優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 84%;"></span></div>
+              <article class="history-flow-card" data-display="2008–2009" data-decade="2000s">
+                <div class="history-flow-card__year">2008–2009</div>
+                <h3>モダン種目で初の全日本優勝</h3>
+                <p>2008年、松本了・水島亜紗美組が冬全クイックステップで優勝。理科大にとって、全日本のモダン種目で初めての優勝でした。この年、卒部生の交流と現役支援を担うOBOG会「FANTASISTA」も発足しました。</p>
+                <p>2009年は若代愼・伊藤沙織組が同じ種目を制し、理科大は2年連続優勝。ラテンでも夏全3位、冬全ルンバ準優勝、チャチャチャ3位を記録しました。</p>
               </article>
 
-                            <article id="history-2010s" class="history-flow-card" data-year="2010" data-display="2010-2016" data-label="新体制と50周年" data-decade="2010s" data-progress="90">
-                <div class="history-flow-card__year">2010 - 2016</div>
-                <h3>新体制と活動再開、50周年へ</h3>
-                <p>2010年、初の女性主将のもとで新たな体制へ。若代・伊藤組は冬全で唯一となる3年連続上位決勝進出を果たし、2010年はワルツ準優勝。2012年の夏全ラテン5位・冬全ルンバ4位などを経て、2014年には活動体制を見直す期間を越え、OBOGの支援も受けながら活動を再開しました。2016年には創部50周年記念パーティー、Ⅰ部校へ昇格、フォーメーション春東部2位、理科大初の冬全ルンバ優勝、東京音楽大学の参加などの節目が重なりました。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge">女性主将の誕生</span>
-                  <span class="history-flow-badge">2010 冬全ワルツ 準優勝</span>
-                  <span class="history-flow-badge">2016 FM春東部 2位</span>
-                  <span class="history-flow-badge history-flow-badge--peak">2016 冬全ルンバ 優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 92%;"></span></div>
+              <article id="history-2010s" class="history-flow-card" data-display="2010" data-decade="2010s">
+                <div class="history-flow-card__year">2010</div>
+                <figure>
+                  <img src="../assets/img/archive/2007-2016/1107756092675846.webp" width="1600" height="1200" alt="2010年 新歓ハイク" loading="lazy" decoding="async" />
+                  <figcaption>2010年 新歓ハイク</figcaption>
+                </figure>
+                <h3>学習院大学の加盟と、団体戦の低迷</h3>
+                <p>初の女性主将を迎えた2010年、学習院大学が共同加盟校に加わりました。4月の新歓では男女ともに多くの新入部員を迎えましたが、大会に出る上級生のカップルは不足していました。</p>
+                <p>春東部は団体16位で、東部Ⅰ部校に残れませんでした。夏全では若代愼・伊藤沙織組がモダン総合5位。団体は東部Ⅱ部戦で10位にとどまり、秋のⅠ部戦に出場できる上位6校に届きませんでした。冬全では若代・伊藤組が3年連続で上位決勝に進み、ワルツで準優勝しました。</p>
               </article>
 
-                            <article class="history-flow-card" data-year="2017" data-display="2017-2019" data-label="全国大会での好成績" data-decade="2010s" data-progress="96">
-                <div class="history-flow-card__year">2017 - 2019</div>
-                <h3>全国大会で優勝者を重ねて輩出</h3>
-                <p>2017年の冬全クイックステップ優勝、2018年の夏全ラテン複数組決勝進出と冬全ルンバ優勝・冬全チャチャチャ3位、2018年の冬全フォーメーション初出場、2019年の理科大初となる冬全タンゴ優勝と、全国大会での好成績が続きました。2019年には、2016年から続く冬全4年連続優勝の節目も重なります。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge">2017 冬全クイック 優勝</span>
-                  <span class="history-flow-badge">2018 夏全ラテン 複数組決勝進出</span>
-                  <span class="history-flow-badge">2018 冬全FM 初出場</span>
-                  <span class="history-flow-badge">2018 冬全ルンバ 優勝</span>
-                  <span class="history-flow-badge history-flow-badge--peak">2019 冬全4年連続優勝</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 97%;"></span></div>
+              <article class="history-flow-card" data-display="2012–2015" data-decade="2010s">
+                <div class="history-flow-card__year">2012–2015</div>
+                <h3>秋のⅠ部戦への復帰と活動停止</h3>
+                <p>2012年、東部Ⅱ部戦で団体6位となり、秋のⅠ部戦に再び出場。個人でも夏全ラテン5位、冬全ルンバ4位を記録しました。</p>
+                <p>2014年には部活動が一時停止となりました。幹部と卒部生が運営の立て直しを話し合い、先輩たちも練習会を開いて活動再開を支えました。2015年には再び秋のⅠ部戦に出場しました。</p>
               </article>
 
-              <article id="history-2020s" class="history-flow-card" data-year="2020" data-display="2020-2025" data-label="制約下でも続いた歩み" data-decade="2020s" data-progress="99">
-                <div class="history-flow-card__year">2020 - 2025</div>
-                <h3>制約下でも続いた歩み</h3>
-                <p>2020年、新型コロナウイルスの影響により活動や大会が大きく制限される中でも、鈴木・寺坂組が冬全ワルツの部で準優勝という成果を残しました。2021年には夏全ラテン5位と冬全チャチャチャ3位、2022年には澁谷・浅田組が冬全チャチャチャの部で準優勝、2025年には冬全パソドブレ4位と、制約を越えて全国大会での実績が続いています。</p>
-                <div class="history-flow-card__meta">
-                  <span class="history-flow-badge">2020 冬全ワルツ 準優勝</span>
-                  <span class="history-flow-badge">2022 冬全チャチャチャ 準優勝</span>
-                  <span class="history-flow-badge">2025 冬全パソドブレ 4位</span>
-                </div>
-                <div class="history-flow-card__meter"><span style="width: 99%;"></span></div>
+              <article class="history-flow-card" data-display="2016" data-decade="2010s">
+                <div class="history-flow-card__year">2016</div>
+                <h3>創部50周年、東部Ⅰ部校に復帰</h3>
+                <p>春東部は団体5位、フォーメーションは準優勝。東京音楽大学の仲間が加わり、秋には現役と卒部生が創部50周年記念FESTAに集いました。冬全ルンバでは理科大初の優勝を果たしました。</p>
               </article>
 
-              <article class="history-flow-card" data-year="2026" data-display="2026" data-label="これからへ" data-decade="2020s" data-progress="100">
+              <article class="history-flow-card" data-display="2017–2019" data-decade="2010s">
+                <div class="history-flow-card__year">2017–2019</div>
+                <figure>
+                  <img src="../assets/img/archive/2017-2026/776513109355428.webp" width="960" height="719" alt="2018年フォーメーション" loading="lazy" decoding="async" />
+                  <figcaption>2018年フォーメーション</figcaption>
+                </figure>
+                <h3>四つの代がつないだ冬全優勝</h3>
+                <p>2017年は冬全クイックステップ優勝。翌年は夏全ラテンで複数組が決勝に進み、冬全ではルンバ優勝、チャチャチャ3位、フォーメーションは初出場で8位となりました。</p>
+                <p>2019年には理科大で初めて冬全タンゴを制し、2016年から4年続けて冬全の優勝者を送り出しました。</p>
+              </article>
+
+              <article id="history-2020s" class="history-flow-card" data-display="2020–2025" data-decade="2020s">
+                <div class="history-flow-card__year">2020–2025</div>
+                <figure>
+                  <img src="../assets/img/archive/2017-2026/2443249799144767.webp" width="960" height="720" alt="2021年OBOG練習会" loading="lazy" decoding="async" />
+                  <figcaption>2021年OBOG練習会</figcaption>
+                </figure>
+                <h3>コロナ禍を越えて、全国の決勝へ</h3>
+                <p>2020年、コロナ禍で部活動や大会が制限される中、鈴木・寺坂組が冬全ワルツで準優勝。翌年も夏全ラテン5位、冬全チャチャチャ3位と決勝進出が続きました。</p>
+                <p>2022年は澁谷・浅田組が冬全チャチャチャで準優勝。2025年は冬全パソドブレで4位に入りました。</p>
+              </article>
+
+              <article class="history-flow-card" data-display="2026" data-decade="2020s">
                 <div class="history-flow-card__year">2026</div>
-                <h3>これからへ</h3>
-                <p>FANTASISTAの歩みは、現役生とOBOGが積み重ねてきた舞踏研究部の歴史そのものです。これからも、その記録を少しずつ受け継ぎ、次の世代へつないでいきます。</p>
-                <div class="history-flow-card__meter"><span style="width: 100%;"></span></div>
+                <h3>創部60周年、東部Ⅰ部校に復帰</h3>
+                <p>春東部で団体7位に入り、東部Ⅰ部校に復帰。個人では矢嶋太門・下垣内咲帆組が春東部のスローフォックストロットで優勝しました。冬全では同種目で5位、飯塚隆嗣・有村玲音組はルンバで8位に入りました。<a href="#winter-2026">2026年冬全の成績を見る</a></p>
               </article>
             </div>
           </div>
@@ -2140,10 +522,10 @@
           <div class="section-head">
             <p class="section-head__kicker">Roster Record</p>
             <h2>卒部年度から見る世代の広がり</h2>
-            <p>卒部年度別の集計は、舞踏研究部からFANTASISTAへ受け継がれてきた世代のつながりを知る手がかりになります。</p>
+            <p>FANTASISTAの登録記録562名のうち、卒部年度がわかる560名（1968〜2025年卒）を集計しました。最も多いのは2003年卒の20名です。</p>
           </div>
 
-          <p class="history-data-note">※本集計は卒部生を中心とした記録に基づくもので、個人情報は掲載していません。当時の在籍者数や入部者数そのものを示すものではありません。</p>
+          <p class="history-data-note">登録記録から集計した人数です。各年の入部者数や在籍者数とは異なります。</p>
 
           <div class="history-data-grid">
             <article class="history-data-card">
@@ -2187,24 +569,24 @@
                 </div>
               </div>
 
-              <p class="history-data-note">※卒部年度が確認できる560名を対象にしています。※2020年代は2020-2025年までの集計です。</p>
+              <p class="history-data-note">2020年代は2020〜2025年卒までの集計です。</p>
             </article>
 
             <div class="history-data-stack">
               <article class="history-data-card">
                 <h3>4年間で見る世代の厚み</h3>
-                <p>卒部年度別の記録を4年単位で見ると、2000年代前半にとくに層の厚い時期が続いています。</p>
+                <p>連続する4年間の卒部年度を合計すると、2002〜2005年卒と2003〜2006年卒が各68名で最多でした。</p>
 
                 <div class="history-peak-list" aria-label="4年間の登録者数上位">
-                  <div class="history-peak-item history-peak-item--top"><strong>1位</strong><span>2002 / 2002-2005年卒</span><em>68名</em></div>
-                  <div class="history-peak-item history-peak-item--top"><strong>1位</strong><span>2003 / 2003-2006年卒</span><em>68名</em></div>
-                  <div class="history-peak-item"><strong>3位</strong><span>2001 / 2001-2004年卒</span><em>62名</em></div>
-                  <div class="history-peak-item"><strong>4位</strong><span>2004 / 2004-2007年卒</span><em>60名</em></div>
-                  <div class="history-peak-item"><strong>5位</strong><span>2005 / 2005-2008年卒</span><em>56名</em></div>
-                  <div class="history-peak-item"><strong>6位</strong><span>1984 / 1984-1987年卒</span><em>54名</em></div>
+                  <div class="history-peak-item history-peak-item--top"><strong>1位</strong><span>2002〜2005年卒</span><em>68名</em></div>
+                  <div class="history-peak-item history-peak-item--top"><strong>1位</strong><span>2003〜2006年卒</span><em>68名</em></div>
+                  <div class="history-peak-item"><strong>3位</strong><span>2001〜2004年卒</span><em>62名</em></div>
+                  <div class="history-peak-item"><strong>4位</strong><span>2004〜2007年卒</span><em>60名</em></div>
+                  <div class="history-peak-item"><strong>5位</strong><span>2005〜2008年卒</span><em>56名</em></div>
+                  <div class="history-peak-item"><strong>6位</strong><span>1984〜1987年卒</span><em>54名</em></div>
                 </div>
 
-                <p class="history-data-note">※4年単位の人数は、卒部年度から大学4年間の在籍期間を重ねて見たものです。1966年創部の流れに合わせ、記録は1966年を起点に整理しています。</p>
+                <p class="history-data-note">集計期間を1年ずつずらすため、前後の期間には同じ卒部生が含まれます。</p>
               </article>
 
               <article class="history-data-card">
@@ -2224,14 +606,7 @@
                 </div>
 
                 <p class="history-data-note">理科大Ⅱ部と女子栄養系はⅡ部舞研系、それ以外はⅠ部舞研系として整理しています。</p>
-                                <a class="history-cta-card" href="../data/">
-                  <span class="history-cta-card__copy">
-                    <span class="history-cta-card__eyebrow">Data</span>
-                    <strong>卒部生データを見る</strong>
-                    <span>年代別の登録者数や世代の厚みを、データページで確認できます。</span>
-                  </span>
-                  <em>データページへ →</em>
-                </a>
+                <a class="history-cta-card" href="../data/">卒部生データを詳しく見る →</a>
               </article>
             </div>
           </div>
@@ -2249,15 +624,15 @@
           <div class="history-school-timeline-wrap">
             <div class="history-school-timeline">
               <article class="history-school-item">
-                <div class="history-school-year">1960s Mid</div>
+                <div class="history-school-year">創部期</div>
                 <div class="history-school-body">
                   <h3>創部期の広がり</h3>
-                  <p>理科大一部生を中心に始まった活動に、東京成徳大学、東京成徳短期大学、慈恵看護専門学校が共同加盟校として加わりました。</p>
+                  <p>理科大一部の部員が学外にも仲間を求め、1967年に慈恵高等看護学院、1968年に女子聖学院短期大学へと声をかけました。1969年秋には東京成徳短期大学の学生も理科大と活動を始めました。</p>
                 </div>
               </article>
 
               <article class="history-school-item">
-                <div class="history-school-year">Same Era</div>
+                <div class="history-school-year">創部期</div>
                 <div class="history-school-body">
                   <h3>理科大二部生の始動</h3>
                   <p>理科大二部生もほぼ同じ時期に活動を開始し、のちの二部系譜と背番号文化へつながっていきます。</p>
@@ -2265,7 +640,7 @@
               </article>
 
               <article class="history-school-item">
-                <div class="history-school-year">1970s Mid</div>
+                <div class="history-school-year">1970年代半ば</div>
                 <div class="history-school-body">
                   <h3>板橋看護が加わる</h3>
                   <p>1970年代中盤には板橋看護が加わり、共同加盟校体制はさらに厚みを増していきました。</p>
@@ -2273,18 +648,18 @@
               </article>
 
               <article class="history-school-item">
-                <div class="history-school-year">1970s Late</div>
+                <div class="history-school-year">1970年代後半</div>
                 <div class="history-school-body">
-                  <h3>厚生年金看護と一部・二部合流</h3>
-                  <p>1970年代後半には厚生年金看護も加わり、同時期に一部と二部が合流して、舞踏研究部はより大きな組織となりました。</p>
+                  <h3>厚生年金看護が加わる</h3>
+                  <p>厚生年金看護も活動に加わり、学校を越えて一緒に踊る仲間が増えました。</p>
                 </div>
               </article>
 
               <article class="history-school-item">
-                <div class="history-school-year">1980s - 2010s</div>
+                <div class="history-school-year">1980〜2010年代</div>
                 <div class="history-school-body">
                   <h3>女子栄養大学との長い協力</h3>
-                  <p>女子栄養大学は長きにわたり共同加盟校として活動をともにし、特に理科大二部生の活動や二部制の練習会、大井での練習会を支えました。</p>
+                  <p>女子栄養大学二部の仲間は、理科大二部生とともに大井での練習会などを支えました。1980年代後半には理科大の一部生と二部生が合同で活動するようになりました。</p>
                 </div>
               </article>
 
@@ -2292,25 +667,20 @@
                 <div class="history-school-year">2010 - 2012</div>
                 <div class="history-school-body">
                   <h3>新たな参加と一区切り</h3>
-                  <p>2010年には学習院大学が加わり、2012年度の最後の卒部をもって東京成徳大学・東京成徳短期大学は共同加盟校としての歩みを終えました。</p>
+                  <p>2008年頃から学習院大学との交渉が始まり、2009年に合意。2010年に共同加盟校として登録され、4月から一緒に新歓を始めました。2012年度には東京成徳大学・東京成徳短期大学からの最後の部員が卒部しました。</p>
                 </div>
               </article>
 
               <article class="history-school-item">
-                <div class="history-school-year">Heisei Final Years</div>
+                <div class="history-school-year">2016</div>
                 <div class="history-school-body">
                   <h3>東京音楽大学が加わる</h3>
-                  <p>平成最後の時期には東京音楽大学も共同加盟校として加わり、歴史は次の世代の広がりへとつながっていきました。</p>
+                  <p>2016年には東京音楽大学の仲間も活動に加わりました。</p>
                 </div>
               </article>
             </div>
           </div>
 
-          <div class="history-school-summary">
-            <p>
-              東京理科大学舞踏研究部の歴史は、理科大一部だけの歴史ではありません。理科大二部生の歩みであり、共同加盟校としてともに学び、踊り、支えてくれた仲間たちの歴史でもあります。その広がりこそが、この部の品格と厚みを形づくってきました。
-            </p>
-          </div>
         </div>
       </section>
 
@@ -2322,7 +692,7 @@
           </div>
 
           <p class="history-section-note">
-            背番号は、単なる数字ではありません。黒い生地に黄色の数字、一本の横線、その下に記された「理科大」の意匠は、舞踏研究部の歴史と誇りを映す印として受け継がれてきました。東部学連主催試合では500番台・580番台、全日本学連主催試合（夏全・冬全）では120番台が用いられます。
+            黒い生地に黄色の数字、横線の下に「理科大」の文字。現在の背番号をもとに、東部学連と全日本学連で使う番号を紹介します。
           </p>
 
           <div class="history-number-grid">
@@ -2368,33 +738,26 @@
         </div>
       </section>
       <!-- REVIEW_HISTORY_TERMS_START -->
-      <section class="page-section" id="history-terms">
+      <section class="page-section">
         <div class="container">
-          <article class="history-supplement-note">
-            <h3>はじめて読む方への用語メモ</h3>
+          <details class="history-supplement-note" id="history-terms">
+            <summary>はじめて読む方への用語メモ</summary>
             <p>理科大舞研の戦歴には、学連特有の言葉が登場します。ここでは、年表や戦歴を読むために必要な言葉だけを簡単に整理します。</p>
 
             <ul class="history-term-list">
-              <li><strong>学連</strong>: 学生競技ダンス連盟の略。大学単位で競技ダンスに取り組む学生競技の世界です。</li>
-              <li><strong>東部</strong>: 理科大が所属してきた学生競技ダンスの主要な競技圏です。</li>
-              <li><strong>東都</strong>: 東部日本ブロック内で、六大学とは別に扱われる大学群を指す大会文脈です。</li>
-              <li><strong>夏全</strong>: 夏に行われる全日本学生競技ダンスの全国大会です。</li>
-              <li><strong>冬全</strong>: 冬に行われる全日本学生競技ダンスの全国大会です。</li>
-              <li><strong>フォーメーション</strong>: 複数組で構成・隊形・統一感を競う団体競技です。</li>
-              <li><strong>背番号</strong>: 大学や系譜を示す競技会上の番号で、理科大では東部と全日本で異なる番号が受け継がれています。</li>
+              <li><strong>学連</strong> 学生競技ダンス連盟の略。大学単位で競技ダンスに取り組む学生競技の世界です。</li>
+              <li><strong>東部</strong> 理科大が所属してきた学生競技ダンスの主要な競技圏です。</li>
+              <li><strong>東都</strong> 東部日本ブロック内で、六大学とは別に扱われる大学群を指す大会文脈です。</li>
+              <li><strong>夏全</strong> 夏に行われる全日本学生競技ダンスの全国大会です。</li>
+              <li><strong>冬全</strong> 冬に行われる全日本学生競技ダンスの全国大会です。</li>
+              <li><strong>フォーメーション</strong> 複数組で構成・隊形・統一感を競う団体競技です。</li>
+              <li><strong>背番号</strong> 大学や系譜を示す競技会上の番号で、理科大では東部と全日本で異なる番号が受け継がれています。</li>
             </ul>
 
             <p class="history-data-note">正式名称や制度の詳しい説明は、背景資料ページの略称・用語欄で整理しています。</p>
 
-            <aside class="history-context-cta" aria-label="競技ダンス背景資料">
-              <div class="history-context-cta__copy">
-                <span class="history-context-cta__eyebrow">Context</span>
-                <h3>競技ダンス背景資料</h3>
-                <p>学連制度、夏全・冬全、背番号、種目やルールの変遷は、背景資料ページで整理しています。</p>
-              </div>
-              <a class="history-cta-button" href="./context/#context-glossary">背景資料を見る →</a>
-            </aside>
-          </article>
+            <p class="history-context-cta"><a href="./context/#context-glossary">略称・用語を詳しく見る →</a></p>
+          </details>
         </div>
       </section>
       <!-- REVIEW_HISTORY_TERMS_END -->
@@ -2402,15 +765,25 @@
         <div class="container">
           <div class="section-head">
             <p class="section-head__kicker">Achievements</p>
-            <h2>競技史に刻まれた節目</h2>
+            <h2>夏全・冬全の戦績</h2>
           </div>
+
+          <article class="history-winter" id="winter-2026" aria-labelledby="winter-2026-title">
+            <h3 id="winter-2026-title">2026年 冬全</h3>
+            <p>第71回全日本学生競技ダンス選手権大会</p>
+            <dl>
+              <div><dt>矢嶋太門・下垣内咲帆組</dt><dd>スローフォックストロット <strong>5位</strong></dd></div>
+              <div><dt>飯塚隆嗣・有村玲音組</dt><dd>ルンバ <strong>8位</strong></dd></div>
+            </dl>
+            <a href="#history-individual">歴代の上位決勝の記録へ ↓</a>
+          </article>
 
           <div class="history-timeline">
             <article class="history-milestone">
               <time>1996年 - 2001年</time>
               <h3>全日本戦での飛躍が始まる</h3>
               <p>
-                1996年には冬全サンバで初優勝、1999年には夏全ラテンで優勝、2000年には冬全タンゴで準優勝、2001年には夏全モダン総合準優勝と冬全クイックステップ準優勝を記録しました。理科大舞研が全国大会で存在感を高めていく転機となった時期です。
+                1996年に冬全サンバで初の全日本優勝、1999年にラテン総合で夏全初優勝、2000年には冬全タンゴで準優勝、2001年には夏全モダン総合準優勝と冬全クイックステップ準優勝を記録しました。理科大舞研が全国大会で存在感を高めていく転機となった時期です。
               </p>
             </article>
 
@@ -2426,7 +799,7 @@
               <time>2008年 - 2010年</time>
               <h3>モダン種目での躍進</h3>
               <p>
-                2008年には冬全クイックステップで優勝し、モダン種目でも大きな節目を刻みました。2009年には冬全クイックステップ優勝に加え、夏全ラテン3位、冬全ルンバ準優勝、冬全チャチャチャ3位など上位進出が広がりました。若代・伊藤組は2008年から2010年まで、冬全で唯一となる3年連続上位決勝進出を果たし、2010年にはワルツ準優勝を記録しています。
+                2008年の冬全クイックステップで、松本了・水島亜紗美組が理科大初の全日本モダン種目優勝を果たしました。2009年には冬全クイックステップ優勝に加え、夏全ラテン3位、冬全ルンバ準優勝、冬全チャチャチャ3位など上位進出が広がりました。若代・伊藤組は2008年から2010年まで、冬全で3年連続上位決勝進出を果たし、2010年にはワルツ準優勝を記録しています。
               </p>
             </article>
 
@@ -2439,18 +812,18 @@
             </article>
 
             <article class="history-milestone">
-              <time>2020年 - 2025年</time>
+              <time>2020年 - 2026年</time>
               <h3>制約の中でも続く上位進出</h3>
               <p>
-                2020年には冬全ワルツ準優勝、2021年には夏全ラテン5位と冬全チャチャチャ3位、2022年には冬全チャチャチャ準優勝を記録しました。2025年には冬全パソドブレ4位に入り、近年も全国大会での実績が積み重ねられています。
+                2020年には冬全ワルツ準優勝、2021年には夏全ラテン5位と冬全チャチャチャ3位、2022年には冬全チャチャチャ準優勝を記録しました。2025年は冬全パソドブレ4位、2026年は冬全スローフォックストロット5位、ルンバ8位と続きました。
               </p>
             </article>
           </div>
 
           <div class="history-data-stack" style="margin-top: 24px;">
             <article class="history-data-card">
-              <h3>夏全・冬全の主な戦歴</h3>
-              <p>主な戦歴一覧は、全日本戦の上位決勝進出記録を掲載しています。順位の数字だけでは上位決勝・下位決勝を判別できないため、決勝区分を確認できた記録に限って整理し、確認中の記録は含めていません。個人名は、年表本文で節目を説明する場合に限って掲載しています。</p>
+              <h3 id="history-individual">夏全・冬全の個人戦（上位決勝）</h3>
+              <p>大会によって上位決勝に進む組数は異なります。ここでは上位決勝への進出を確認できた記録を掲載しています。</p>
 
               <div class="history-peak-list" aria-label="夏全と冬全の主な戦歴">
                 <div class="history-peak-item"><strong>1996</strong><span>冬全 サンバ</span><em>優勝</em></div>
@@ -2495,6 +868,7 @@
                 <div class="history-peak-item"><strong>2021</strong><span>冬全 タンゴ</span><em>6位</em></div>
                 <div class="history-peak-item"><strong>2022</strong><span>冬全 チャチャチャ</span><em>準優勝</em></div>
                 <div class="history-peak-item"><strong>2025</strong><span>冬全 パソドブレ</span><em>4位</em></div>
+                <div class="history-peak-item"><strong>2026</strong><span>冬全 スローフォックストロット</span><em>5位</em></div>
               </div>
             </article>
 
@@ -2503,6 +877,7 @@
               <p>個人戦に加え、団体戦とフォーメーションでも全日本戦で成績を残しています。</p>
 
               <div class="history-peak-list" aria-label="団体とフォーメーションの戦歴">
+                <div class="history-peak-item"><strong>1989</strong><span>夏全 団体</span><em>5位</em></div>
                 <div class="history-peak-item"><strong>2005</strong><span>夏全 団体</span><em>5位</em></div>
                 <div class="history-peak-item"><strong>2005</strong><span>冬全 団体</span><em>3位</em></div>
                 <div class="history-peak-item"><strong>2008</strong><span>冬全 団体</span><em>4位</em></div>
@@ -2514,64 +889,131 @@
         </div>
       </section>
       <!-- REVIEW_HISTORY_DETAIL_RESTORE_END -->
+
+<style>
+.regular-history { background: #f7f5ef; }
+.regular-story { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:28px 0; }
+.regular-story article { background:#fff; border:1px solid #e0e3df; border-top:3px solid #bd9857; padding:24px; border-radius:2px; }
+.regular-story span { color:#906b35; font-weight:700; letter-spacing:.08em; font-size:.85rem; }
+.regular-story h3 { font-size:1.15rem; margin:10px 0; color:#18304b; }
+.regular-story p { margin:0; line-height:1.8; }
+.regular-chart-card,.regular-table-details { background:#fff; border:1px solid #dfe3e4; padding:24px; border-radius:2px; margin-top:16px; }
+.regular-chart-card h3 { margin:0 0 8px; color:#18304b; }
+.regular-chart-card small { color:#607082; font-size:.8rem; font-weight:400; }
+.regular-legend { display:flex; align-items:center; gap:9px; flex-wrap:wrap; color:#465c6f; font-size:.9rem; }
+.regular-dot { width:12px; height:12px; border-radius:50%; display:inline-block; } .regular-dot.spring {background:#16304f;} .regular-dot.autumn {background:#b68231; margin-left:12px;}
+.regular-chart-scroll,.regular-table-scroll {overflow-x:auto; -webkit-overflow-scrolling:touch;} .regular-chart-scroll svg {display:block; width:100%; min-width:760px; height:auto;}
+.regular-note {font-size:.85rem; line-height:1.75; color:#536473; margin:12px 0 0;}
+.regular-table-details summary {font-weight:700; font-size:1.08rem; cursor:pointer; color:#18304b;}
+.regular-table-details > p {line-height:1.75;}
+.regular-table-details table {width:100%; min-width:630px; border-collapse:collapse; font-size:.93rem;}
+.regular-table-details caption {text-align:left; font-weight:700; padding:12px 0;}
+.regular-table-details th,.regular-table-details td {padding:10px 12px; border-bottom:1px solid #e0e5e7; text-align:left; vertical-align:top;}
+.regular-table-details thead th {background:#edf1f2; color:#21394c;} .regular-source {font-size:.8rem; margin-left:4px; white-space:nowrap;}
+@media (max-width:760px) { .regular-story {grid-template-columns:1fr;} .regular-story article {padding:19px;} .regular-chart-card,.regular-table-details {padding:18px;} .regular-chart-scroll:after {content:"← 横にスクロール →"; display:block; color:#637482; text-align:right; font-size:.8rem;} }
+</style>
+
+      <section class="page-section page-section--light regular-history" id="history-regular">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-head__kicker">Team Results</p>
+            <h2>春と秋の東部戦、団体の歩み</h2>
+            <p>春東部と秋の東部Ⅰ部戦の順位を比べ、東部Ⅱ部戦から秋のⅠ部戦に進んだ年もたどります。</p>
+          </div>
+          <div class="regular-story">
+            <article><span>2001–2009</span><h3>団体優勝から、春秋4位へ</h3><p>2001年、杉野貴史主将の代が東部Ⅱ部戦で団体優勝。秋のⅠ部戦は14位でした。2005年には春・秋とも団体4位となり、層の厚いチームへと成長しました。</p></article>
+            <article><span>2010–2015</span><h3>Ⅰ部戦を逃し、再び挑む</h3><p>2010年は春16位。Ⅱ部戦も10位となり、秋のⅠ部戦への団体出場を逃しました。2012年にⅡ部戦6位で秋のⅠ部戦に戻ります。2014年は春23位、Ⅱ部戦の団体成績表に掲載がありません。</p></article>
+            <article><span>2016–2026</span><h3>再び上位へ、次の世代へ</h3><p>2016年は春5位。2019年は春同率18位からⅡ部戦5位で秋に出場しました。2026年は春7位でⅠ部校に復帰し、秋は団体10位との報告があります（大会原表は確認中）。</p></article>
+          </div>
+          <div class="regular-chart-card">
+            <h3>団体順位の推移 <small>1996–2026</small></h3>
+            <div class="season" hidden>
+              <div class="season-select">
+                <button type="button" aria-label="前年の成績">←</button>
+                <select aria-label="団体成績の年"></select>
+                <button type="button" aria-label="翌年の成績">→</button>
+              </div>
+              <dl aria-live="polite" aria-atomic="true"></dl>
+            </div>
+            <p class="regular-legend"><span class="regular-dot spring"></span>春東部 <span class="regular-dot autumn"></span>秋東部 <span>上にいくほど上位</span></p>
+            <div class="regular-chart-scroll"><svg viewBox="0 0 1200 300" role="img" aria-labelledby="regular-chart-title regular-chart-desc" xmlns="http://www.w3.org/2000/svg"><title id="regular-chart-title">春・秋の東部戦 団体順位の推移</title><desc id="regular-chart-desc">1996年から2026年。春は紺、秋は金。未確認の年では線をつながず、順位が小さいほど上に表示しています。数値は下の年別表に掲載しています。</desc><line x1="95" y1="44.0" x2="1135" y2="44.0" stroke="#d9dfe2"/><text x="80" y="49.0" text-anchor="end" fill="#526170" font-size="15">1位</text><line x1="95" y1="89.5" x2="1135" y2="89.5" stroke="#d9dfe2"/><text x="80" y="94.5" text-anchor="end" fill="#526170" font-size="15">6位</text><line x1="95" y1="144.1" x2="1135" y2="144.1" stroke="#d9dfe2"/><text x="80" y="149.1" text-anchor="end" fill="#526170" font-size="15">12位</text><line x1="95" y1="198.7" x2="1135" y2="198.7" stroke="#d9dfe2"/><text x="80" y="203.7" text-anchor="end" fill="#526170" font-size="15">18位</text><line x1="95" y1="253.3" x2="1135" y2="253.3" stroke="#d9dfe2"/><text x="80" y="258.3" text-anchor="end" fill="#526170" font-size="15">24位</text><text x="95.0" y="283" text-anchor="middle" fill="#526170" font-size="15">1996</text><text x="233.7" y="283" text-anchor="middle" fill="#526170" font-size="15">2000</text><text x="407.0" y="283" text-anchor="middle" fill="#526170" font-size="15">2005</text><text x="580.3" y="283" text-anchor="middle" fill="#526170" font-size="15">2010</text><text x="753.7" y="283" text-anchor="middle" fill="#526170" font-size="15">2015</text><text x="927.0" y="283" text-anchor="middle" fill="#526170" font-size="15">2020</text><text x="1135.0" y="283" text-anchor="middle" fill="#526170" font-size="15">2026</text><polyline fill="none" stroke="#16304f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="199.0,189.6 233.7,171.4 268.3,171.4 303.0,162.3 337.7,153.2 372.3,125.9 407.0,71.3 441.7,107.7 476.3,135.0 511.0,89.5 545.7,125.9 580.3,180.5 615.0,207.8 649.7,171.4 684.3,189.6 719.0,244.2 753.7,189.6 788.3,80.4 823.0,98.6 857.7,144.1 892.3,198.7"/><polyline fill="none" stroke="#16304f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="961.7,107.7 996.3,207.8 1031.0,198.7 1065.7,162.3 1100.3,162.3 1135.0,98.6"/><circle cx="95.0" cy="180.5" r="4" fill="#16304f"><title>1996年 春 16位</title></circle><circle cx="199.0" cy="189.6" r="4" fill="#16304f"><title>1999年 春 17位</title></circle><circle cx="233.7" cy="171.4" r="4" fill="#16304f"><title>2000年 春 15位</title></circle><circle cx="268.3" cy="171.4" r="4" fill="#16304f"><title>2001年 春 15位</title></circle><circle cx="303.0" cy="162.3" r="4" fill="#16304f"><title>2002年 春 14位</title></circle><circle cx="337.7" cy="153.2" r="4" fill="#16304f"><title>2003年 春 13位</title></circle><circle cx="372.3" cy="125.9" r="4" fill="#16304f"><title>2004年 春 10位</title></circle><circle cx="407.0" cy="71.3" r="4" fill="#16304f"><title>2005年 春 4位</title></circle><circle cx="441.7" cy="107.7" r="4" fill="#16304f"><title>2006年 春 8位</title></circle><circle cx="476.3" cy="135.0" r="4" fill="#16304f"><title>2007年 春 11位</title></circle><circle cx="511.0" cy="89.5" r="4" fill="#16304f"><title>2008年 春 6位</title></circle><circle cx="545.7" cy="125.9" r="4" fill="#16304f"><title>2009年 春 10位</title></circle><circle cx="580.3" cy="180.5" r="4" fill="#16304f"><title>2010年 春 16位</title></circle><circle cx="615.0" cy="207.8" r="4" fill="#16304f"><title>2011年 春 19位</title></circle><circle cx="649.7" cy="171.4" r="4" fill="#16304f"><title>2012年 春 15位</title></circle><circle cx="684.3" cy="189.6" r="4" fill="#16304f"><title>2013年 春 17位</title></circle><circle cx="719.0" cy="244.2" r="4" fill="#16304f"><title>2014年 春 23位</title></circle><circle cx="753.7" cy="189.6" r="4" fill="#16304f"><title>2015年 春 17位</title></circle><circle cx="788.3" cy="80.4" r="4" fill="#16304f"><title>2016年 春 5位</title></circle><circle cx="823.0" cy="98.6" r="4" fill="#16304f"><title>2017年 春 7位</title></circle><circle cx="857.7" cy="144.1" r="4" fill="#16304f"><title>2018年 春 12位</title></circle><circle cx="892.3" cy="198.7" r="4" fill="#16304f"><title>2019年 春 同率18位</title></circle><circle cx="961.7" cy="107.7" r="4" fill="#16304f"><title>2021年 春 8位</title></circle><circle cx="996.3" cy="207.8" r="4" fill="#16304f"><title>2022年 春 19位</title></circle><circle cx="1031.0" cy="198.7" r="4" fill="#16304f"><title>2023年 春 18位</title></circle><circle cx="1065.7" cy="162.3" r="4" fill="#16304f"><title>2024年 春 14位</title></circle><circle cx="1100.3" cy="162.3" r="4" fill="#16304f"><title>2025年 春 14位</title></circle><circle cx="1135.0" cy="98.6" r="4" fill="#16304f"><title>2026年 春 7位</title></circle><polyline fill="none" stroke="#b68231" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="233.7,198.7 268.3,162.3 303.0,171.4 337.7,198.7 372.3,125.9 407.0,71.3 441.7,125.9 476.3,153.2 511.0,89.5 545.7,116.8"/><polyline fill="none" stroke="#b68231" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="649.7,198.7 684.3,180.5"/><polyline fill="none" stroke="#b68231" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="753.7,180.5 788.3,107.7 823.0,171.4 857.7,107.7 892.3,180.5"/><circle cx="233.7" cy="198.7" r="4" fill="#b68231"><title>2000年 秋 18位</title></circle><circle cx="268.3" cy="162.3" r="4" fill="#b68231"><title>2001年 秋 14位</title></circle><circle cx="303.0" cy="171.4" r="4" fill="#b68231"><title>2002年 秋 15位</title></circle><circle cx="337.7" cy="198.7" r="4" fill="#b68231"><title>2003年 秋 18位</title></circle><circle cx="372.3" cy="125.9" r="4" fill="#b68231"><title>2004年 秋 10位</title></circle><circle cx="407.0" cy="71.3" r="4" fill="#b68231"><title>2005年 秋 4位</title></circle><circle cx="441.7" cy="125.9" r="4" fill="#b68231"><title>2006年 秋 10位</title></circle><circle cx="476.3" cy="153.2" r="4" fill="#b68231"><title>2007年 秋 13位</title></circle><circle cx="511.0" cy="89.5" r="4" fill="#b68231"><title>2008年 秋 6位</title></circle><circle cx="545.7" cy="116.8" r="4" fill="#b68231"><title>2009年 秋 9位</title></circle><circle cx="649.7" cy="198.7" r="4" fill="#b68231"><title>2012年 秋 18位</title></circle><circle cx="684.3" cy="180.5" r="4" fill="#b68231"><title>2013年 秋 16位</title></circle><circle cx="753.7" cy="180.5" r="4" fill="#b68231"><title>2015年 秋 16位</title></circle><circle cx="788.3" cy="107.7" r="4" fill="#b68231"><title>2016年 秋 同率8位</title></circle><circle cx="823.0" cy="171.4" r="4" fill="#b68231"><title>2017年 秋 15位</title></circle><circle cx="857.7" cy="107.7" r="4" fill="#b68231"><title>2018年 秋 8位</title></circle><circle cx="892.3" cy="180.5" r="4" fill="#b68231"><title>2019年 秋 16位</title></circle><circle cx="961.7" cy="89.5" r="4" fill="#b68231"><title>2021年 秋 6位</title></circle><circle cx="1135.0" cy="125.9" r="4" fill="#b68231"><title>2026年 秋 10位</title></circle><circle cx="1065.7" cy="162.3" r="4" fill="#b68231"><title>2024年 秋 14位</title></circle><circle cx="1100.3" cy="153.2" r="4" fill="#b68231"><title>2025年 秋 13位</title></circle>
+              <polyline fill="none" stroke="#b68231" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="961.7,89.5 996.3,180.5 1031.0,189.6 1065.7,162.3 1100.3,153.2 1135.0,125.9"/>
+              <circle cx="1031.0" cy="189.6" r="4" fill="#b68231"><title>2023年 秋 17位</title></circle>
+              <circle cx="996.3" cy="180.5" r="4" fill="#b68231"><title>2022年 秋 16位</title></circle></svg></div>
+            <p class="regular-note">※ 2022〜2026年の秋の順位は関係者からの報告に基づき、大会原表を確認中です。順位が不明の年や団体出場のない年は線を切っています。大会制度や参加校数は年によって異なります。</p>
+          </div>
+          <details class="regular-table-details">
+            <summary>1996〜2026年の年別記録を見る</summary>
+            <p>数字は東京理科大学の団体順位です。秋は東部Ⅰ部戦の記録。「個人出場確認」は団体順位を意味しません。Ⅱ部戦は記録を確認できた年のみ掲載しています。</p>
+            <div class="regular-table-scroll"><table><caption>春東部・東部Ⅱ部戦・秋東部の団体成績</caption><thead><tr><th scope="col">年</th><th scope="col">春東部</th><th scope="col">東部Ⅱ部戦</th><th scope="col">秋東部</th></tr></thead><tbody><tr><th scope="row">1996</th><td>16位 <a class="regular-source" href="https://web.archive.org/web/20001102040542id_/http://www.univ-dance.gr.jp:80/comp96/96tobus/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1996年春の出典（別タブで開く）">資料</a></td><td>4位 <a class="regular-source" href="https://web.archive.org/web/20010618063328id_/http://www.univ-dance.gr.jp:80/comp96/96tobu2/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1996年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>団体出場・順位未掲載 <a class="regular-source" href="https://web.archive.org/web/20001102020103id_/http://www.univ-dance.gr.jp:80/comp96/96tobu1/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1996年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">1997</th><td>団体表に掲載なし <a class="regular-source" href="https://web.archive.org/web/20001102194630id_/http://www.univ-dance.gr.jp:80/comp97/97tobus/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1997年春の出典（別タブで開く）">資料</a></td><td>上位6校に掲載なし <a class="regular-source" href="https://web.archive.org/web/19980627115012id_/http://www.meiji.ac.jp/servers/dance/comp97/97tobu2/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1997年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>未確認 <a class="regular-source" href="https://web.archive.org/web/20001102193746id_/http://www.univ-dance.gr.jp:80/comp97/97tobu1/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1997年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">1998</th><td>個人出場・団体表に掲載なし <a class="regular-source" href="https://web.archive.org/web/20010218034938id_/http://www.univ-dance.gr.jp:80/comp98/98tobus/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1998年春の出典（別タブで開く）">資料</a></td><td>4位（300点） <a class="regular-source" href="https://web.archive.org/web/20010221191241id_/http://www.univ-dance.gr.jp/comp98/98tobu2/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1998年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>団体出場・順位未掲載 <a class="regular-source" href="https://web.archive.org/web/20010221185746id_/http://www.univ-dance.gr.jp:80/comp98/98tobu1/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1998年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">1999</th><td>17位 <a class="regular-source" href="https://web.archive.org/web/20001119022700id_/http://www.univ-dance.gr.jp:80/comp99/99tobus/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="1999年春の出典（別タブで開く）">資料</a></td><td>—</td><td>未確認 <a class="regular-source" href="https://web.archive.org/web/20000209044359id_/http://www.univ-dance.gr.jp:80/comp99/99tobu1/result.html" target="_blank" rel="noopener noreferrer" aria-label="1999年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2000</th><td>15位 <a class="regular-source" href="https://web.archive.org/web/20000706192740id_/http://www.univ-dance.gr.jp:80/comp00/00tobuh/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="2000年春の出典（別タブで開く）">資料</a></td><td>—</td><td>18位 <a class="regular-source" href="https://web.archive.org/web/20010303033712id_/http://www.univ-dance.gr.jp:80/comp00/00tobu1/index-j.html" target="_blank" rel="noopener noreferrer" aria-label="2000年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2001</th><td>15位 <a class="regular-source" href="https://web.archive.org/web/20010724181755id_/http://www.univ-dance.gr.jp:80/comp01/68th-toubu/index.html" target="_blank" rel="noopener noreferrer" aria-label="2001年春の出典（別タブで開く）">資料</a></td><td>1位</td><td>14位 <a class="regular-source" href="https://web.archive.org/web/20020420154456id_/http://www.univ-dance.gr.jp:80/comp01/01wtoubu/toubu69.html" target="_blank" rel="noopener noreferrer" aria-label="2001年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2002</th><td>14位 <a class="regular-source" href="https://web.archive.org/web/20021002184422id_/http://www.univ-dance.gr.jp:80/comp02/02harutoubu/index.html" target="_blank" rel="noopener noreferrer" aria-label="2002年春の出典（別タブで開く）">資料</a></td><td>—</td><td>15位 <a class="regular-source" href="https://web.archive.org/web/20021122190605id_/http://www.univ-dance.gr.jp:80/comp02/02toubu1bu/index.html" target="_blank" rel="noopener noreferrer" aria-label="2002年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2003</th><td>13位 <a class="regular-source" href="https://web.archive.org/web/20040211114637id_/http://www.univ-dance.gr.jp:80/comp2003/2003harutobu/harutoubukekka.html" target="_blank" rel="noopener noreferrer" aria-label="2003年春の出典（別タブで開く）">資料</a></td><td>—</td><td>18位 <a class="regular-source" href="https://web.archive.org/web/20040211114154id_/http://www.univ-dance.gr.jp:80/comp2003/20031bu/akitoubukekka.html" target="_blank" rel="noopener noreferrer" aria-label="2003年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2004</th><td>10位 <a class="regular-source" href="https://web.archive.org/web/20130808063942id_/http://univ-dance.gr.jp:80/comp2004/harutoubukekka/harutoubukekka.html" target="_blank" rel="noopener noreferrer" aria-label="2004年春の出典（別タブで開く）">資料</a></td><td>—</td><td>10位 <a class="regular-source" href="https://web.archive.org/web/20041206165451id_/http://www.univ-dance.gr.jp:80/comp2004/2004akitoubukekka/akitoubukekka.html" target="_blank" rel="noopener noreferrer" aria-label="2004年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2005</th><td>4位 <a class="regular-source" href="https://tobugakuren.com/posts/z7n45rsH" target="_blank" rel="noopener noreferrer" aria-label="2005年春の出典（別タブで開く）">資料</a></td><td>—</td><td>4位 <a class="regular-source" href="https://tobugakuren.com/posts/Txp9eDY3" target="_blank" rel="noopener noreferrer" aria-label="2005年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2006</th><td>8位 <a class="regular-source" href="https://tobugakuren.com/posts/ru751SZU" target="_blank" rel="noopener noreferrer" aria-label="2006年春の出典（別タブで開く）">資料</a></td><td>—</td><td>10位 <a class="regular-source" href="https://tobugakuren.com/posts/wK7E3S0F" target="_blank" rel="noopener noreferrer" aria-label="2006年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2007</th><td>11位 <a class="regular-source" href="https://tobugakuren.com/posts/mKYAwuTm" target="_blank" rel="noopener noreferrer" aria-label="2007年春の出典（別タブで開く）">資料</a></td><td>—</td><td>13位 <a class="regular-source" href="https://tobugakuren.com/posts/NrXZlCZu" target="_blank" rel="noopener noreferrer" aria-label="2007年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2008</th><td>6位 <a class="regular-source" href="https://tobugakuren.com/posts/96yJcq4_" target="_blank" rel="noopener noreferrer" aria-label="2008年春の出典（別タブで開く）">資料</a></td><td>—</td><td>6位 <a class="regular-source" href="https://tobugakuren.com/posts/cT4xSN1Z" target="_blank" rel="noopener noreferrer" aria-label="2008年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2009</th><td>10位 <a class="regular-source" href="https://tobugakuren.com/posts/-7mZ8T4m" target="_blank" rel="noopener noreferrer" aria-label="2009年春の出典（別タブで開く）">資料</a></td><td>—</td><td>9位 <a class="regular-source" href="https://tobugakuren.com/posts/34klmiHJ" target="_blank" rel="noopener noreferrer" aria-label="2009年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2010</th><td>16位 <a class="regular-source" href="https://web.archive.org/web/20130808062050id_/http://univ-dance.gr.jp:80/comp2010/10harutoubu/harutoubukekka.html" target="_blank" rel="noopener noreferrer" aria-label="2010年春の出典（別タブで開く）">資料</a></td><td>10位 <a class="regular-source" href="https://tobugakuren.com/posts/KfvkE8_L" target="_blank" rel="noopener noreferrer" aria-label="2010年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>団体出場なし <a class="regular-source" href="https://web.archive.org/web/20130808064142id_/http://univ-dance.gr.jp:80/comp2010/10akitoubu/akitoubukekka.html" target="_blank" rel="noopener noreferrer" aria-label="2010年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2011</th><td>19位 <a class="regular-source" href="https://tobugakuren.com/posts/yhgfwkNo" target="_blank" rel="noopener noreferrer" aria-label="2011年春の出典（別タブで開く）">資料</a></td><td>8位 <a class="regular-source" href="https://tobugakuren.com/posts/sKDAnj_W" target="_blank" rel="noopener noreferrer" aria-label="2011年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>団体出場なし <a class="regular-source" href="https://tobugakuren.com/posts/IQ1VgSp4" target="_blank" rel="noopener noreferrer" aria-label="2011年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2012</th><td>15位 <a class="regular-source" href="https://tobugakuren.com/posts/C6gHhzgb" target="_blank" rel="noopener noreferrer" aria-label="2012年春の出典（別タブで開く）">資料</a></td><td>6位 <a class="regular-source" href="https://tobugakuren.com/posts/KPn6zXgd" target="_blank" rel="noopener noreferrer" aria-label="2012年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>18位 <a class="regular-source" href="https://tobugakuren.com/posts/ZF3Jz6tb" target="_blank" rel="noopener noreferrer" aria-label="2012年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2013</th><td>17位 <a class="regular-source" href="https://tobugakuren.com/posts/dbA5JL_O" target="_blank" rel="noopener noreferrer" aria-label="2013年春の出典（別タブで開く）">資料</a></td><td>5位 <a class="regular-source" href="https://tobugakuren.com/posts/ivaV2lsF" target="_blank" rel="noopener noreferrer" aria-label="2013年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>16位 <a class="regular-source" href="https://tobugakuren.com/posts/nuIONYpZ" target="_blank" rel="noopener noreferrer" aria-label="2013年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2014</th><td>23位 <a class="regular-source" href="https://tobugakuren.com/posts/jOKinFVS" target="_blank" rel="noopener noreferrer" aria-label="2014年春の出典（別タブで開く）">資料</a></td><td>—</td><td>未確認 <a class="regular-source" href="https://tobugakuren.com/posts/Yb8mklUx" target="_blank" rel="noopener noreferrer" aria-label="2014年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2015</th><td>17位 <a class="regular-source" href="https://tobugakuren.com/posts/cQrFd-rb" target="_blank" rel="noopener noreferrer" aria-label="2015年春の出典（別タブで開く）">資料</a></td><td>4位 <a class="regular-source" href="https://web.archive.org/web/20160202125102/http://www.univ-dance.gr.jp/comp2015/2015nibusenn/15nibusenn.html" target="_blank" rel="noopener noreferrer" aria-label="2015年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>16位 <a class="regular-source" href="https://tobugakuren.com/posts/g1NfEUny" target="_blank" rel="noopener noreferrer" aria-label="2015年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2016</th><td>5位 <a class="regular-source" href="https://web.archive.org/web/20160625053210id_/http://univ-dance.gr.jp:80/comp2016/16harutoubu/16harutoubu.html" target="_blank" rel="noopener noreferrer" aria-label="2016年春の出典（別タブで開く）">資料</a></td><td>—</td><td>同率8位 <a class="regular-source" href="https://tobugakuren.com/posts/i-H1LG99" target="_blank" rel="noopener noreferrer" aria-label="2016年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2017</th><td>7位 <a class="regular-source" href="https://web.archive.org/web/20171225033643id_/http://www.univ-dance.gr.jp:80/comp2017/17harutoubu%20kai/17harutoubu.html" target="_blank" rel="noopener noreferrer" aria-label="2017年春の出典（別タブで開く）">資料</a></td><td>—</td><td>15位 <a class="regular-source" href="https://tobugakuren.com/posts/qHLIDeyN" target="_blank" rel="noopener noreferrer" aria-label="2017年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2018</th><td>12位 <a class="regular-source" href="https://tobugakuren.com/posts/p8aiOfO2" target="_blank" rel="noopener noreferrer" aria-label="2018年春の出典（別タブで開く）">資料</a></td><td>—</td><td>8位 <a class="regular-source" href="https://tobugakuren.com/posts/9KPL0_vn" target="_blank" rel="noopener noreferrer" aria-label="2018年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2019</th><td>同率18位 <a class="regular-source" href="https://tobugakuren.com/posts/C-mmZDsx" target="_blank" rel="noopener noreferrer" aria-label="2019年春の出典（別タブで開く）">資料</a></td><td>5位 <a class="regular-source" href="https://tobugakuren.com/posts/us9XR8IK" target="_blank" rel="noopener noreferrer" aria-label="2019年東部Ⅱ部戦の出典（別タブで開く）">資料</a></td><td>16位 <a class="regular-source" href="https://tobugakuren.com/posts/hF99drtU" target="_blank" rel="noopener noreferrer" aria-label="2019年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2020</th><td>中止との情報（コロナ禍・告知確認中） <a class="regular-source" href="https://agudance.github.io/2020/competition.html" target="_blank" rel="noopener noreferrer" aria-label="2020年春の当初予定（別タブで開く）">当初予定</a></td><td>—</td><td>個人出場確認・団体順位未確認 <a class="regular-source" href="https://www.tus-act.tus.ac.jp/club_circle/club_circle.php?c=clubinfo_view&amp;pk=75" target="_blank" rel="noopener noreferrer" aria-label="2020年秋の東京理科大学の個人成績（別タブで開く）">個人成績</a></td></tr>
+<tr><th scope="row">2021</th><td>8位 <a class="regular-source" href="https://tobugakuren.com/posts/M6U7NqZY" target="_blank" rel="noopener noreferrer" aria-label="2021年春の出典（別タブで開く）">資料</a></td><td>—</td><td>6位 <a class="regular-source" href="https://tobugakuren.com/posts/2cUryY80" target="_blank" rel="noopener noreferrer" aria-label="2021年秋の出典（別タブで開く）">資料</a></td></tr>
+<tr><th scope="row">2022</th><td>19位 <a class="regular-source" href="https://www.kouno-teate.info/2025/06/24/%E5%A4%8F%E5%85%A8%E5%87%BA%E5%A0%B4%E3%81%8C%E6%9C%AC%E5%BD%93%E3%81%AB%E9%81%B8%E6%8A%9C%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F/" target="_blank" rel="noopener noreferrer" aria-label="2022年春の出典（別タブで開く）">資料</a></td><td>—</td><td>16位 ※</td></tr>
+<tr><th scope="row">2023</th><td>18位</td><td>—</td><td>17位 ※</td></tr>
+<tr><th scope="row">2024</th><td>14位</td><td>—</td><td>14位 ※</td></tr>
+<tr><th scope="row">2025</th><td>14位 <a class="regular-source" href="https://www.kouno-teate.info/2025/06/24/%E5%A4%8F%E5%85%A8%E5%87%BA%E5%A0%B4%E3%81%8C%E6%9C%AC%E5%BD%93%E3%81%AB%E9%81%B8%E6%8A%9C%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F/" target="_blank" rel="noopener noreferrer" aria-label="2025年春の出典（別タブで開く）">資料</a></td><td>—</td><td>13位 ※</td></tr>
+<tr><th scope="row">2026</th><td>7位 <a class="regular-source" href="https://www.kouno-teate.info/2026/06/22/%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%96%E5%B9%B4%E6%98%A5%E6%9D%B1%E9%83%A8%E6%88%A6%E8%A6%B3%E6%88%A6/" target="_blank" rel="noopener noreferrer" aria-label="2026年春の出典（別タブで開く）">資料</a></td><td>—</td><td>10位 ※</td></tr></tbody></table></div>
+            <p class="regular-note">東部戦の団体成績は1996年より前の資料が限られるため、この一覧は1996年から掲載しています。「資料」は学連の大会ページ・保存版などへのリンクです。非公開資料はリンクしていません。2020年は6月開催予定でしたが、<a href="https://www.toubugakuren.com/t-siaokekka.html" target="_blank" rel="noopener noreferrer">学連の大会一覧</a>には11月のⅠ部戦のみ掲載されています。春大会の中止告知は確認中です。※2022〜2026年の秋の順位は関係者からの報告に基づき、大会原表を確認中です。</p>
+            <p class="regular-note">2010〜2013年当時は、Ⅱ部戦で団体6位以内に入ると秋のⅠ部戦に団体出場できました。近年は大会方式が変わっているため、年度間の順位や出場資格は単純に比較できません。</p>
+          </details>
+          <details class="regular-table-details" id="history-record-notes">
+            <summary>理工戦の沿革と東部戦の補足記録</summary>
+            <h3>理工戦は半世紀にわたって続いた</h3>
+            <p>理工科系大学学生競技ダンス選手権大会（理工戦）は、山本俊彦さんが理工科系の大学に声をかけて始めた大会です。部に残る1968年10月20日の第1回の賞状には「四理戦」とあります。春と秋を中心に開かれ、最後に開催を確認できた2020年2月9日の第101回まで、約51年4か月続きました。第102回以降は開催結果が未確認です。翌年6月6日には、第1回ミニ東部が開かれました。<a class="regular-source" href="https://www.ballroomdance.club.uec.ac.jp/results2020.html" target="_blank" rel="noopener noreferrer">第101回の結果</a> <a class="regular-source" href="https://www.ballroomdance.club.uec.ac.jp/results2021.html" target="_blank" rel="noopener noreferrer">第1回ミニ東部の結果</a></p>
+            <h3>1997・1998年の東部Ⅱ部戦</h3>
+            <p>1997年は出場を確認でき、団体表は上位6校まで掲載しています。理科大の正確な団体順位は未確認です。1998年は300点で団体4位となり、秋のⅠ部戦への出場権を獲得しました。<a class="regular-source" href="https://web.archive.org/web/19980627115012id_/http://www.meiji.ac.jp/servers/dance/comp97/97tobu2/index-j.html" target="_blank" rel="noopener noreferrer">1997年の大会記録</a> <a class="regular-source" href="https://web.archive.org/web/20010221191241id_/http://www.univ-dance.gr.jp/comp98/98tobu2/index-j.html" target="_blank" rel="noopener noreferrer">1998年の大会記録</a></p>
+            <h3>2020年秋東部は2組が決勝進出</h3>
+            <p>鈴木和志・寺坂優里組がワルツとスローフォックストロットで準優勝。阿部巧太・野下久寧組がサンバ6位でした。理科大の団体順位は未確認です。<a class="regular-source" href="https://www.tus-act.tus.ac.jp/club_circle/club_circle.php?c=clubinfo_view&amp;pk=75" target="_blank" rel="noopener noreferrer">東京理科大学の活動実績</a> <a class="regular-source" href="https://ameblo.jp/henachocodancer/entry-12641268681.html" target="_blank" rel="noopener noreferrer">種目別の結果を掲載した当時の観戦記</a></p>
+          </details>
+        </div>
+      </section>
       <!-- REVIEW_HISTORY_COMPETITION_CONTEXT_START -->
       <section class="page-section page-section--light" id="history-competition-context">
         <div class="container">
           <div class="section-head">
-            <p class="section-head__kicker">Supplemental Context</p>
-            <h2>競技ダンス史を読むための補助線</h2>
-            <p>東京理科大学舞踏研究部の歩みは、学連、東部日本ブロック、東都大学、共同加盟校、背番号、夏全・冬全といった競技ダンス固有の制度の中で積み重ねられてきました。ここでは要点だけを紹介し、詳しい制度や背景は別ページにまとめています。</p>
+            <p class="section-head__kicker">Competition</p>
+            <h2>競技種目と大会の変遷</h2>
           </div>
-
-          <div class="history-supplement-grid">
-            <article class="history-supplement-card">
-              <h3>学連という舞台</h3>
-              <p>学連は、大学単位で競技ダンスに取り組む学生競技の世界です。理科大舞研の戦歴や背番号、共同加盟校の歩みは、この学連文化の中で受け継がれてきました。</p>
-            </article>
-
-            <article class="history-supplement-card">
-              <h3>東部・東都・全国大会</h3>
-              <p>春東都、春東部、夏全、冬全などの大会名は、理科大舞研の戦歴を読み解くための大切な言葉です。</p>
-            </article>
-
-            <article class="history-supplement-card">
-              <h3>背番号と共同加盟校</h3>
-              <p>背番号や共同加盟校は、単なる制度ではなく、理科大舞研の系譜と広がりを示す記憶でもあります。</p>
-            </article>
-
-            <article class="history-supplement-card">
-              <h3>詳しい背景</h3>
-              <p>詳しい制度と時代背景は、背景資料ページで整理しています。</p>
-            </article>
-          </div>
-
-          <article class="history-context-cta" aria-label="競技ダンス背景資料">
-            <div class="history-context-cta__copy">
-              <span class="history-context-cta__eyebrow">Context</span>
-              <h3>8種目時代から10種目化までの変遷を見る</h3>
-              <p>長く学生競技ダンスから離れていたOBOGに向けて、学連の種目変遷、大会形式、制度の変化を背景資料にまとめています。</p>
-            </div>
-            <a class="history-cta-button" href="./context/">競技ダンスと学生競技ダンスの背景を見る →</a>
+          <article class="history-context-cta">
+            <h3>8種目から10種目へ</h3>
+            <p>学生競技ダンスには、春東都、春東部、夏全、冬全などの大会があります。種目の変遷や大会ごとの出場資格、共同加盟校の仕組みをまとめました。</p>
+            <a href="./context/">学生競技ダンスの背景を読む →</a>
           </article>
         </div>
       </section>
       <!-- REVIEW_HISTORY_COMPETITION_CONTEXT_END -->
-<section class="page-section" id="history-anniversary">
+      <section class="page-section" id="history-anniversary">
         <div class="container">
           <article class="history-anniversary">
             <div class="section-head">
               <p class="section-head__kicker">60th Anniversary</p>
-              <h2>60周年は、次代へつなぐ節目</h2>
+              <h2>創部60周年記念FESTA</h2>
             </div>
-            <p>
-              60周年は、到達点ではありません。次の10年、20年へ、東京理科大学舞踏研究部の歴史を手渡していくための節目です。
-            </p>
-            <p>
-              創部以来の歩みを支えてきた現役部員、卒部生、OBOG、そして共同加盟校の皆さまが、世代を越えて集うことには、60周年にふさわしい大きな意義があります。
-            </p>
-            <p>
-              60周年 FANTASISTA FESTA は、これまでの歩みを顕彰するとともに、次の世代へと歴史をつなぐ場でありたいと考えています。
-            </p>
+            <p>1966年に創部した東京理科大学舞踏研究部は、2026年に60周年を迎えました。2027年2月11日（木・祝）、浅草の台東館で、現役部員と卒部生、共同加盟校の仲間が集います。</p>
+            <p><a href="https://tus-fantasista-festa60.pages.dev/festa-60th/chronicle/">現役と卒部生の60年を写真でたどる →</a></p>
           </article>
         </div>
       </section>
@@ -2582,96 +1024,29 @@
         <p>&copy; All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</p>
       </div>
     </footer>
-    <script src="../assets/js/site.js" defer></script>
+    <script src="../assets/js/fantasista-results.js?v=20261213" defer></script>
+    <script src="../assets/js/site.js?v=20261213" defer></script>
     <!-- REVIEW_HISTORY_MOTION_SCRIPT_START -->
   <script>
 (function () {
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const heroYear = document.querySelector('[data-history-hero-year]');
-  const countNodes = Array.from(document.querySelectorAll('[data-count-to]'));
-
-  function animateCount(el) {
-    const target = Number(el.getAttribute('data-count-to'));
-    if (!target || reduceMotion) {
-      el.textContent = String(target);
-      return;
-    }
-
-    const duration = 950;
-    const start = performance.now();
-
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = String(Math.round(target * eased));
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = String(target);
-      }
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  function runHeroSequence() {
-    if (!heroYear) return;
-
-    const finalValue = heroYear.getAttribute('data-final') || heroYear.textContent.trim();
-    const sequence = (heroYear.getAttribute('data-sequence') || '')
-      .split(',')
-      .map(function (value) { return value.trim(); })
-      .filter(Boolean);
-
-    if (reduceMotion || sequence.length === 0) {
-      heroYear.textContent = finalValue;
-      return;
-    }
-
-    let index = 0;
-
-    function updateDisplay(value) {
-      heroYear.classList.remove('is-changing');
-      void heroYear.offsetWidth;
-      heroYear.textContent = value;
-      heroYear.classList.add('is-changing');
-    }
-
-    updateDisplay(sequence[0]);
-
-    const timer = setInterval(function () {
-      index += 1;
-
-      if (index >= sequence.length) {
-        clearInterval(timer);
-        setTimeout(function () {
-          updateDisplay(finalValue);
-        }, 180);
-        return;
-      }
-
-      updateDisplay(sequence[index]);
-    }, 300);
-  }
-
   const currentYear = document.querySelector('[data-history-current-year]');
   const currentLabel = document.querySelector('[data-history-current-label]');
   const currentProgress = document.querySelector('[data-history-current-progress]');
   const cards = Array.from(document.querySelectorAll('.history-flow-card'));
   const chips = Array.from(document.querySelectorAll('[data-decade-chip]'));
 
+  let activeCard;
   function activateCard(card) {
-    if (!card) return;
+    if (!card || card === activeCard) return;
+    activeCard = card;
 
     cards.forEach(function (item) {
       item.classList.toggle('is-active', item === card);
     });
 
-    const display = card.getAttribute('data-display') || card.getAttribute('data-year') || '';
-    const label = card.getAttribute('data-label') || '';
-    const progress = card.getAttribute('data-progress') || '0';
+    const display = card.dataset.display;
+    const label = card.querySelector('h3').textContent;
+    const progress = 100 * cards.indexOf(card) / Math.max(1, cards.length - 1);
     const decade = card.getAttribute('data-decade') || '';
 
     if (currentYear) currentYear.textContent = display;
@@ -2683,58 +1058,27 @@
     });
   }
 
-  runHeroSequence();
-  countNodes.forEach(animateCount);
-
-  if (cards.length > 0) {
-    activateCard(cards[0]);
-  }
-
-  if ('IntersectionObserver' in window && cards.length > 0) {
-    const observer = new IntersectionObserver(function (entries) {
-      const visible = entries
-        .filter(function (entry) { return entry.isIntersecting; })
-        .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
-
-      if (visible.length > 0) {
-        activateCard(visible[0].target);
-      }
-    }, {
-      threshold: [0.3, 0.55, 0.8],
-      rootMargin: window.innerWidth <= 820 ? '-12% 0px -45% 0px' : '-18% 0px -30% 0px'
-    });
-
-    cards.forEach(function (card) {
-      observer.observe(card);
-    });
+  // Read at one consistent height, even when a photo makes a chapter taller than the viewport.
+  if (cards.length) {
+    let pending = false;
+    function updateTimeline() {
+      pending = false;
+      const marker = window.innerHeight * 0.36;
+      const card = cards.find(item => item.getBoundingClientRect().bottom > marker);
+      activateCard(card || cards[cards.length - 1]);
+    }
+    function scheduleUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateTimeline);
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('load', scheduleUpdate);
+    scheduleUpdate();
   }
 })();
 </script>
 <!-- REVIEW_HISTORY_MOTION_SCRIPT_END -->
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

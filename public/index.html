@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/photos.css">
     <link rel="stylesheet" href="./assets/css/enhancements.css?v=20260809-1">
       <meta property="og:type" content="website">
       <meta property="og:site_name" content="FANTASISTA（東京理科大学舞踏研究部OBOG会）">
@@ -43,53 +42,12 @@
         }
       </script>
 
-      <!-- REVIEW_HOME_HISTORY_COPY_STYLE_START -->
-    <style>
-      .about-panel__note {
-        margin: 10px 0 0;
-        color: rgba(255, 255, 255, 0.78);
-        font-size: 0.84rem;
-        line-height: 1.6;
-        text-align: center;
-      }
-
-      .home-event-facts {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 18px;
-      }
-
-      .home-event-facts span {
-        display: inline-flex;
-        align-items: center;
-        min-height: 34px;
-        border: 1px solid rgba(255, 255, 255, 0.34);
-        border-radius: 999px;
-        padding: 5px 12px;
-        color: #fff;
-        background: rgba(0, 0, 0, 0.38);
-        font-size: 0.82rem;
-        font-weight: 800;
-      }
-
-      @media (max-width: 640px) {
-        .home-event-facts {
-          display: grid;
-          grid-template-columns: 1fr;
-          width: min(100%, 330px);
-          margin-inline: auto;
-        }
-
-        .home-event-facts span {
-          justify-content: center;
-        }
-      }
-    </style>
-    <!-- REVIEW_HOME_HISTORY_COPY_STYLE_END -->
+    <link rel="stylesheet" href="./assets/css/festa60-keyvisual.css">
+    <link rel="stylesheet" href="./assets/css/fantasista-home.css?v=20261213">
+    <link rel="stylesheet" href="./assets/css/fantasista.css?v=20261213" />
   </head>
-  <body><header class="site-header">
+  <body data-fantasista="index"><a href="#main-content" class="skip-main">本文へ移動</a>
+    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="./" aria-label="FANTASISTA ホームへ戻る">
           <img class="brand__logo" src="./assets/img/logo-wordmark-dark.png" alt="東京理科大学舞踏研究部">
@@ -107,7 +65,8 @@
           <a href="./contact/"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
-                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -128,447 +87,161 @@
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero hero--photo">
-                        <div class="hero-slideshow" aria-hidden="true">
-          <img class="hero-slideshow__slide" src="./assets/img/gallery/festa-2025-03.jpg" alt="" loading="eager" fetchpriority="high" decoding="async">
-          <img class="hero-slideshow__slide" src="./assets/img/gallery/festa-2025-01.jpg" alt="" loading="lazy" decoding="async">
-          <img class="hero-slideshow__slide" src="./assets/img/gallery/festa-2025-02.jpg" alt="" loading="lazy" decoding="async">
-          <img class="hero-slideshow__slide" src="./assets/img/gallery/festa-2024-01.jpg" alt="" loading="lazy" decoding="async">
-          <img class="hero-slideshow__slide" src="./assets/img/archive/1966-1976/1107646356020153.webp" alt="" loading="lazy" decoding="async">
-          <img class="hero-slideshow__slide" src="./assets/img/archive/1997-2006/1107722159345906.webp" alt="" loading="lazy" decoding="async">
-          <img class="hero-slideshow__slide" src="./assets/img/archive/2007-2016/1107756789342443.webp" alt="" loading="lazy" decoding="async">
+    <main id="main-content">
+      <span id="top"></span>
+      <section class="cover" aria-label="舞研の写真" aria-roledescription="スライドショー">
+        <div class="cover-scenes">
+          <figure class="cover-frame is-current">
+            <img src="./assets/img/fantasista/terakado.webp" width="1044" height="1566" alt="赤いドレスでフロアを舞う寺門組" fetchpriority="high">
+            <figcaption>寺門駿・寺門彩香組 <span>Photo by HIDE / DANCEWAVE</span></figcaption>
+          </figure>
+          <figure class="cover-frame" aria-hidden="true">
+            <img src="./assets/img/fantasista/wakashiro-tatsumi.webp" width="1365" height="2048" alt="若代組のボールルームダンス" fetchpriority="low" decoding="async">
+            <figcaption>若代愼・辰巳友莉亜組 <span>Photo by HIDE</span></figcaption>
+          </figure>
+          <figure class="cover-frame" aria-hidden="true">
+            <img src="./assets/img/fantasista/yajima-shimogaito.webp" width="1567" height="1045" alt="紫のドレスを広げて踊る矢嶋組" fetchpriority="low" decoding="async">
+            <figcaption>矢嶋太門・下垣内咲帆組</figcaption>
+          </figure>
+          <figure class="cover-frame" aria-hidden="true">
+            <img src="./assets/img/gallery/festa-2025/festa-2025-08.jpg" alt="FESTAで踊りを披露するペア" fetchpriority="low" decoding="async">
+            <figcaption>2025年度 FANTASISTA FESTA</figcaption>
+          </figure>
         </div>
-        <div class="hero__grid" aria-hidden="true"></div>
-        <div class="hero__ambient hero__ambient--navy" aria-hidden="true"></div>
-        <div class="hero__ambient hero__ambient--wine" aria-hidden="true"></div>
-
-        <img class="hero__seal" src="./assets/img/university-seal.png" alt="" aria-hidden="true">
-
-        <div class="container hero__inner">
-          <p class="hero__eyebrow">60TH ANNIVERSARY FESTA · 2027.02.11</p>
-          <img class="hero__mark" src="./assets/img/logo-mark.png" alt="" aria-hidden="true">
-          <h1 class="hero__title">FANTASISTA</h1>
-          <p class="hero__lead"><span class="hero__lead-line">東京理科大学 舞踏研究部</span> <span class="hero__lead-line">OBOG会</span></p>
-          <p class="hero__copy">1966年創部、2026年に60周年。その節目を記念して、OBOG・現役・ご家族やご友人が世代を超えて集います。</p>
-
-          <div class="home-event-facts" aria-label="60周年記念FESTA開催情報">
-            <span>2027年2月11日（木・祝）</span>
-            <span>浅草・東京都立産業貿易センター 台東館</span>
+        <div class="container cover-inner">
+          <div class="cover-heading">
+            <p class="overline" lang="en">Tokyo University of Science</p>
+            <h1>FANTASISTA</h1>
+            <p class="cover-name">東京理科大学舞踏研究部 <span>OBOG会</span></p>
+            <div class="cover-actions">
+              <a href="./about/" class="cover-about">OBOG会について <span class="line-arrow"></span></a>
+              <a href="./history/" class="reading-link">舞研の歩み <span class="line-arrow"></span></a>
+            </div>
           </div>
-
-          <div class="hero__actions hero__actions--home">
-            <a class="button button--primary" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">開催内容・参加費を見る</a>
-            <a class="button button--ghost" href="https://tus-fantasista-festa60.pages.dev/festa60-register/">60周年FESTAに参加申込する</a>
-            <a class="button button--ghost" href="./about/">FANTASISTA会について</a>
+          <div class="scene-controls" hidden>
+            <button type="button" data-step="-1" aria-label="前の写真"><span class="line-arrow"></span></button>
+            <button type="button" data-step="1" aria-label="次の写真"><span class="line-arrow"></span></button>
+            <span class="scene-position" aria-hidden="true">01</span>
+            <span class="scene-track" aria-hidden="true"></span>
+            <span class="scene-length" aria-hidden="true">04</span>
+            <button type="button" class="scene-play" aria-label="写真の自動切り替えを停止"></button>
+            <span class="sr-only" role="status"></span>
           </div>
         </div>
-
-        <a class="hero__scroll" href="#next-topic">SCROLL</a>
       </section>
 
-      <section id="next-topic" class="section section--light">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-head__kicker"><span class="label-ja">60周年記念FESTA</span><span class="label-en">Anniversary Event</span></p>
-            <h2>2026年度の60周年記念FESTAを、2027年2月11日に開催します</h2>
+      <div class="container front-briefing" id="next-topic">
+        <section aria-labelledby="news-title">
+          <div class="front-heading">
+            <h2 id="news-title">お知らせ <small lang="en">News</small></h2>
+            <a class="reading-link" href="./archive/">一覧を見る <span class="line-arrow"></span></a>
           </div>
-
-          <article class="event-card">
-            <div class="event-card__body">
-              <div class="event-card__main">
-                <p class="event-card__label">60周年記念FESTA</p>
-                <h3>見る、話す、踊る。世代を超えて60周年を祝う一日</h3>
-                <p>
-                  1966年創部の舞踏研究部は2026年に60周年を迎え、その記念FESTAを2026年度内の2027年2月11日に開催します。
-                  最近踊っていない方も、FANTASISTAの催しに初めて参加する方も歓迎します。
-                </p>
-              </div>
-
-              <dl class="event-meta">
-                <div>
-                  <dt>開催日</dt>
-                  <dd>2027年2月11日（木・祝）</dd>
-                </div>
-                <div>
-                  <dt>会場</dt>
-                  <dd>浅草・東京都立産業貿易センター 台東館</dd>
-                </div>
-                <div>
-                  <dt>最新情報</dt>
-                  <dd>時間、会場詳細、参加費、申込締切、プログラムは60周年記念FESTA特設サイトを正本として更新します。</dd>
-                </div>
-              </dl>
-            </div>
-
-            <a class="button button--primary event-card__button" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">
-              開催内容・参加費・寄付を見る
+          <div class="dispatches">
+            <a href="./history/#winter-2026">
+              <time datetime="2026-12-13">2026.12.13</time><span>大会結果</span>
+              <strong>冬全で矢嶋組がスロー5位、飯塚組がルンバ8位</strong>
             </a>
-            <a class="button button--ghost event-card__button" href="https://tus-fantasista-festa60.pages.dev/festa60-register/">
-              参加申込へ進む
+            <a href="./history/#history-regular">
+              <time datetime="2026-12-13">2026.12.13</time><span>舞研の歩み</span>
+              <strong>春・秋の東部戦の団体成績を掲載しました</strong>
             </a>
-            <a class="button button--ghost event-card__button" href="./contact/?type=general#contact-form">
-              写真・資料を提供する
+            <a href="https://tus-fantasista-festa60.pages.dev/festa-60th/news/#dance-ticket-policy">
+              <time datetime="2026-11-16">2026.11.16</time><span>FESTA</span>
+              <strong>ダンスタイムチケットの取り扱いについて</strong>
             </a>
-            <a class="button button--ghost event-card__button" href="./contact/?type=general#contact-form">
-              協賛・広告について相談する
-            </a>
-          </article>
-        </div>
-      </section><section class="section">
-        <div class="container split split--about">
-          <div class="split__content">
-            <div class="section-head">
-              <p class="section-head__kicker">About</p>
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5"></path><path d="M17.5 10.5a2.5 2.5 0 1 0 0-5"></path><path d="M19.5 19c0-2.1-1.1-4-3-5"></path></svg></span>
-              <h2><span data-nosnippet>2025年度の活動と2026年度の方針</span></h2>
+          </div>
+        </section>
+        <aside class="anniversary-invite" aria-labelledby="invite-title">
+          <a class="invite-print" href="https://tus-fantasista-festa60.pages.dev/festa-60th/" aria-label="60周年記念FESTA特設サイトへ">
+            <img src="./assets/img/festa60/keyvisual-20261002-noqr-800.webp" alt="東京理科大学舞踏研究部創部60周年記念FESTA" width="800" height="1132">
+            <span class="keyvisual-film-light" aria-hidden="true">
+              <span class="keyvisual-film-light__strip keyvisual-film-light__strip--lower"></span>
+              <span class="keyvisual-film-light__strip keyvisual-film-light__strip--upper"></span>
+            </span>
+          </a>
+          <div class="invite-copy">
+            <p>東京理科大学舞踏研究部</p>
+            <h2 id="invite-title">60周年記念FESTA</h2>
+            <time datetime="2027-02-11">2027.2.11 <span>木・祝</span></time>
+            <p>浅草・東京都立産業貿易センター 台東館</p>
+            <div>
+              <a class="reading-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">特設サイトへ <span class="line-arrow"></span></a>
+              <a class="reading-link" href="https://tus-fantasista-festa60.pages.dev/festa60-register/">参加申込 <span class="line-arrow"></span></a>
             </div>
-            <p>東京理科大学舞踏研究部は1966年創部。卒部生によるOBOG会FANTASISTA（ファンタジスタ）は2008年に設立され、世代を超えた交流と現役支援に取り組んでいます。</p>
-            <p><span data-nosnippet>
-              2025年度は、年8回の定例会や現役部員との意見交換を重ね、
-              60周年記念FESTAの会場・運営・現役支援に向けた準備を進めました。
-            </span></p>
-            <p><span data-nosnippet>
-              2026年度は、2027年2月11日の開催に向けて、参加申込、当日企画、写真・資料展示、
-              寄付・協賛、現役支援の準備を進めます。
-            </span></p>
-            <a class="button button--primary" href="./about/">活動と体制を見る</a>
           </div>
+        </aside>
+      </div>
 
-          <div class="about-panel">
-            <img class="about-panel__mark" src="./assets/img/logo-mark.png" alt="" aria-hidden="true">
-            <div class="about-panel__caption">Since 2008</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--light" data-nosnippet>
+      <section class="front-records">
         <div class="container">
-          <div class="section-head section-head--center">
-            <p class="section-head__kicker">This Year</p>
-            <h2>2025年度の要点</h2>
+          <div class="front-heading">
+            <h2>舞研の歩み <small lang="en">History</small></h2>
+            <a class="reading-link" href="./history/">年表を見る <span class="line-arrow"></span></a>
           </div>
-
-          <div class="cards cards--summary">
-            <article class="card card--icon">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 9h18"></path><path d="M8 13h3M13 13h3M8 17h3"></path></svg></span>
-              <h3>2025年度の活動</h3>
-              <p>
-                定例会や現役部員との意見交換を重ね、創部60周年に向けた準備を進めました。
-              </p>
-            </article>
-
-            <article class="card card--icon">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"></circle><circle cx="18" cy="6" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M8 6h8M7.7 7.2l2.8 8M16.3 7.2l-2.8 8"></path></svg></span>
-              <h3>2026年度の体制</h3>
-              <p>
-                会長・副会長・事務局を中心に、創部60周年を見据えた運営体制を整えています。
-              </p>
-            </article>
-
-            <article class="card card--icon">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13l-2 2a3 3 0 1 1-4-4l3-3a3 3 0 0 1 4 0"></path><path d="M14 11l2-2a3 3 0 1 1 4 4l-3 3a3 3 0 0 1-4 0"></path><path d="M9 15l6-6"></path></svg></span>
-              <h3>現役との連携</h3>
-              <p>
-                現役部員との連携窓口を継続し、FESTAや周年企画に向けた調整を進めています。
-              </p>
-            </article>
-          </div>
-
-          <div class="section-actions">
-            <a class="button button--primary" href="./about/">活動と体制を見る</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-head__kicker">Gallery</p>
-            <h2>FESTA 2025 / 2024 / 2023</h2>
-          </div>
-
-          <div class="gallery-grid gallery-grid--years">
-            <figure class="gallery-photo-card">
-              <a href="./gallery/#festa-2025-detail">
-                <img src="./assets/img/gallery/festa-2025/festa-2025-01.jpg" alt="FANTASISTA FESTA 2025 の様子">
-              </a>
-              <figcaption><span>FESTA 2025</span>
-                <strong>2026年2月7日開催</strong>
-                <p>活動写真を掲載しています。</p>
-              </figcaption>
-            </figure>
-
-            <figure class="gallery-photo-card">
-              <a href="./gallery/#festa-2024-detail">
-                <img src="./assets/img/gallery/festa-2024/festa-2024-03.jpg" alt="FANTASISTA FESTA 2024 の様子">
-              </a>
-              <figcaption><span>FESTA 2024</span>
-                <strong>2025年2月1日開催</strong>
-                <p>活動写真を掲載しています。</p>
-              </figcaption>
-            </figure>
-
-            <figure class="gallery-photo-card">
-              <a href="./gallery/#festa-2023-detail">
-                <img src="./assets/img/gallery/festa-2023/festa-2023-thumb.jpg" alt="FANTASISTA FESTA 2023 の様子">
-              </a>
-              <figcaption><span>FESTA 2023</span>
-                <strong>2023年12月9日開催</strong>
-                <p>活動写真を掲載しています。</p>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="section-actions">
-            <a class="button button--primary" href="./gallery/">ギャラリーを見る</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--light">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-head__kicker">Archive</p>
-            <h2>お知らせ</h2>
-          </div>
-
-          <div class="news-list">
-            <article class="news-item">
-              <time datetime="2026-11-21">2026年11月21日</time>
-              <div>
-                <h3><a href="./news/ridaisai-step-20261121/">理大祭 現役デモ・無料ダンス体験会（第4報）</a></h3>
-                <p>11月21日（土）、神楽坂キャンパス2号館2階224教室で開催。デモは11時・14時開演、無料体験会は12時受付開始予定。出演順と講習の時間割・足型をご案内します。</p>
-              </div>
-            </article>
-            <article class="news-item">
-              <time datetime="2026-11-16">2026年11月16日</time>
-              <div>
-                <h3><a href="https://tus-fantasista-festa60.pages.dev/festa-60th/news/#dance-ticket-policy">FESTA ダンスタイムチケットの取扱い変更について</a></h3>
-                <p>現役部員との交流と部の活動支援につながるチケットについて、額面・枚数、寄付先、当日の運用をご案内します。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2026-11-01">2026年11月1日</time>
-              <div>
-                <h3><a href="./news/festa60-early-discount-20261101/">早期申込割引は12月31日まで</a></h3>
-                <p>11月1日から12月31日までの参加申込は、早期申込割引で1,000円引きです。</p>
-              </div>
-            </article>
-            <article class="news-item">
-              <time datetime="2026-10-22">2026年10月22日</time>
-              <div>
-                <h3><a href="./news/php-security-20261022/">PHPの脆弱性に関する当サイトへの影響について</a></h3>
-                <p>公式サイト・60周年記念FESTA特設サイトではPHPを使用しておらず、直接の影響はありません。</p>
-              </div>
-            </article>
-            <article class="news-item">
-              <time datetime="2026-08-30">2026年8月30日</time>
-              <div>
-                <h3><a href="./news/festa60-registration-open/">60周年記念FESTA 参加申込受付開始のお知らせ</a></h3>
-                <p>参加申込の受付を開始しました。参加費・寄付プランとお支払い方法をご案内します。</p>
-              </div>
-            </article>
-            <article class="news-item">
-              <time datetime="2026-08-11">2026年8月11日</time>
-              <div>
-                <h3><a href="./news/festa60-site-open/">60周年記念FESTA 特設サイト公開のお知らせ</a></h3>
-                <p>開催概要、プログラム、参加費・寄付、FAQ、60年のクロニクルをまとめた特設サイトを公開しました。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2026-05-02">2026年5月2日</time>
-              <div>
-                <h3><a href="https://tus-fantasista-festa60.pages.dev/festa-60th/">東京理科大学舞踏研究部 60周年記念FESTA 開催決定のお知らせ</a></h3>
-                <p>2027年2月11日（木・祝）の開催日程と会場をお知らせしました。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2026-02-06">2026年2月6日</time>
-              <div>
-                <h3><a href="./news/2025-festa-2/">2025年度 FANTASISTA FESTA 開催概要（第2報）</a></h3>
-                <p>2025年度 FANTASISTA FESTA の開催概要第2報を掲載しました。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2026-01-12">2026年1月12日</time>
-              <div>
-                <h3><a href="./news/2025-festa-1/">2025年度 FANTASISTA FESTA 開催概要</a></h3>
-                <p>2025年度 FANTASISTA FESTA の開催概要を掲載しました。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2025-01-30">2025年1月30日</time>
-              <div>
-                <h3><a href="./news/2024-festa-2/">2024年度 FANTASISTA FESTA 開催概要（第2報）</a></h3>
-                <p>2024年度開催に関するお知らせです。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2025-01-08">2025年1月8日</time>
-              <div>
-                <h3><a href="./news/2024-festa-1/">2024年度 FANTASISTA FESTA 開催概要</a></h3>
-                <p>2024年度 FANTASISTA FESTA の開催概要を掲載しました。</p>
-              </div>
-            </article>
-
-            <article class="news-item">
-              <time datetime="2023-11-29">2023年11月29日</time>
-              <div>
-                <h3><a href="./news/festa-2023/">FANTASISTA FESTA 2023の開催について</a></h3>
-                <p>2023年度開催に関するお知らせです。</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-head">
-            <p class="section-head__kicker">Documents</p>
-            <h2>公開資料</h2>
-          </div>
-
-          <div class="cards">
-            <article class="card card--icon">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h6"></path></svg></span>
-              <h3>総会資料</h3>
-              <p>
-                総会資料の公開用要約版を、年度ごとに整理して掲載しています。
-              </p>
-            </article>
-
-            <article class="card card--icon">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h11M8 12h11M8 17h11"></path><circle cx="5" cy="7" r="1"></circle><circle cx="5" cy="12" r="1"></circle><circle cx="5" cy="17" r="1"></circle></svg></span>
-              <h3>FESTAパンフレット</h3>
-              <p>
-                FANTASISTA FESTA のパンフレットや関連資料を掲載しています。
-              </p>
-            </article>
-
-            <article class="card card--icon">
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"></path><path d="M4 8l8 6 8-6"></path></svg></span>
-              <h3>閲覧のご案内</h3>
-              <p>
-                会則や総会資料の公開用要約版など、一般に公開できる資料をご覧いただけます。
-              </p>
-            </article>
-          </div>
-
-          <div class="section-actions">
-            <a class="button button--primary" href="./documents/">公開資料を見る</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--light">
-        <div class="container split split--about">
-          <div class="split__content">
-            <div class="section-head">
-              <p class="section-head__kicker">History</p>
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v5l3 2"></path></svg></span>
-              <h2>舞踏研究部の歴史と沿革</h2>
+          <div class="front-story">
+            <div class="front-story-photos">
+              <img src="./assets/img/archive/1966-1976/1107646942686761.webp" alt="創部から10年間の練習風景" loading="lazy">
+              <img src="./assets/img/archive/1987-1996/1107692222682233.webp" alt="部員たちが並んでステップを練習する様子" loading="lazy">
             </div>
-            <p>
-              1966年の創部から60周年へと続く東京理科大学舞踏研究部の歩みを、競技史、共同加盟校、背番号、公開用に整理した記録とともに振り返ります。
-            </p>
-            <p>
-              共同加盟校との歩み、競技史、背番号の系譜、60周年へと続く節目を、1ページでご覧いただけます。
-            </p>
-            <a class="button button--primary" href="./history/">沿革ページを見る</a>
-          </div>
-
-          <div class="about-panel">
-            <img class="about-panel__mark" src="./assets/img/logo-mark.png" alt="" aria-hidden="true">
-            <div class="about-panel__caption">1966 - 2026</div>
-            <p class="about-panel__note">卒部年度記録: 1968年卒〜2025年卒</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container split split--about">
-          <div class="split__content">
-            <div class="section-head">
-              <p class="section-head__kicker">Data</p>
-              <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"></path><path d="M7 16v-4"></path><path d="M12 16V8"></path><path d="M17 16v-6"></path></svg></span>
-              <h2>数字で見る舞踏研究部</h2>
+            <div>
+              <p class="overline">1966 &nbsp;—&nbsp; 2026</p>
+              <h3>教室から、全日本のフロアへ。</h3>
+              <p>教室の机を寄せて、仲間と踊る場所をつくる。何世代もの部員が繰り返した光景です。1966年に始まった舞研は、2026年に創部60周年を迎えました。</p>
+              <nav aria-label="舞研の記録">
+                <a href="./history/#history-results">全日本の個人成績 <span class="line-arrow"></span></a>
+                <a href="./history/#history-regular">東部戦の団体成績 <span class="line-arrow"></span></a>
+                <a href="./data/">数字で見る舞研 <span class="line-arrow"></span></a>
+              </nav>
             </div>
-            <p>
-              卒部年度や出身校構成などの集計から、舞踏研究部の歩みと広がりを紹介します。
-            </p>
-            <p>
-              個人情報を含まない集計済みデータから、舞踏研究部の広がりを紹介しています。
-            </p>
-            <a class="button button--primary" href="./data/">データページを見る</a>
-          </div>
-
-          <div class="about-panel">
-            <img class="about-panel__mark" src="./assets/img/logo-mark.png" alt="" aria-hidden="true">
-            <div class="about-panel__caption">562名</div>
-            <p class="about-panel__note">FANTASISTA登録記録総数／卒部年度確認済み560名</p>
           </div>
         </div>
       </section>
 
-      <section class="section section--light" id="official-social">
+      <section class="container front-albums">
+        <div class="front-heading">
+          <h2>FESTAの写真 <small lang="en">Gallery</small></h2>
+          <a class="reading-link" href="./gallery/">写真一覧 <span class="line-arrow"></span></a>
+        </div>
+        <div class="front-gallery">
+          <a href="./gallery/#festa-2025-detail">
+            <img src="./assets/img/gallery/festa-2025/festa-2025-14.jpg" alt="FESTAでの集合写真" loading="lazy">
+            <strong>FESTA 2025</strong><span>2026年2月7日開催</span>
+          </a>
+          <a href="./gallery/#festa-2024-detail">
+            <img src="./assets/img/gallery/festa-2024/festa-2024-13.jpg" alt="赤いドレスでのデモンストレーション" loading="lazy">
+            <strong>FESTA 2024</strong><span>2025年2月1日開催</span>
+          </a>
+          <a href="./gallery/#festa-2023-detail">
+            <img src="./assets/img/gallery/festa-2023/festa-2023-03.jpg" alt="会場でダンスを楽しむ参加者" loading="lazy">
+            <strong>FESTA 2023</strong><span>2023年12月9日開催</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="alumni-hub">
         <div class="container">
-          <div class="section-head">
-            <p class="section-head__kicker">Official Social</p>
-            <h2>現役の活動を公式SNSで見る</h2>
-            <p>大会結果、新歓、日々の活動は、東京理科大学・学習院大学の公式SNSでも発信されています。</p>
+          <div>
+            <p class="overline">Alumni Association</p>
+            <h2>卒部生の皆さまへ</h2>
+            <p>2008年に発足したOBOG会 FANTASISTAは、世代を超えた交流の場をつくり、現役部員の活動を支えています。</p>
+            <nav aria-label="会からのご案内">
+              <a href="./about/">活動・役員体制</a>
+              <a href="./documents/">総会資料・会則</a>
+              <a href="./contact/?type=general#contact-form">住所変更・写真提供・お問い合わせ</a>
+            </nav>
+            <a class="hub-mail" href="mailto:tus.festa.office@gmail.com">tus.festa.office@gmail.com</a>
           </div>
-
-          <div class="cards">
-            <article class="card">
-              <h3>東京理科大学 舞踏研究部</h3>
-              <p>現役部員の大会結果や活動情報をXでご覧いただけます。</p>
-              <a class="button button--primary" href="https://x.com/buken13" target="_blank" rel="noopener noreferrer" aria-label="東京理科大学舞踏研究部のXを新しいタブで見る">Xを見る</a>
-            </article>
-            <article class="card">
-              <h3>東京理科大学 舞踏研究部</h3>
-              <p>大会や練習、現役部員の活動風景をInstagramでご覧いただけます。</p>
-              <a class="button button--primary" href="https://www.instagram.com/rikadaibuken/" target="_blank" rel="noopener noreferrer" aria-label="東京理科大学舞踏研究部のInstagramを新しいタブで見る">Instagramを見る</a>
-            </article>
-            <article class="card">
-              <h3>学習院大学 競技ダンス研究会</h3>
-              <p>提携校としての活動情報や新歓情報をXで発信しています。</p>
-              <a class="button button--primary" href="https://x.com/buken_gakushuin" target="_blank" rel="noopener noreferrer" aria-label="学習院大学競技ダンス研究会のXを新しいタブで見る">Xを見る</a>
-            </article>
-            <article class="card">
-              <h3>学習院大学 競技ダンス研究会</h3>
-              <p>大会、練習、部員の活動風景をInstagramでご覧いただけます。</p>
-              <a class="button button--primary" href="https://www.instagram.com/buken_gakushuin/" target="_blank" rel="noopener noreferrer" aria-label="学習院大学競技ダンス研究会のInstagramを新しいタブで見る">Instagramを見る</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--contact">
-        <div class="container contact-block">
-          <div class="contact-block__copy">
-            <div class="section-head">
-              <p class="section-head__kicker">Contact</p>
-              <span class="icon-badge icon-badge--dark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"></path><path d="M4 8l8 6 8-6"></path></svg></span>
-              <h2>お問い合わせ</h2>
-            </div>
-            <p>ご質問、ご連絡、イベントに関するお問い合わせはこちらからお願いいたします。</p>
-            <p>卒部生の近況連絡や住所変更のご連絡も歓迎しております。</p>
-            <p class="contact-block__mail">
-              <a href="mailto:tus.festa.office@gmail.com">tus.festa.office@gmail.com</a>
-            </p>
-          </div>
-
-          <div class="contact-block__actions">
-            <a class="button button--primary" href="./contact/">お問い合わせページへ</a>
-            <a class="button button--ghost" href="./about/">活動と体制を見る</a>
+          <div id="official-social">
+            <p class="overline">Social</p>
+            <h2>現役の活動</h2>
+            <dl>
+              <div><dt>東京理科大学 舞踏研究部</dt>
+                <dd><a href="https://x.com/buken13" aria-label="東京理科大学舞踏研究部のX">X</a><a href="https://www.instagram.com/rikadaibuken/" aria-label="東京理科大学舞踏研究部のInstagram">Instagram</a></dd>
+              </div>
+              <div><dt>学習院大学 競技ダンス研究会</dt>
+                <dd><a href="https://x.com/buken_gakushuin" aria-label="学習院大学競技ダンス研究会のX">X</a><a href="https://www.instagram.com/buken_gakushuin/" aria-label="学習院大学競技ダンス研究会のInstagram">Instagram</a></dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -579,38 +252,7 @@
         <p>© All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</p>
       </div>
     </footer>
-  <script src="./assets/js/site.js" defer=""></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</body></html>
+  <script src="./assets/js/site.js?v=20261213" defer=""></script>
+    <script src="./assets/js/fantasista-home.js?v=20261213" defer></script>
+  </body>
+</html>

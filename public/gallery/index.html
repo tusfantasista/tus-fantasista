@@ -587,8 +587,10 @@
       }
     </style>
     <!-- REVIEW_GALLERY_REFRAME_STYLE_END -->
+    <link rel="stylesheet" href="../assets/css/fantasista.css?v=20261213" />
   </head>
-  <body><header class="site-header">
+  <body data-fantasista="gallery"><a href="#main-content" class="skip-main">本文へ移動</a>
+    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../" aria-label="FANTASISTA ホームへ戻る">
           <img class="brand__logo" src="../assets/img/logo-wordmark-dark.png" alt="東京理科大学舞踏研究部" />
@@ -606,7 +608,8 @@
           <a href="../contact/"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
-                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -627,16 +630,14 @@
       </div>
     </header>
 
-        <main>
+        <main id="main-content">
       <section class="page-hero">
         <div class="page-hero__grid" aria-hidden="true"></div>
         <img class="page-hero__seal" src="../assets/img/university-seal.png" alt="" aria-hidden="true" />
         <div class="container page-hero__inner">
           <p class="page-hero__eyebrow"><span class="label-ja">写真・ギャラリー</span><span class="label-en">Gallery</span></p>
-          <h1 class="page-hero__title"><span class="title-break-unit">FANTASISTAの</span><wbr><span class="title-break-unit">活動風景</span></h1>
-          <p class="page-hero__lead">
-            FANTASISTA FESTA の活動写真を、年度ごとに整理して掲載しています。現役時代を含む舞踏研究部の歴史写真は、60周年クロニクルで紹介しています。
-          </p>
+          <h1 class="page-hero__title">FESTAの写真</h1>
+          <p class="page-hero__lead">開催年度ごとに、懐かしい顔や踊りを探せます。現役時代の写真は60周年クロニクルへ。</p>
 
           <div class="gallery-hero-actions">
             <a class="gallery-action-link gallery-action-link--gold" href="https://tus-fantasista-festa60.pages.dev/festa-60th/chronicle/">60周年クロニクルを見る →</a>
@@ -650,7 +651,7 @@
           <div class="section-head">
             <p class="section-head__kicker">Albums</p>
             <h2>年度別アルバム</h2>
-            <p>まずは開催年度ごとのアルバムから選べるようにしています。各年度の代表写真と開催情報を見てから、詳しい写真一覧へ進めます。</p>
+            <p>年度を選ぶと、その年の写真一覧が開きます。</p>
           </div>
 
           <div class="gallery-album-grid">
@@ -1251,6 +1252,6 @@
         <p>&copy; All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</p>
       </div>
     </footer>
-    <script src="../assets/js/site.js?v=20260720-1" defer></script>
+    <script src="../assets/js/site.js?v=20261213" defer></script>
   </body>
 </html>

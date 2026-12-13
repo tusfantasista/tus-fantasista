@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>過去のお知らせ | 東京理科大学舞踏研究部 OBOG会</title>
+    <title>お知らせ | 東京理科大学舞踏研究部 OBOG会</title>
     <meta
       name="description"
-      content="FANTASISTAがこれまでに発信したお知らせ、FESTA開催情報、活動の更新を時系列で掲載しています。"
+      content="舞研の大会結果やOBOG会の活動、FESTAの開催情報を掲載しています。"
     />
     <link rel="canonical" href="https://tus-fantasista.pages.dev/archive/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,8 +19,10 @@
     <link rel="stylesheet" href="../assets/css/pages.css" />
     <link rel="stylesheet" href="../assets/css/enhancements.css" />
 
-      </head>
-  <body><header class="site-header">
+    <link rel="stylesheet" href="../assets/css/fantasista.css?v=20261213" />
+  </head>
+  <body data-fantasista="archive"><a href="#main-content" class="skip-main">本文へ移動</a>
+    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../" aria-label="FANTASISTA ホームへ戻る">
           <img class="brand__logo" src="../assets/img/logo-wordmark-dark.png" alt="東京理科大学舞踏研究部" />
@@ -38,7 +40,8 @@
           <a href="../contact/"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
-                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -59,7 +62,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="page-hero">
         <div class="page-hero__grid" aria-hidden="true"></div>
         <img class="page-hero__seal" src="../assets/img/university-seal.png" alt="" aria-hidden="true" />
@@ -67,7 +70,7 @@
           <p class="page-hero__eyebrow"><span class="label-ja">過去のお知らせ</span><span class="label-en">Archive</span></p>
           <h1 class="page-hero__title">お知らせ一覧</h1>
           <p class="page-hero__lead">
-            FANTASISTAがこれまでに発信したお知らせやFESTA開催情報、活動の更新を、新しいものから時系列でまとめています。
+            舞研の大会結果やOBOG会の活動、FESTAの開催情報を掲載しています。
           </p>
         </div>
       </section>
@@ -83,11 +86,27 @@
 
           <div class="archive-list">
             <article class="archive-item">
+              <time datetime="2026-12-13">2026年12月13日</time>
+              <div class="archive-item__body">
+                <p class="archive-item__tag">大会結果</p>
+                <h3><a href="../history/#winter-2026">冬全で矢嶋組がスロー5位、飯塚組がルンバ8位</a></h3>
+                <p>第71回全日本学生競技ダンス選手権大会で、矢嶋太門・下垣内咲帆組がスローフォックストロット5位、飯塚隆嗣・有村玲音組がルンバ8位に入りました。</p>
+              </div>
+            </article>
+            <article class="archive-item">
+              <time datetime="2026-12-13">2026年12月13日</time>
+              <div class="archive-item__body">
+                <p class="archive-item__tag">舞研の歩み</p>
+                <h3><a href="../history/#history-regular">春・秋の東部戦の団体成績を掲載しました</a></h3>
+                <p>1996年から2026年までの戦績を、グラフと年別の表でたどれます。資料を確認中の年には注記を添えました。</p>
+              </div>
+            </article>
+            <article class="archive-item">
               <time datetime="2026-11-21">2026年11月21日</time>
               <div class="archive-item__body">
                 <p class="archive-item__tag">交流</p>
                 <h3><a href="../news/ridaisai-step-20261121/">理大祭 現役デモ・無料ダンス体験会（第4報）</a></h3>
-                <p>11月21日（土）、神楽坂キャンパス2号館2階224教室で開催。デモは11時・14時開演、無料体験会は12時受付開始予定。出演順と講習の時間割・足型をご案内します。</p>
+                <p>この催しは終了しました。当日の出演順、講習の時間割と足型をご覧いただけます。</p>
               </div>
             </article>
             <article class="archive-item">
@@ -229,6 +248,6 @@
         <p>&copy; All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</p>
       </div>
     </footer>
-    <script src="../assets/js/site.js" defer></script>
+    <script src="../assets/js/site.js?v=20261213" defer></script>
   </body>
 </html>

@@ -358,8 +358,10 @@
       }
     </style>
       
-      </head>
-  <body><header class="site-header">
+    <link rel="stylesheet" href="../assets/css/fantasista.css?v=20261213" />
+  </head>
+  <body data-fantasista="about"><a href="#main-content" class="skip-main">本文へ移動</a>
+    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../" aria-label="FANTASISTA ホームへ戻る">
           <img class="brand__logo" src="../assets/img/logo-wordmark-dark.png" alt="東京理科大学舞踏研究部 FANTASISTA" />
@@ -377,7 +379,8 @@
           <a href="../contact/"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
-                <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+                <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -398,19 +401,14 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="page-hero about-hero">
         <div class="page-hero__grid" aria-hidden="true"></div>
         <img class="page-hero__seal" src="../assets/img/university-seal.png" alt="" aria-hidden="true" />
         <div class="container page-hero__inner">
           <p class="page-hero__eyebrow"><span class="label-ja">FANTASISTA会について</span><span class="label-en">About</span></p>
           <h1 class="page-hero__title">FANTASISTAとは</h1>
-          <p class="page-hero__lead">
-            東京理科大学舞踏研究部で生まれた縁を、卒部後も次の世代へつないでいくための OBOG 会です。
-          </p>
-          <p class="about-hero-note">
-            交流の場を守ること、現役を支えること、舞踏研究部の歴史を受け継ぐこと。この3つを軸に、FANTASISTA は現役と卒部生のあいだに長い時間の橋をかけています。
-          </p>
+          <p class="page-hero__lead">東京理科大学舞踏研究部のOBOG会です。卒部生が集うFESTAや現役との練習会を開き、舞研の歴史を記録しています。</p>
         </div>
       </section>
 
@@ -421,26 +419,26 @@
               <div class="section-head">
                 <p class="section-head__kicker">Identity</p>
                 <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5" /><path d="M17.5 10.5a2.5 2.5 0 1 0 0-5" /><path d="M19.5 19c0-2.1-1.1-4-3-5" /></svg></span>
-                <h2>卒部後も続くつながりを、組織として支える</h2>
+                <h2>舞研の卒部生がつくる会</h2>
               </div>
               <p>FANTASISTAは、東京理科大学舞踏研究部のOBOG会として2008年に設立されました。</p>
               <p>
-                1966年の創部以来、舞踏研究部には多くの卒部生が関わり、それぞれの時代に技術、文化、運営の積み重ねを残してきました。
+                卒部後も仲間と会える場がほしい。現役の練習を支えたい。そんな卒部生が、世代を超えて活動しています。
               </p>
               <p>
-                FANTASISTAは、その蓄積を単なる思い出として閉じず、OBOG会、FESTA、練習会、現役支援、歴史整理といった具体的な活動を支える組織です。
+                活動や会の運営については、<a class="register-ref" href="../documents/">総会資料と会則</a>もご覧ください。
               </p>
             </article>
 
             <div class="about-facts">
               <article class="about-fact">
-                <span>Founded Club</span>
+                <span>舞踏研究部 創部</span>
                 <strong>1966</strong>
                 <p>舞踏研究部の創部年です。</p>
               </article>
 
               <article class="about-fact">
-                <span>OBOG Association</span>
+                <span>OBOG会 設立</span>
                 <strong>2008</strong>
                 <p>FANTASISTA の設立年です。</p>
               </article>
@@ -452,7 +450,7 @@
               </article>
 
               <article class="about-fact">
-                <span>Current Theme</span>
+                <span>舞踏研究部 創部60周年</span>
                 <strong>60th</strong>
                 <p>1966年創部の舞踏研究部は2026年に60周年を迎えました。</p>
               </article>
@@ -652,7 +650,7 @@
         <p>&copy; All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</p>
       </div>
     </footer>
-    <script src="../assets/js/site.js" defer></script>
+    <script src="../assets/js/site.js?v=20261213" defer></script>
   </body>
 </html>
 

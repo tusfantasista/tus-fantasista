@@ -1,4 +1,5 @@
 (function () {
+  const isAssociation = document.body.hasAttribute("data-fantasista");
   const assetLink = document.querySelector('link[href*="assets/css/"]');
   const assetPrefix = assetLink ? assetLink.getAttribute("href").split("assets/css/")[0] : "./";
 
@@ -35,6 +36,12 @@
   function initStagingLinks() {
     const reviewHost = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?fantasista-review-202605-staging\.pages\.dev$/;
     if (!reviewHost.test(location.hostname.toLowerCase())) return;
+    if (isAssociation) {
+      document.querySelectorAll('a[href^="https://tus-fantasista-festa60.pages.dev/"]').forEach(link => {
+        const url = new URL(link.href);
+        link.href = url.pathname + url.search + url.hash;
+      });
+    }
     const targets = {
       register: "/festa60-register/",
       support: "/festa-60th/support/",
@@ -96,11 +103,14 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        toggle.focus();
+      }
     });
 
     window.addEventListener("resize", function () {
-      if (window.matchMedia("(min-width: 861px)").matches) setMenuOpen(false);
+      if (getComputedStyle(toggle).display === "none") setMenuOpen(false);
     });
   }
 
@@ -156,7 +166,7 @@
     document.body.appendChild(button);
 
     button.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
 
     function update() {
@@ -167,17 +177,29 @@
     window.addEventListener("scroll", update, { passive: true });
   }
 
+  function anchorTarget(hash) {
+    if (!hash || hash[0] !== "#") return null;
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+      return null;
+    }
+  }
+
   function initSmoothScroll() {
     document.addEventListener("click", function (event) {
       const link = event.target.closest('a[href^="#"]');
-      if (!link) return;
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const hash = link.getAttribute("href");
-      if (!hash || hash === "#") return;
-      const target = document.querySelector(hash);
+      const target = anchorTarget(hash);
       if (!target) return;
       event.preventDefault();
       if (target.matches("details")) target.open = true;
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (link.classList.contains("skip-main")) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+      target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     });
   }
 
@@ -186,7 +208,7 @@
     if (!groups.length) return;
 
     function openGroupFromHash() {
-      const group = location.hash ? document.querySelector(location.hash) : null;
+      const group = anchorTarget(location.hash);
       if (group && group.matches("details.faq-group")) group.open = true;
     }
 
@@ -206,7 +228,7 @@
   function initHashDetails() {
     function openDetailsFromHash() {
       if (!location.hash) return;
-      const target = document.querySelector(location.hash);
+      const target = anchorTarget(location.hash);
       if (target && target.matches("details")) target.open = true;
     }
 
@@ -221,7 +243,7 @@
     const pairs = links
       .map((link) => {
         const hash = link.hash || link.getAttribute("href");
-        return { link, section: hash ? document.querySelector(hash) : null };
+        return { link, section: anchorTarget(hash) };
       })
       .filter((item) => item.section);
 
@@ -244,6 +266,19 @@
     const toolbar = document.querySelector(toolbarSelector);
     const items = Array.from(document.querySelectorAll(itemSelector));
     if (!toolbar || !items.length) return;
+
+    // Follow links to a specific document even after the user filtered it out.
+    const reveal = (hash) => {
+      const target = anchorTarget(hash);
+      if (!items.includes(target) || !target.classList.contains("is-filter-hidden")) return;
+      toolbar.querySelector('[data-filter="all"]')?.click();
+      target.scrollIntoView({ block: "start" });
+    };
+    window.addEventListener("hashchange", () => reveal(location.hash));
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (link && link.origin === location.origin && link.pathname === location.pathname) reveal(link.hash);
+    });
 
     toolbar.addEventListener("click", function (event) {
       const button = event.target.closest("[data-filter]");
@@ -272,6 +307,7 @@
   function initLightbox() {
     const selector = '.gallery-thumb-card[href$=".jpg"], .gallery-thumb-card[href$=".jpeg"], .gallery-thumb-card[href$=".png"], .gallery-thumb-card[href$=".webp"], .gallery-photo-card a[href$=".jpg"], .gallery-photo-card a[href$=".jpeg"], .gallery-photo-card a[href$=".png"], .gallery-photo-card a[href$=".webp"], .archive-photo-card[href$=".webp"]';
 
+    if (isAssociation && !document.querySelector(selector)) return;
     const lightbox = document.createElement("div");
     lightbox.className = "lightbox";
     lightbox.hidden = true;
@@ -282,8 +318,10 @@
     const caption = lightbox.querySelector(".lightbox__caption");
     const close = lightbox.querySelector(".lightbox__close");
 
+    let opener;
     function hide() {
       lightbox.hidden = true;
+      opener?.focus({ preventScroll: true });
       document.body.style.overflow = "";
     }
 
@@ -292,6 +330,7 @@
       if (!link) return;
       const img = link.querySelector("img");
       event.preventDefault();
+      opener = link;
       image.src = link.href;
       image.alt = img ? img.alt : "";
       caption.textContent = img ? img.alt : "";
@@ -305,12 +344,17 @@
       if (event.target === lightbox) hide();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !lightbox.hidden) hide();
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") hide();
+      if (event.key === "Tab") {
+        event.preventDefault();
+        close.focus();
+      }
     });
   }
 
   function getFestaSiteUrl() {
-    const isLocalEnvironment = ["127.0.0.1", "localhost"].includes(location.hostname);
+    const isLocalEnvironment = !isAssociation && ["127.0.0.1", "localhost"].includes(location.hostname);
     const isReviewEnvironment = location.hostname.includes("fantasista-review-202605-staging.pages.dev");
     return isLocalEnvironment || isReviewEnvironment
       ? assetPrefix + "festa-60th/"
@@ -318,90 +362,76 @@
   }
 
   function initStructuredNavigation() {
-    if (location.pathname.includes("/festa-60th/")) return;
-
-    const normalizedPath = location.pathname.replace(/\/index\.html$/, "/");
-    const pathEndsWith = (suffix) => normalizedPath.endsWith(suffix);
-    const activeGroup = pathEndsWith("/about/") || pathEndsWith("/archive/") || normalizedPath.includes("/news/")
-      ? "about"
-      : pathEndsWith("/festa/") || pathEndsWith("/gallery/")
-        ? "festa"
-        : pathEndsWith("/history/") || normalizedPath.includes("/history/context/") || pathEndsWith("/data/")
-          ? "history"
-          : pathEndsWith("/documents/")
-            ? "members"
-            : pathEndsWith("/contact/")
-              ? "contact"
-              : "";
-
+    if (!isAssociation) return;
+    const path = location.pathname.replace(/\/index\.html$/, "/");
+    const link = (label, target) => ({
+      label,
+      href: assetPrefix + target,
+      current: path.endsWith("/" + target) || (target === "archive/" && path.includes("/news/")),
+    });
     const groups = [
+      link("お知らせ", "archive/"),
+      link("OBOG会について", "about/"),
       {
-        id: "about",
-        label: "FANTASISTAについて",
-        english: "About",
-        href: `${assetPrefix}about/`,
+        id: "history",
+        label: "舞研の歩み",
+        href: assetPrefix + "history/",
         children: [
-          { label: "FANTASISTA会について", href: `${assetPrefix}about/`, current: pathEndsWith("/about/") },
-          { label: "お知らせ", href: `${assetPrefix}archive/`, current: pathEndsWith("/archive/") || normalizedPath.includes("/news/") },
+          link("歴史・沿革", "history/"),
+          link("夏全・冬全の戦績", "history/#history-results"),
+          link("東部戦の団体成績", "history/#history-regular"),
+          link("データ", "data/"),
+          link("競技ダンスの背景", "history/context/"),
         ],
       },
       {
         id: "festa",
-        label: "FESTA",
-        english: "Events",
-        href: `${assetPrefix}festa/`,
+        label: "FESTA・写真",
+        href: assetPrefix + "festa/",
         children: [
           { label: "60周年記念FESTA", href: getFestaSiteUrl(), className: "nav-festa60" },
-          { label: "過去のFESTA", href: `${assetPrefix}festa/`, current: pathEndsWith("/festa/") },
-          { label: "写真・ギャラリー", href: `${assetPrefix}gallery/`, current: pathEndsWith("/gallery/") },
-        ],
-      },
-      {
-        id: "history",
-        label: "舞研の歩み",
-        english: "History",
-        href: `${assetPrefix}history/`,
-        children: [
-          { label: "歴史・沿革", href: `${assetPrefix}history/`, current: pathEndsWith("/history/") && !normalizedPath.includes("/history/context/") },
-          { label: "データ", href: `${assetPrefix}data/`, current: pathEndsWith("/data/") },
-          { label: "競技ダンスの背景", href: `${assetPrefix}history/context/`, current: normalizedPath.includes("/history/context/") },
+          link("FESTAのご案内", "festa/"),
+          link("写真・ギャラリー", "gallery/"),
         ],
       },
       {
         id: "members",
-        label: "会員向け",
-        english: "Members",
-        href: `${assetPrefix}documents/`,
+        label: "公開資料",
+        href: assetPrefix + "documents/",
         children: [
-          { label: "公開資料", href: `${assetPrefix}documents/`, current: pathEndsWith("/documents/") && !location.hash },
-          { label: "総会資料", href: `${assetPrefix}documents/#general-meeting-materials` },
-          { label: "会則・規程", href: `${assetPrefix}documents/#rules-and-regulations` },
+          link("公開資料", "documents/"),
+          link("総会資料", "documents/#general-meeting-materials"),
+          link("会則・規程", "documents/#rules-and-regulations"),
         ],
       },
+      link("お問い合わせ", "contact/"),
     ];
-
-    const navCopy = (label, english) => `<span class="nav-copy"><span class="nav-ja">${label}</span>${english ? `<span class="nav-en">${english}</span>` : ""}</span>`;
+    const isCurrent = group => group.children.some(item => item.current);
+    const navCopy = label => `<span class="nav-copy"><span class="nav-ja">${label}</span></span>`;
     const childLink = (item) => `<a${item.className ? ` class="${item.className}"` : ""} href="${item.href}"${item.current ? ' aria-current="page"' : ""}>${item.label}</a>`;
 
+    const directLink = item => `<a class="nav-direct-link${item.current ? " is-current" : ""}" href="${item.href}"${item.current ? ' aria-current="page"' : ""}>${navCopy(item.label)}</a>`;
+
     document.querySelectorAll(".site-nav--desktop").forEach((nav) => {
-      nav.innerHTML = groups.map((group) => `
-        <div class="nav-group${activeGroup === group.id ? " is-current" : ""}">
-          <a class="nav-parent-link" href="${group.href}">${navCopy(group.label, group.english)}</a>
+      nav.innerHTML = groups.map((group) => !group.children ? directLink(group) : `
+        <div class="nav-group${isCurrent(group) ? " is-current" : ""}">
+          <a class="nav-parent-link" href="${group.href}">${navCopy(group.label)}</a>
           <div class="nav-submenu" aria-label="${group.label}">
             ${group.children.map(childLink).join("")}
           </div>
         </div>
-      `).join("") + `<a class="nav-direct-link${activeGroup === "contact" ? " is-current" : ""}" href="${assetPrefix}contact/"${activeGroup === "contact" ? ' aria-current="page"' : ""}>${navCopy("お問い合わせ", "Contact")}</a>`;
+      `).join("");
     });
 
     document.querySelectorAll(".site-nav--mobile").forEach((nav) => {
       const navId = nav.id || "site-nav";
       nav.innerHTML = groups.map((group) => {
+        if (!group.children) return directLink(group);
         const submenuId = `${navId}-${group.id}-submenu`;
         return `
-          <div class="mobile-nav-group${activeGroup === group.id ? " is-current" : ""}">
+          <div class="mobile-nav-group${isCurrent(group) ? " is-current" : ""}">
             <button class="mobile-nav-parent" type="button" aria-expanded="false" aria-controls="${submenuId}">
-              ${navCopy(group.label, group.english)}
+              ${navCopy(group.label)}
               <span class="mobile-nav-parent__icon" aria-hidden="true"></span>
             </button>
             <div id="${submenuId}" class="mobile-nav-submenu" hidden>
@@ -409,7 +439,7 @@
             </div>
           </div>
         `;
-      }).join("") + `<a class="nav-direct-link${activeGroup === "contact" ? " is-current" : ""}" href="${assetPrefix}contact/"${activeGroup === "contact" ? ' aria-current="page"' : ""}>${navCopy("お問い合わせ", "Contact")}</a>`;
+      }).join("");
     });
   }
 
@@ -425,7 +455,7 @@
   }
 
   function initFestaQuickLink() {
-    if (location.pathname.includes("/festa-60th/")) return;
+    if (isAssociation || location.pathname.includes("/festa-60th/")) return;
     const link = document.createElement("a");
     link.className = "festa-quick-link";
     link.href = getFestaSiteUrl();
@@ -624,7 +654,7 @@
         sendButton.hidden = false;
         sendButton.disabled = false;
         editButton.hidden = false;
-        preview.scrollIntoView({ behavior: "smooth", block: "start" });
+        preview.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
         title.focus();
 
         sendButton.onclick = async function () {
@@ -662,7 +692,7 @@
           editButton.disabled = false;
           preview.hidden = true;
           form.hidden = false;
-          form.scrollIntoView({ behavior: "smooth", block: "start" });
+          form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
           form.querySelector("[name='full_name']").focus();
         };
 

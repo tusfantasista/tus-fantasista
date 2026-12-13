@@ -1137,10 +1137,12 @@
       }
     </style>
     <!-- REVIEW_CONTEXT_LINK_VISUAL_END -->
-</head>
-  <body>
+    <link rel="stylesheet" href="../../assets/css/fantasista.css?v=20261213" />
+  </head>
+  <body data-fantasista="history">
 
 
+    <a href="#main-content" class="skip-main">本文へ移動</a>
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../../" aria-label="FANTASISTA ホームへ戻る">
@@ -1159,6 +1161,7 @@
           <a href="../../contact/"><span class="nav-copy"><span class="nav-ja">お問い合わせ</span><span class="nav-en">Contact</span></span></a>
         </nav>
 
+        <a class="special-link" href="https://tus-fantasista-festa60.pages.dev/festa-60th/">60周年FESTA <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="sr-only">メニューを開閉</span>
           <span class="menu-toggle-line" aria-hidden="true"></span>
@@ -1180,35 +1183,14 @@
       </div>
     </header>
 
-            <main>
+            <main id="main-content">
       <section class="page-hero context-hero">
         <div class="page-hero__grid" aria-hidden="true"></div>
         <img class="page-hero__seal" src="../../assets/img/university-seal.png" alt="" aria-hidden="true" />
         <div class="container page-hero__inner">
           <p class="page-hero__eyebrow"><span class="label-ja">補足</span><span class="label-en">Context</span></p>
-          <h1 class="page-hero__title">競技ダンスと学生競技ダンスの背景</h1>
-          <!-- REVIEW_CONTEXT_HERO_ACCENT_START -->
-          <p class="context-hero-tagline">8種目時代から10種目化へ。理科大舞研の歩みとともに、学連競技の変化をたどる。</p>
-          <div class="context-hero-badges" aria-label="このページの主なテーマ">
-            <span class="context-hero-badge">8種目時代</span>
-            <span class="context-hero-badge">10種目化</span>
-            <span class="context-hero-badge">東部・東都</span>
-            <span class="context-hero-badge">理科大舞研の記録</span>
-          </div>
-          <!-- REVIEW_CONTEXT_HERO_ACCENT_END -->
-          <p class="page-hero__lead">
-            学生競技ダンスを離れて久しいOBOGに向けて、種目・大会形式・制度がどのように変わってきたかを整理します。
-          </p>
-          <p class="context-hero-note">
-            このページは、理科大舞研のHistory本体を補うためのページです。学生競技ダンスの制度や用語の変化を、一般向けに分かりやすく紹介します。
-          </p>
-
-          <div class="context-hero-actions">
-            <a class="context-primary-link context-primary-link--gold" href="#context-summary">3分要約を読む</a>
-            <a class="context-primary-link context-primary-link--ghost" href="#context-discipline-timeline">種目変遷を見る</a>
-            <a class="context-primary-link context-primary-link--ghost" href="#context-touchpoints">理科大舞研との関係を見る</a>
-          </div>
-
+          <h1 class="page-hero__title">学生競技ダンスの変遷</h1>
+          <p class="page-hero__lead">種目や大会の仕組みは、卒部した頃からどう変わったのか。理科大舞研の記録を手がかりに振り返ります。</p>
           <nav class="context-toc" aria-label="このページの目次">
             <a href="#context-summary"><span>3分要約</span><small>まず全体像をつかむ</small></a>
             <a href="#context-discipline-timeline"><span>競技種目の変遷</span><small>4種目から10種目へ</small></a>
@@ -1553,7 +1535,7 @@
 
           <article class="context-policy-card" id="context-regular-matches">
             <h3>理科大にとってのレギュラー戦</h3>
-            <p>本サイトでは、東京理科大学が東都校であることを前提に、春東部、秋東部、春東都、秋東都、夏全、冬全の6大会をレギュラー戦として扱います。これは規約上に明文化された厳密な分類というより、東部日本学生競技ダンス連盟所属校の現場で、年間の主軸となる重要大会群を指す実務上・文化上の呼称です。</p>
+            <p>理科大舞研で「レギュラー戦」と呼ぶのは、春東都、春東部、夏全、秋東都、秋東部、冬全の6大会です。年間の主な大会をまとめた通称です。</p>
 
             <div class="regular-match-table-wrap">
               <table class="regular-match-table">
@@ -1567,22 +1549,22 @@
                 </thead>
                 <tbody>
                   <tr>
+                    <td data-label="通称">春東都</td>
+                    <td data-label="正式名称">東都大学学生競技ダンス選手権大会</td>
+                    <td data-label="位置づけ">東部学連の準主催競技会</td>
+                    <td data-label="意味">東都校にとって重要なリーグ系大会</td>
+                  </tr>
+                  <tr>
                     <td data-label="通称">春東部</td>
                     <td data-label="正式名称">東部日本学生競技ダンス選手権大会</td>
                     <td data-label="位置づけ">東部学連の主要大会</td>
                     <td data-label="意味">前期の大きな団体戦</td>
                   </tr>
                   <tr>
-                    <td data-label="通称">秋東部</td>
-                    <td data-label="正式名称">東部日本学生競技ダンス選手権大会Ⅰ部戦</td>
-                    <td data-label="位置づけ">東部学連の主要大会</td>
-                    <td data-label="意味">秋の東部最高峰の団体戦</td>
-                  </tr>
-                  <tr>
-                    <td data-label="通称">春東都</td>
-                    <td data-label="正式名称">東都大学学生競技ダンス選手権大会</td>
-                    <td data-label="位置づけ">東部学連の準主催競技会</td>
-                    <td data-label="意味">東都校にとって重要なリーグ系大会</td>
+                    <td data-label="通称">夏全</td>
+                    <td data-label="正式名称">全日本学生競技ダンス選抜選手権大会</td>
+                    <td data-label="位置づけ">全国大会</td>
+                    <td data-label="意味">選抜された学校・選手が出場する夏の全国戦</td>
                   </tr>
                   <tr>
                     <td data-label="通称">秋東都</td>
@@ -1591,10 +1573,10 @@
                     <td data-label="意味">東都校にとって秋の重要大会</td>
                   </tr>
                   <tr>
-                    <td data-label="通称">夏全</td>
-                    <td data-label="正式名称">全日本学生競技ダンス選抜選手権大会</td>
-                    <td data-label="位置づけ">全国大会</td>
-                    <td data-label="意味">選抜された学校・選手が出場する夏の全国戦</td>
+                    <td data-label="通称">秋東部</td>
+                    <td data-label="正式名称">東部日本学生競技ダンス選手権大会Ⅰ部戦</td>
+                    <td data-label="位置づけ">東部学連の主要大会</td>
+                    <td data-label="意味">秋の東部最高峰の団体戦</td>
                   </tr>
                   <tr>
                     <td data-label="通称">冬全</td>
@@ -1804,6 +1786,6 @@
       </div>
     </footer>
 
-    <script src="../../assets/js/site.js" defer></script>
+    <script src="../../assets/js/site.js?v=20261213" defer></script>
   </body>
 </html>

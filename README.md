@@ -3,6 +3,7 @@
 ## 現在の正本と公開手順
 
 - 編集の正本は `public/` です。ルート直下に残る旧ページを直接編集しません。
+- 本体の写真・ナビゲーション・大会記録を更新するときは[本体の編集方針と照合手順](./docs/FANTASISTA_EDITORIAL.md)を参照してください。
 - 60周年特設の本番成果物は `scripts/build-festa60-production.sh` で `festa60-public/` に生成します。
 - FANTASISTA本体の本番成果物は `scripts/build-fantasista-production.sh` で `fantasista-site/public/` に生成します。
 - 生成物、秘密情報、フォーム回答、名簿、管理用CSVはGitHubへ保存しません。
