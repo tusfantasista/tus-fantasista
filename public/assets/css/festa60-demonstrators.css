@@ -7,6 +7,8 @@
 .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .demo-card { margin: 0; min-width: 0; background: #101c2d; border: 1px solid rgba(210, 178, 110, .4); border-radius: 8px; overflow: hidden; }
 .demo-card img { display: block; width: 100%; height: auto; }
+.demo-photo { position: relative; }
+.demo-photo__soften { position: absolute; width: 4.5%; height: 7.5%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border-radius: 45%; mask-image: radial-gradient(ellipse, #000 50%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse, #000 50%, transparent 75%); }
 .demo-card figcaption { padding: 1.25rem 1.5rem; color: #fff; }
 .demo-card h4 { font-size: clamp(1.1rem, 2vw, 1.5rem); margin: 0 0 .6rem; line-height: 1.6; overflow-wrap: anywhere; }
 .demo-card p { margin: .25rem 0; font-size: .95rem; }
