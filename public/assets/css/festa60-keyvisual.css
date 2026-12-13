@@ -65,9 +65,13 @@
 }
 
 .keyvisual-figure[data-opening-view="intro"] .keyvisual-opening-video {
-  opacity: 1;
+  opacity: var(--opening-video-opacity, 1);
   visibility: visible;
   transition: opacity .24s ease-out;
+}
+
+.keyvisual-figure[data-opening-view="intro"][data-film-handoff] .keyvisual-opening-video {
+  transition: none;
 }
 
 /* Mask, light, timing and paths are the original animation from 6ad4fc3. */

@@ -7,6 +7,7 @@ const contact = {
 const faq = { label: "よくある質問", href: faqPath };
 
 export const questionLimit = 180;
+export const contextLimit = 5;
 
 export const topics = [
   {
@@ -105,6 +106,63 @@ export const topics = [
   },
 ];
 
+export const publicFacts = new Map(topics.flatMap(({ id, title, facts, links }) =>
+  Object.entries(facts).map(([name, statement]) => [`${id}.${name}`, { title, statement, links }])
+));
+
+const nextQuestions = {
+  "time.main": "第一部は何時から？",
+  "time.reception": "懇親会は何時から？",
+  "venue.main": "第一部の会場は何階？",
+  "venue.reception": "懇親会の会場は何階？",
+  "venue.train": "浅草駅から徒歩何分？",
+  "venue.parking": "会場に駐車場はある？",
+  "clothing.doors": "受付は何時から？",
+  "clothing.clothes": "当日の服装は？",
+  "clothing.shoes": "ダンスシューズは必要？",
+  "registration.form": "FESTAはどう申し込む？",
+  "registration.deadline": "申込の締切はいつ？",
+  "eligibility.guests": "家族も一緒に参加できる？",
+  "watch.attend": "踊らなくても参加できる？",
+  "watch.activities": "踊らなくても何が楽しめる？",
+  "program.events": "どんな演目がある？",
+  "program.trial": "トライアルの参加方法は？",
+  "fees.cost": "参加費はどこで確認できる？",
+  "fees.methods": "支払い方法は？",
+};
+
+const suggestionsByTopic = {
+  venue: ["time.main", "time.reception", "venue.train", "venue.parking", "clothing.doors"],
+  time: ["venue.main", "venue.reception", "clothing.doors", "program.events"],
+  registration: ["registration.deadline", "registration.form", "eligibility.guests", "fees.cost"],
+  eligibility: ["registration.form", "fees.cost", "watch.attend"],
+  clothing: ["clothing.doors", "clothing.shoes", "clothing.clothes", "watch.attend"],
+  watch: ["watch.activities", "program.events", "registration.form"],
+  program: ["program.trial", "watch.attend", "time.main"],
+  fees: ["fees.cost", "fees.methods", "registration.deadline"],
+};
+
+export function followupsFor(context) {
+  const [topic, subject] = (context[0] ?? "").split(".");
+  const related = suggestionsByTopic[topic] ?? [];
+  const first = topic === "venue" && subject === "reception" ? ["time.reception"] : [];
+  const defaults = ["venue.train", "registration.deadline", "watch.attend"];
+  return [...new Set([...first, ...related, ...defaults])]
+    .filter(id => !context.includes(id))
+    .slice(0, 3).map(id => nextQuestions[id]);
+}
+
+function answerFacts(references) {
+  const facts = references.map(id => publicFacts.get(id));
+  return {
+    title: facts[0].title,
+    answer: facts.map(fact => fact.statement).join(""),
+    links: [...new Map(facts.flatMap(fact => fact.links).map(link => [link.href, link])).values()],
+    context: references,
+    followups: followupsFor(references),
+  };
+}
+
 const privateDetails = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\d[ -]?){7,}|受付番号\s*[:：]?\s*[a-z0-9-]{3,}|(?:氏名|名前|電話番号|メールアドレス)\s*[:：]|入金(?:状況|確認|済み|できた)|(?:私|自分|わたし)の.{0,12}(?:申込|申し込|支払|入金|振込|決済)|(?:入金|振込|支払|決済).{0,10}(?:照会|届い|反映し|済ん|完了したか)|返金(?:状況|された)|支払(?:い|った|済み).{0,12}(?:確認|届)|(?:申込|申し込).{0,16}(?:番号|済|変更|キャンセル|取り消|完了したか|通って|受理|できている|できています|届い)|(?:名簿|個別会計|現住所|口座番号|といいます|と申します|私の件)/i;
 
 export const unknownAnswer = [{
@@ -127,7 +185,7 @@ export function needsPrivateContact(question) {
 
 export function selectPublicAnswers(ids) {
   return ids.slice(0, 4).map(id => topics.find(topic => topic.id === id)).filter(Boolean)
-    .map(({ title, facts, links }) => ({ title, answer: Object.values(facts).join(""), links }));
+    .map(({ id, facts }) => answerFacts(Object.keys(facts).map(name => `${id}.${name}`)));
 }
 
 export function findPublicTopics(question) {
@@ -140,8 +198,57 @@ export function findPublicTopics(question) {
   );
 }
 
-export function publicFaq(question) {
+export function publicFaq(question, context = []) {
   if (needsPrivateContact(question)) return privateAnswer;
+
+  const main = /第一部|第1部/.test(question);
+  const reception = /懇親会|第二部|第2部/.test(question);
+  if (main !== reception) {
+    const subject = main ? "main" : "reception";
+    const where = /何階|会場|どこ|場所/.test(question);
+    const when = /何時|時間|開始|終[わ了]/.test(question);
+    const facts = [...(where ? [`venue.${subject}`] : []), ...(when ? [`time.${subject}`] : [])];
+    if (facts.length) return [answerFacts(facts)];
+  }
+
+  const short = question.replace(/^(?:じゃあ|では|それなら)[、,\s]*/, "")
+    .replace(/[?？。]+$/, "").replace(/(?:ですか|でしょうか)$/, "");
+  const sections = ["main", "reception"].filter(subject =>
+    context.includes(`venue.${subject}`) || context.includes(`time.${subject}`));
+  if (/^(?:(?:そこ|そちら|それ)は)?何時(?:から|まで)?$/.test(short)) {
+    if (sections.length === 1) return [answerFacts([`time.${sections[0]}`])];
+    if (sections.length === 2) {
+      return [{
+        answer: "第一部と懇親会のどちらの時間を知りたいですか？",
+        links: [],
+        context,
+        followups: [nextQuestions["time.main"], nextQuestions["time.reception"]],
+        clarification: true,
+      }];
+    }
+  }
+  if (context.some(id => id.startsWith("registration.")) && /^(?:(?:申込は|それは))?いつまで$/.test(short)) {
+    return [answerFacts(["registration.deadline"])];
+  }
+  if (context.some(id => id.startsWith("venue.")) && /^(?:そこへは|駅から|そこへは駅から)何分$/.test(short)) {
+    return [answerFacts(["venue.train"])];
+  }
+  if (context.includes("watch.attend") && /^(?:何が(?:見られる|楽しめる)|どんな(?:もの|こと)が見られる)$/.test(short)) {
+    return [answerFacts(["watch.activities"])];
+  }
+  if (context.includes("clothing.shoes") && /^(?:持っていかなくても|靴は必要)(?:いい|必要ない)?$/.test(short)) {
+    return [answerFacts(["clothing.shoes"])];
+  }
+  if (context.includes("program.trial") && /^(?:どう|どうやって)申し込(?:む|めばいい)$/.test(short)) {
+    return [answerFacts(["program.trial"])];
+  }
+
+  if (/トライアル/.test(question) && /申込|申し込|参加方法/.test(question) && !/FESTA全体|イベント全体|全体の申込/i.test(question)) {
+    return [answerFacts(["program.trial"])];
+  }
+  if (/ダンスシューズ|靴は/.test(question) && !/服装|受付/.test(question)) {
+    return [answerFacts(["clothing.shoes"])];
+  }
   const answers = selectPublicAnswers(findPublicTopics(question));
   return answers.length ? answers : unknownAnswer;
 }

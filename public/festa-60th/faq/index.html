@@ -9,9 +9,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Oswald:wght@500;600;700&display=optional" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/festa60-pages.css?v=20260811-6">
     <link rel="stylesheet" href="../../assets/css/festa60-navigation.css?v=20260810-1">
-  <link rel="stylesheet" href="../../assets/css/festa60-voice.css">
+    <link rel="stylesheet" href="../../assets/css/festa60-edition-pages.css?v=20261213">
+    <link rel="stylesheet" href="../../assets/css/festa60-edition-nav.css?v=20261213">
+    <link rel="stylesheet" href="../../assets/css/festa60-voice.css?v=20261213">
   </head>
-  <body>
+  <body class="f60-edition faq-edition">
+    <a class="f60-skip" href="#f60-main">本文へ移動</a>
     <header class="header"><div class="wrap header__inner">
       <a class="brand" href="../" aria-label="60周年記念FESTAトップへ戻る"><small>FANTASISTA会</small><strong>東京理科大学舞踏研究部 60周年記念FESTA</strong></a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span class="sr-only">メニューを開閉</span><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span></button>
@@ -27,11 +30,9 @@
         <a class="nav-register" href="../../festa60-register/"><span class="nav-copy"><span class="nav-ja">参加申込</span><span class="nav-en">Register</span></span></a>
       </nav>
     </div></header>
-    <main>
-      <section class="subpage-hero"><div class="wrap subpage-hero__inner"><p class="eyebrow">Frequently Asked Questions</p><h1>よくある質問</h1><p class="subpage-hero__lead">知りたい内容をカテゴリから選んでください。決定前の情報は、公開予定もあわせてお知らせします。</p></div></section>
-      <section class="festa-band festa-band--soft"><div class="wrap"><nav class="faq-jump" aria-label="FAQカテゴリ"><a href="#entry">参加・申込</a><a href="#day">当日の過ごし方</a><a href="#payment">参加費・支払い</a><a href="#support">寄付・チケット・返礼・協賛</a></nav></div></section>
-      <section class="festa-band"><div class="wrap">
-        <section class="festa-voice" data-festa-voice aria-labelledby="festa-voice-title" hidden>
+    <main id="f60-main">
+      <section class="subpage-hero"><div class="wrap subpage-hero__inner"><p class="eyebrow">Frequently Asked Questions</p><h1>よくある質問</h1><p class="subpage-hero__lead">申込方法、当日の服装、チケットの使い方など、気になることをお探しください。</p></div></section>
+      <div class="wrap"><details class="review-voice"><summary>音声相談（運営向け）</summary><section class="festa-voice" data-festa-voice aria-labelledby="festa-voice-title" hidden>
   <div class="festa-voice__intro"><h2 id="festa-voice-title">日本語で音声相談</h2><p>FESTAについて声で相談できます。参加条件を伺い、参加費や申込をご案内します。</p></div>
   <div class="festa-voice__controls"><p id="festa-voice-notice" class="festa-voice__notice">運営向け試用です。音声はOpenAIへ送信します。氏名・連絡先・受付番号・決済情報は話さないでください。<a href="../privacy/">プライバシーポリシー</a></p>
   <label class="festa-voice__consent"><input type="checkbox" data-voice-consent aria-describedby="festa-voice-notice"><span>音声の取り扱いを確認しました</span></label>
@@ -39,8 +40,20 @@
   <p data-voice-estimate role="status" hidden></p>
   <p data-voice-answer role="status" hidden></p>
   <div class="festa-voice__actions"><button type="button" data-voice-start disabled>音声相談を始める</button><button type="button" data-voice-stop disabled>終了する</button><a class="festa-voice__register" href="../../festa60-register/">参加申込へ進む</a></div></div>
-</section>
-              <details id="entry" class="faq-group"><summary class="faq-group__summary"><span>参加・申込</span><small>5件の質問</small></summary><div class="faq-list">
+</section></details></div>
+      <section class="festa-band edition-paper" aria-label="質問を探す">
+        <div class="wrap edition-split">
+          <nav class="section-directory edition-chapter faq-index" aria-label="FAQカテゴリ"><a href="#entry">参加・申込</a><a href="#day">当日の過ごし方</a><a href="#payment">参加費・支払い</a><a href="#support">寄付・チケット・返礼・協賛</a></nav>
+          <div class="faq-results">
+            <div class="faq-find" hidden>
+              <label for="find-question">質問・回答を検索</label>
+              <div class="faq-find__field">
+                <input id="find-question" type="search" placeholder="例　服装、振込、同伴者" autocomplete="off">
+                <button type="button" hidden>クリア</button>
+              </div>
+              <p role="status"></p>
+            </div>
+        <details id="entry" class="faq-group"><summary class="faq-group__summary"><span>参加・申込</span><small>5件の質問</small></summary><div class="faq-list">
           <details><summary>誰が参加できますか</summary><p>東京理科大学舞踏研究部のOBOG、現役生、舞踏研究部やFANTASISTA会に関わりのある方を対象としています。参加対象について迷う場合は事務局へお問い合わせください。</p></details>
           <details><summary>参加申込の締切はいつですか</summary><p><strong>2027年1月31日（日）です。</strong>2026年10月31日までは2,000円引き、2026年11月1日〜12月31日は1,000円引き、2027年1月1日〜1月31日は通常料金で受け付けます。</p><p>締切後の新規申込はできません。申込済み内容の確認や上位寄付プランへの変更は、受付番号を添えてFESTA事務局へお問い合わせください。</p></details>
           <details><summary>家族や同伴者と一緒に参加できますか</summary><p>参加できます。同伴者の年齢区分は、中学生以上を「大人」、小学生を「小学生」、小学校入学前を「未就学児」とします。</p><p><strong>第一部と第二部懇親会に参加する場合</strong>は、大人8,000円・小学生3,000円です。<strong>第一部のみに参加する場合</strong>は、大人4,000円・小学生1,000円です。未就学児は参加内容にかかわらず無料です。</p><p>未就学児も、会場準備と人数把握のため必ず同伴者人数に含め、「未就学児（無料）」を選択してください。参加予定が未確定の場合は、現時点の見込み人数を入力してください。後から変更する場合は、受付番号を添えて事務局へご連絡ください。</p><p>申込者本人が第二部懇親会へ参加しない場合、同伴者だけ第二部へ参加することはできません。申込者本人が参加する場合は、同伴者ごとに第二部への参加・不参加を選べます。</p><p>同伴者が東京理科大学舞踏研究部のOBOGである場合は、同伴者欄に含めず、お一人ずつOBOGとしてお申し込みください。</p></details>
@@ -51,7 +64,7 @@
           <details><summary>踊らなくても参加できますか</summary><p>参加できます。記念プログラム、デモンストレーション、写真・資料展示、交流など、踊らない方にも楽しんでいただける内容を予定しています。</p></details>
           <details><summary>トライアルにはどのように参加できますか</summary><p>参加者がフロアで踊れるトライアルを予定しています。種目、組み合わせ、参加方法は決定次第ご案内します。</p></details>
           <details><summary>当日の時間や服装は決まっていますか</summary><p>第一部は14:00〜17:30、第二部の懇親会は18:00〜20:00を予定しています。</p><p>受付時間、服装、ダンスシューズの扱いは、決定後に本サイトと申込者向け案内でお知らせします。</p></details>
-          <details><summary>第一部と懇親会の会場は同じですか</summary><p>同じ建物内です。第一部は東京都立産業貿易センター台東館6階展示室、第二部の懇親会は台東区民会館9階の特別会議室（特）および（大）で開催します。</p></details>
+          <details><summary>第一部と懇親会の会場は同じですか</summary><p>同じ建物内です。第一部は東京都立産業貿易センター台東館6階展示室 北側半室、第二部の懇親会は台東区民会館9階の特別会議室（特）および（大）で開催します。</p></details>
           <details><summary>小さな子どもを連れて参加できますか</summary><p>参加できます。ただし、FESTA専用の子供部屋や託児サービスはありません。</p><p>台東館3階には、授乳やおむつ替えに利用できるベビーケアルームがあります。設備や移動経路は、事前に<a href="https://www.sanbo.metro.tokyo.lg.jp/taito/facilities/barrier-free/" target="_blank" rel="noopener">台東館のバリアフリー・お子様連れ情報</a>をご確認ください。</p></details>
         </div></details>
         <details id="payment" class="faq-group"><summary class="faq-group__summary"><span>参加費・支払い</span><small>14件の質問</small></summary><div class="faq-list">
@@ -93,10 +106,13 @@
           <details><summary>企業・団体として協賛や広告の相談はできますか</summary><p>できます。広告掲載や物品協力を含め、<a href="mailto:tus.festa.office@gmail.com?subject=FESTA60%20Sponsorship">FESTA事務局へメール</a>でご相談ください。</p></details>
         </div></details>
         <div class="cta-row"><a class="btn btn--primary" href="../../festa60-register/">参加申込へ進む</a><a class="btn btn--ghost" href="mailto:tus.festa.office@gmail.com?subject=FESTA60%20Inquiry">解決しない質問を問い合わせる</a></div>
-      </div></section>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="subpage-footer"><div class="wrap subpage-footer__inner"><a class="subpage-footer__main-link" href="https://tus-fantasista.pages.dev/">FANTASISTA会公式サイトへ</a><nav class="subpage-footer__links" aria-label="申込条件・法令・プライバシー"><a href="../terms/">FESTA参加申込条件</a><a href="../legal/">特定商取引法に基づく表記</a><a href="../privacy/">プライバシーポリシー</a><a href="https://tus-fantasista.pages.dev/terms/">サイト利用条件</a></nav><span>© All Tokyo University of Science Ballroom Dance Club OBOG Association FANTASISTA</span></div></footer>
-    <script src="../../assets/js/site.js?v=20260811-2" defer></script>
-  <script type="module" src="../../assets/js/festa60-voice.js"></script>
+    <script src="../../assets/js/site.js?v=20261213" defer></script>
+    <script src="../../assets/js/festa60-edition-faq.js?v=20261213" defer></script>
+  <script type="module" src="../../assets/js/festa60-voice.js?v=20261213"></script>
   </body>
 </html>

@@ -118,3 +118,7 @@
 @media (max-width: 640px) {
   .festa-voice { grid-template-columns: minmax(0, 1fr); }
 }
+
+.review-voice:has([data-festa-voice][hidden]) {display:none}
+.review-voice summary {cursor:pointer;padding:16px 0;color:var(--f60-gold);font-weight:600}
+.review-voice .festa-voice {background:#0d1d33; border:1px solid #e7c78770; border-radius:0}

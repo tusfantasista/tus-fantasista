@@ -42,6 +42,10 @@
         link.href = url.pathname + url.search + url.hash;
       });
     }
+    document.querySelectorAll('a[href^="https://tus-fantasista.pages.dev/"]').forEach(link => {
+      const url = new URL(link.href);
+      link.href = url.pathname + url.search + url.hash;
+    });
     const targets = {
       register: "/festa60-register/",
       support: "/festa-60th/support/",

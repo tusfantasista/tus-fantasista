@@ -1,0 +1,328 @@
+/* FESTA 60 — the programme, archive and practical information share a type scale.
+   The colours on a paper section inherit into its tables, notes and disclosures. */
+.f60-edition {
+  --f60-bg: #071426;
+  --f60-bg-soft: #0c1c31;
+  --f60-panel: #12243a;
+  --f60-cream: #fffaf0;
+  --f60-text: #f5f2eb;
+  --f60-gold: #e7c787;
+  --f60-muted: #c4cdd9;
+  --f60-line: #a7b4ca44;
+  --gold: #e7c787;
+  --f60-max: 1160px;
+  --paper: #fbf8f0;
+  --ink: #071426;
+  --mincho: "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  background: var(--ink);
+  font-family: "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+}
+.f60-skip { position:fixed; top:8px; left:8px; z-index:3001; padding:10px 20px; background:#fff; color:var(--ink); transform:translateY(-160%); }
+.f60-skip:focus { transform:none; }
+.f60-edition main { overflow-wrap:anywhere; }
+.f60-edition main .wrap { width:min(91%,var(--f60-max)); }
+.f60-edition main [id] { scroll-margin-top:106px; }
+.f60-edition main :focus-visible { outline:3px solid #b27c37; outline-offset:4px; }
+.f60-edition main :is(h1,h2,h3,h4,p) { line-break:strict; }
+.f60-edition main :is(h1,h2,h3,h4) { text-wrap:pretty; }
+.f60-edition main a { text-underline-offset:4px; }
+.f60-edition .subpage-hero {
+  position:relative; isolation:isolate; min-height:0; overflow:hidden;
+  background:var(--ink) url(../img/festa60/film-hero-backdrop-v1.webp) center 55% / cover;
+  border-bottom:1px solid var(--f60-line);
+}
+.f60-edition .subpage-hero::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#071426 5%,#071426d6 42%,#0714264a);
+}
+.f60-edition .subpage-hero__inner { padding-block:clamp(42px,5.4vw,84px); }
+.f60-edition .subpage-hero h1 {
+  font:600 clamp(2.1rem,4.2vw,4rem)/1.32 var(--mincho); letter-spacing:.035em;
+}
+.f60-edition .eyebrow {
+  color:var(--f60-gold); font:600 .75rem/1.55 "Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.21em; margin:0 0 19px; text-transform:uppercase;
+}
+.f60-edition .eyebrow::before {
+  content:""; display:inline-block; width:34px; height:1px; margin-right:14px;
+  background:currentColor; vertical-align:middle;
+}
+.f60-edition .subpage-hero__lead { margin:16px 0 0; max-width:44em; font-size:1rem; line-height:1.95; color:#ebe8e0; }
+.f60-edition .edition-photo .subpage-hero__inner { padding-block:clamp(64px,7.8vw,135px); }
+.f60-edition .edition-photo::after {
+  position:absolute; z-index:-2; content:""; inset:0 0 0 43%;
+  background:var(--photo) center var(--focal-y,45%) / cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 40%);
+}
+.f60-edition .edition-photo::before { background:linear-gradient(90deg,#061225d1 12%,#071426ab 43%,transparent 70%),linear-gradient(0deg,#0714267a,transparent 24%); }
+.program-edition { --photo:url(../img/fantasista/yajima-shimogaito.webp); --focal-y:27%; }
+.chronicle-edition { --photo:url(../img/archive/1966-1976/1107646942686761.webp); --focal-y:33%; }
+.chronicle-edition .subpage-hero h1 { font-size:clamp(2rem,3.7vw,3.65rem); }
+.support-edition { --photo:url(../img/archive/2017-2026/776513109355428.webp); }
+.dance-tickets-edition { --photo:url(../img/gallery/festa-2025/festa-2025-08.jpg); }
+.f60-edition .edition-photo .subpage-hero__lead { max-width:52%; }
+.edition-date { font-size:clamp(16px,1.7vw,22px); margin:16px 0; letter-spacing:.05em; }
+.edition-links { display:flex; flex-wrap:wrap; gap:0 26px; margin-top:20px; }
+.edition-links a { display:inline-flex; align-items:center; min-height:44px; gap:9px; font-size:.92rem; font-weight:600; text-decoration:none; }
+.edition-links a::after, .section-directory a::after { content:"↓"; color:var(--f60-gold); font-size:1.1rem; }
+.edition-links a:not([href^="#"])::after { content:"↗"; }
+.edition-links a:hover, .section-directory a:hover { color:var(--f60-gold); text-decoration:underline; }
+.f60-edition .festa-band { padding:clamp(44px,6vw,92px) 0; border:0; }
+.f60-edition :is(.section-head h2,.edition-chapter h2,.support-section h2,.tickets-section h2,.demo-section h2,.privacy-section h2,.festa-news-entry h2) {
+  margin:0 0 18px; font:600 clamp(1.65rem,2.65vw,2.4rem)/1.5 var(--mincho); color:var(--f60-cream);
+}
+.f60-edition .eyebrow + h2 { margin-top:0; }
+.f60-edition .btn { min-height:50px; border-radius:1px; padding:11px 24px; font-size:.96rem; }
+.f60-edition .btn--primary { color:var(--ink); background:#e7c787; border-color:#e7c787; }
+.f60-edition .btn--primary:hover { background:#f8dea7; }
+.f60-edition .btn--ghost { border-color:currentColor; }
+.f60-edition .btn:hover { transform:none; }
+.f60-edition .edition-paper {
+  --f60-gold:#805824;
+  --f60-muted:#445066;
+  --f60-text:#1e3047;
+  --f60-cream:#0c1c31;
+  --f60-panel:#fffefa;
+  --f60-line:#d4cfc5;
+  background:var(--paper); color:var(--f60-text);
+}
+.edition-paper .btn--primary { color:#fffaf0; background:var(--ink); border-color:var(--ink); }
+.edition-paper .btn--primary:hover { color:var(--ink); }
+.edition-split { display:grid; grid-template-columns: minmax(190px,25%) minmax(0,1fr); gap:clamp(32px,6vw,100px); align-items:start; }
+.edition-chapter { position:sticky; top:112px; }
+.edition-chapter h2 + p { font-size:.9rem; color:var(--f60-muted); }
+.section-directory { display:grid; border-top:1px solid var(--ink); }
+.section-directory a { display:flex; gap:8px; justify-content:space-between; align-items:center; padding-block:15px; font-size:.94rem; font-weight:600; border-bottom:1px solid var(--f60-line); text-decoration:none; }
+.f60-edition .subpage-footer { background:var(--ink); border-top:1px solid var(--f60-line); line-height:1.9; padding-block:42px; }
+.f60-edition .subpage-footer__inner { gap:22px 32px; }
+.f60-edition .subpage-footer__main-link { color:var(--f60-gold); }
+.f60-edition .subpage-footer__inner > span { display:block; width:100%; font-size:.78rem; }
+
+/* The timetable follows the programme on the floor. */
+.arrival { margin:0; border-top:1px solid var(--ink); }
+.arrival > div, .act { display:grid; align-items:baseline; gap:24px; grid-template-columns:164px minmax(0,1fr); padding-block:21px; border-bottom:1px solid var(--f60-line); }
+.arrival dd { margin:0; font-size:1.09rem; font-weight:600; }
+.arrival dt, .act-time { font:400 1.58rem/1.35 Georgia,serif; color:var(--f60-gold); font-variant-numeric:lining-nums tabular-nums; }
+.act-time span { display:inline-block; margin-inline:5px; font-size:.9rem; vertical-align:middle; }
+.act { padding-block:36px; }
+.act h3 { margin:0; font:600 clamp(1.28rem,2.4vw,1.8rem)/1.5 var(--mincho); }
+.act h3 span { display:block; font:600 .88rem/1.5 "Hiragino Sans","Noto Sans JP",sans-serif; color:var(--f60-gold); margin-bottom:6px; letter-spacing:.1em; }
+.act p { margin:.45em 0 0; color:var(--f60-muted); font-size:.96rem; }
+.act .act-venue { margin-bottom:1.5rem; }
+.running-order__scenes { list-style:none; padding:0; margin:28px 0 0; }
+.running-order__scenes li { position:relative; padding:0 0 22px 26px; }
+.running-order__scenes li:last-child { padding-bottom:0; }
+.running-order__scenes li::before { position:absolute; content:""; width:8px; height:8px; border-radius:50%; background:#a27c45; left:0; top:12px; }
+.running-order__scenes li:not(:last-child)::after { position:absolute; content:""; width:1px; background:#cabca5; left:3.5px; top:20px; bottom:-12px; }
+.running-order__scenes h4 { margin:0; color:var(--ink); font-size:1.08rem; }
+.running-order__scenes h4 a { text-decoration-color:#a27c45; }
+.running-order__scenes h4 a::after { content:"　↓"; color:var(--f60-gold); font-weight:400; font-size:.9rem; }
+.program-edition .demo-group { margin-top:54px; border-top:1px solid var(--f60-line); padding-top:26px; }
+.program-edition .demo-group h3 { margin-bottom:24px; font:600 1.6rem/1.4 var(--mincho); }
+.program-edition .demo-group .eyebrow { margin:0 0 8px; }
+.program-edition .demo-grid { gap:36px 24px; align-items:start; }
+.program-edition .demo-group:first-of-type .demo-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.program-edition .demo-card { background:none; border:0; border-radius:0; overflow:visible; }
+.program-edition .demo-card figcaption { padding:19px 0 0; }
+.program-edition .demo-card h4 { font:600 clamp(1.15rem,1.65vw,1.4rem)/1.45 var(--mincho); }
+.program-edition .demo-group + .demo-group .demo-card { display:grid; grid-template-columns:47% 1fr; align-items:center; gap:22px; }
+.program-edition .demo-group + .demo-group figcaption { padding:0; }
+.demo-results { margin-top:16px; border-top:1px solid var(--f60-line); }
+.demo-results summary { cursor:pointer; color:var(--f60-gold); padding-block:12px; font-size:.9rem; }
+.program-edition .demo-lead,.program-edition .pro-year { color:var(--f60-muted); }
+.program-edition .demo-achievements { font-size:.9rem; }
+.program-edition .demo-photo { align-self:start; }
+@media (min-width:861px) {
+  .program-edition .demo-group:first-of-type .demo-card > img { aspect-ratio:1567/1045; object-fit:cover; object-position:50% 80%; }
+}
+.program-edition .note { border-left:0; padding:0; margin-top:48px; background:transparent; }
+
+/* Fees and tickets share one light reading surface. */
+.f60-edition:is(.support-edition,.dance-tickets-edition) main { background:var(--paper); }
+.f60-edition .support-content,.f60-edition .tickets-content { padding-block:clamp(36px,5vw,72px); }
+.f60-edition .support-content { max-width:var(--f60-max); }
+.f60-edition .support-section { padding-bottom:44px; margin-bottom:44px; }
+.f60-edition .support-section h2, .f60-edition .tickets-section h2 { font-size:clamp(1.45rem,2.3vw,2rem); }
+.f60-edition :is(.support-fee-table,.support-plan,.support-donation-card,.support-disclosure,.support-calculator,.support-absent-plans article,.support-use-cards article,.tickets-steps li,.tickets-table-wrap,.tickets-details) { border-radius:0; }
+.f60-edition .support-fee-table :is(th,td) { padding:15px; text-align:right; }
+.f60-edition .support-fee-table th:first-child { text-align:left; }
+.f60-edition .support-fee-table thead th { background:var(--ink); color:#fffaf0; }
+.f60-edition .support-fee-table thead th + th { border-left:1px solid #fff3; }
+.f60-edition .support-fee-table td { color:var(--ink); }
+.f60-edition .support-disclosure { background:transparent; border-inline:0; margin-top:0; }
+.f60-edition .support-disclosure + .support-disclosure { border-top:0; }
+.f60-edition .support-disclosure > summary { padding:17px 32px 17px 0; font-size:1rem; }
+.f60-edition .support-disclosure > summary::after { right:4px; }
+.f60-edition .support-disclosure__body { padding:12px 0 24px; }
+.f60-edition .support-donation-card { padding:18px; }
+.f60-edition .support-donation-card h3 { color:var(--f60-gold); }
+.f60-edition .support-calculator { padding:20px; border-color:var(--f60-line); }
+.f60-edition .support-apply { gap:12px 24px; }
+.f60-edition .support-apply .btn { min-width:215px; }
+.f60-edition .support-fine,.f60-edition .support-fee-note { font-size:.9rem; }
+.f60-edition .support-choice { margin:8px 0; font-size:.9rem; color:var(--f60-muted); }
+.f60-edition .tickets-steps li { background:var(--f60-panel); border-inline:0; }
+.f60-edition .tickets-jump { margin-top:0; padding-bottom:20px; }
+.f60-edition .tickets-step-number { font:400 1.8rem Georgia,serif; }
+
+/* Category links and an optional local search lead into the same answers. */
+.faq-find { margin-bottom:38px; }
+.faq-find label { display:block; margin:0 0 14px; font:600 1.35rem var(--mincho); }
+.faq-find__field { display:flex; align-items:center; border:1px solid #b9b4a8; background:#fffefa; }
+.faq-find__field input { width:100%; min-width:0; border:0; color:var(--ink); background:none; padding:16px 18px; font:inherit; }
+.faq-find__field button { flex:none; min-height:44px; padding:10px 16px; border:0; background:none; color:var(--f60-gold); cursor:pointer; font:inherit; font-size:.85rem; }
+.faq-find p { font-size:.94rem; color:var(--f60-muted); }
+.faq-find p:empty { display:none; }
+.faq-edition .faq-group + .faq-group { margin:0; border-top:0; }
+.faq-edition .faq-group__summary { flex-direction:row; align-items:center; padding:20px 32px 20px 0; gap:10px; flex-wrap:wrap; }
+.faq-edition .faq-group__summary span { font:600 clamp(1.15rem,2.3vw,1.62rem)/1.5 var(--mincho); }
+.faq-edition .faq-group__summary small { font-weight:400; }
+.faq-edition .faq-group__summary::after, .faq-edition .faq-list summary::after { right:4px; }
+.faq-edition .faq-group > .faq-list { margin:0 0 18px; }
+.faq-edition .faq-list details:last-child { border-bottom:0; }
+.faq-edition .faq-list summary { padding-right:34px; font-weight:600; gap:16px; align-items:baseline; }
+.faq-edition .faq-list summary::before { content:"Q"; font:400 1.22rem/1 Georgia,serif; color:var(--f60-gold); }
+.faq-edition .faq-list details p { padding-inline:32px 16px; font-size:.97rem; }
+.faq-edition .faq-list summary::after { align-self:center; }
+.faq-edition .faq-list details p:last-child { padding-bottom:25px; }
+
+/* Archive, news and reference pages. */
+.chronicle-edition .chronicle-records { gap:24px; }
+.chronicle-edition .chronicle-records article { background:none; border:0; border-top:1px solid var(--f60-line); padding:18px 0 0; }
+.chronicle-edition .chronicle-records__date { font:400 1.45rem/1.6 Georgia,serif; }
+.chronicle-edition .chronicle-records a { font-size:.92rem; }
+.chronicle-edition .photo-decade-shelf__period,.chronicle-edition .photo-decade-highlights__label,.chronicle-edition .photo-decade-highlights__list time { color:var(--f60-gold); }
+.chronicle-edition .photo-decade-shelf__header h3 { font:400 2rem/1.3 Georgia,serif; color:var(--f60-cream); }
+.chronicle-edition .photo-decade-highlights { background:none; padding:0 0 12px; border:none; }
+.chronicle-edition .photo-decade-highlights__list li { font-size:.92rem; color:var(--f60-muted); }
+.chronicle-edition .photo-decade-shelf__button { background:none; border-color:var(--f60-line); color:var(--f60-cream); }
+.chronicle-edition .photo-decade-shelf__button:hover { border-color:var(--f60-gold); }
+.chronicle-edition .archive-photo-card { border:0; border-radius:0; background:transparent; box-shadow:none; }
+.chronicle-edition .archive-photo-card__copy { padding:12px 0 6px; }
+.chronicle-edition .archive-photo-card__caption { color:var(--f60-cream); }
+.chronicle-edition .archive-photo-card__era { color:var(--f60-gold); }
+.chronicle-edition .photo-decade-rail { scrollbar-color:#b19560 #28354a; }
+.chronicle-edition .photo-library-status { color:var(--f60-muted); }
+.chronicle-edition .hero-facts span,.shorts-edition .hero-facts span { border:none; padding:0; color:var(--f60-gold); font-size:.92rem; }
+.shorts-edition .hero-facts { margin-top:18px; }
+.shorts-edition :is(.festa-short-card,.festa-short-button,.festa-shorts video[data-short-player]) { border-radius:0; }
+.news-edition .festa-news-list,.f60-edition .legal-content { width:100%; max-width:880px; margin:auto; }
+.f60-edition .legal-content { width:min(calc(100% - 40px),880px); }
+.f60-edition :is(.privacy-section,.festa-news-entry) h2 { font-size:clamp(1.25rem,2.3vw,1.75rem); }
+.f60-edition .legal-table dt { background:#eee8dc; }
+.news-edition .festa-news-entry:first-child { padding-top:0; }
+.news-edition .festa-news-entry__tag { border-radius:0; }
+.news-edition .archive-notice summary { color:var(--f60-muted); padding-block:12px; cursor:pointer; }
+.news-edition .archive-notice[open] summary { margin-bottom:20px; }
+@media (max-width:1070px) {
+  .program-edition .demo-group + .demo-group .demo-card { display:block; }
+  .program-edition .demo-group + .demo-group figcaption { padding-top:20px; }
+  .act,.arrival > div { grid-template-columns:132px minmax(0,1fr); gap:16px; }
+  .arrival dt,.act-time { font-size:1.28rem; }
+  .f60-edition .support-calculator__fields { grid-template-columns:1fr; }
+  .f60-edition .support-absent-plans article { padding:11px; }
+}
+@media (max-width:860px) {
+  .edition-split { grid-template-columns:minmax(0,1fr); gap:26px; }
+  .edition-chapter { position:static; }
+  .section-directory { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; }
+  .section-directory a { padding-block:10px; }
+  .f60-edition .edition-photo .subpage-hero__inner { padding-block:46px; }
+  .f60-edition .edition-photo::after { inset-inline-start:39%; }
+  .program-edition .demo-group:first-of-type .demo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .running-order .edition-chapter :is(h2,p) { margin-bottom:8px; }
+  .running-order .edition-chapter br { display:none; }
+  .chronicle-edition .chronicle-records { grid-template-columns:1fr; }
+}
+@media (max-width:670px) {
+  .f60-edition .subpage-hero h1 { font-size:clamp(1.5rem,6.94vw,2.4rem); }
+  .f60-edition .subpage-hero__lead { text-wrap:balance; }
+  .f60-edition .subpage-hero__lead { font-size:.94rem; line-height:1.8; margin-top:12px; }
+  .f60-edition .edition-photo { display:block; }
+  .f60-edition .edition-photo::after {
+    display:block; position:relative; inset:auto; height:clamp(165px,53vw,310px);
+    mask-image:linear-gradient(to top,#000 80%,transparent);
+  }
+  .program-edition .edition-photo::after,.dance-tickets-edition .edition-photo::after { height:min(66.7vw,420px); }
+  .f60-edition .edition-photo .subpage-hero__inner { padding:32px 0 4px; }
+  .f60-edition .edition-photo .subpage-hero__lead { max-width:none; }
+  .f60-edition .edition-photo::before { background:linear-gradient(to bottom,#071426cc 10%,#071426 45%,transparent 62%); }
+  .f60-edition .eyebrow { margin-bottom:11px; font-size:.69rem; }
+  .edition-links { margin-top:10px; gap:0 14px; }
+  .edition-links a { font-size:.83rem; gap:4px; }
+  .edition-date { margin-block:12px 0; }
+  .section-directory { gap:0 12px; }
+  .section-directory a { font-size:.86rem; padding-block:8px; min-height:46px; }
+  .f60-edition .support-fee-table :is(th,td) { padding:11px 7px; }
+  .f60-edition .support-fee-table tbody td { font-size:.92rem; }
+  .f60-edition .support-fee-table tbody th { font-size:.85rem; }
+  .f60-edition .support-donation-card { border-inline:0; padding-inline:0; }
+  .f60-edition .support-apply .btn { width:100%; }
+  .f60-edition .support-calculator { padding:14px; }
+  .f60-edition .tickets-steps { gap:0; }
+  .f60-edition .tickets-steps li { border:0; border-bottom:1px solid var(--f60-line); }
+  .f60-edition .cta-row { display:grid; }
+  .f60-edition .cta-row .btn { width:100%; }
+  .arrival > div { grid-template-columns:70px 1fr; padding-block:14px; }
+  .act { grid-template-columns:minmax(0,1fr); padding-block:26px; gap:8px; }
+  .act h3 span { display:inline-block; margin:0 .8rem 0 0; }
+  .act .act-venue { margin-top:10px; }
+  .program-edition .demo-grid,.program-edition .demo-group:first-of-type .demo-grid { grid-template-columns:1fr; }
+  .program-edition .demo-group { margin-top:32px; }
+  .faq-edition .faq-group__summary { min-height:70px; padding-block:14px; gap:2px 14px; }
+  .faq-edition .faq-list summary { gap:10px; font-size:.95rem; }
+  .faq-edition .faq-list details p { padding-inline:0; }
+  .faq-edition .faq-index a { font-size:.84rem; }
+  .chronicle-edition .photo-decade-shelf__header { gap:8px; }
+  .chronicle-edition .photo-decade-shelf__header h3 { font-size:1.42rem; }
+  .chronicle-edition .photo-decade-shelf__count { display:block; margin-left:0; }
+  .chronicle-edition .photo-decade-highlights__label { display:none; }
+  .f60-edition .legal-table dt,.f60-edition .legal-table dd { padding:12px; }
+  .f60-edition .subpage-footer__links { display:grid; gap:12px; }
+}
+@media (max-width:370px) {
+  .f60-edition .support-fee-table :is(th,td) { padding:9px 4px; font-size:.78rem; }
+  .f60-edition .support-fee-table tbody td { font-size:.84rem; }
+  .edition-links { gap:0 9px; }
+  .edition-links a { font-size:.76rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  .chronicle-edition .archive-photo-card:hover img { transform:none; }
+}
+
+/* The archive opens straight on the photographs. A decade link is shareable. */
+.chronicle-edition #albums {padding:clamp(24px,3.6vw,50px) 0 34px}
+.album-heading {display:flex;align-items:center;gap:12px 20px;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.album-heading h1 {margin:0;font:600 clamp(22px,3vw,44px)/1.4 var(--mincho);color:var(--f60-cream)}
+.album-heading a {font-size:14px;color:var(--f60-gold)}
+.chronicle-edition .photo-library-shelves{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.album-years {display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.album-years button {min-height:46px;color:var(--f60-cream);background:transparent;border:1px solid var(--f60-line);font:400 clamp(14px,1.45vw,20px)/1.6 Georgia,"Yu Mincho",serif;cursor:pointer}
+.album-years button[aria-pressed=true]{color:var(--ink);background:var(--f60-gold)}
+.album-years button:hover{border-color:var(--f60-gold)}
+.chronicle-edition .photo-decade-shelf[hidden],.chronicle-edition .photo-library-status[hidden]{display:none}
+.chronicle-edition .photo-decade-shelf {display:flex;flex-direction:column;min-width:0;gap:14px}
+.chronicle-edition .photo-decade-shelf__header {margin:0;padding:0;align-items:center}
+.chronicle-edition .photo-decade-shelf__header>div:first-child{display:flex;gap:10px;align-items:center}
+.chronicle-edition .photo-decade-shelf__period,.chronicle-edition .archive-photo-card__era,.chronicle-edition .photo-decade-highlights__label {display:none}
+.chronicle-edition .photo-decade-shelf__header h3 {font-size:18px}
+.chronicle-edition .photo-decade-shelf__count{color:var(--f60-muted);margin:0;font-size:13px}
+.chronicle-edition .photo-decade-highlights{order:3;display:block;margin:0;padding:0}
+.chronicle-edition .photo-decade-highlights__list {display:flex;flex-wrap:wrap;gap:12px 26px;padding:0}
+.chronicle-edition .photo-decade-highlights__list li {margin:0;padding:0;border:0;display:flex;align-items:baseline;gap:10px}
+.chronicle-edition .photo-decade-rail {grid-auto-columns:calc((100% - 32px)/3);gap:16px;padding:0 0 10px}
+.chronicle-edition .archive-photo-card img{object-fit:contain;background:#050f1f}
+.chronicle-edition .archive-photo-card__copy{min-height:0}
+.chronicle-edition .archive-photo-card__caption {font-size:14px;line-height:1.55}
+.chronicle-edition .archive-photo-card:hover img{transform:none}
+@media(max-width:800px){
+ .album-years{grid-template-columns:repeat(3,1fr)}
+ .chronicle-edition .photo-decade-rail{grid-auto-columns:78%;gap:12px}
+ .chronicle-edition .photo-decade-shelf__header{flex-direction:row}
+ .chronicle-edition .photo-decade-shelf__controls{width:auto}
+ .chronicle-edition .photo-decade-highlights__list{display:grid;grid-template-columns:1fr;gap:6px}
+ .chronicle-edition .photo-decade-highlights__list li{font-size:13px}
+}
+
+.f60-edition .hero-facts[hidden]{display:none}
