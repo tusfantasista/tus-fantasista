@@ -1,26 +1,45 @@
 // This endpoint has its own Access application. Never accept the admin cookie or an email header alone.
-const decode = v => Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
+const decode = v => Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(v.length/4)*4,'=')), c=>c.charCodeAt(0));
 const parse = v => JSON.parse(new TextDecoder().decode(decode(v)));
 let cache;
 async function verify(request,env) {
   const issuer=env.FESTA_VIEW_ISSUER, aud=env.FESTA_VIEW_AUD;
-  if (!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) || !aud) return false;
-  const token=request.headers.get("Cf-Access-Jwt-Assertion")||"";
-  if (token.length>16000 || token.split('.').length!==3) return false;
+  if (!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) || !aud) return 'config';
+  const header=request.headers.get("Cf-Access-Jwt-Assertion");
+  // Pages can forward the signed Access cookie without the assertion header.
+  const tokens=header ? [header] : (request.headers.get('Cookie')||'').split(';')
+    .map(x=>x.trim()).filter(x=>x.startsWith('CF_Authorization=')).map(x=>x.slice(17)).slice(0,4);
+  let error='missing';
+  for(const token of tokens){
+    try{
+      error=await checkToken(token,issuer,aud);
+      if(!error)return null;
+    }catch{error='format'}
+  }
+  return error;
+}
+async function checkToken(token,issuer,aud){
+  if(token.length>16000 || token.split('.').length!==3)return 'format';
   const [h,b,s]=token.split('.');
   const {kid,alg}=parse(h), claim=parse(b), now=Date.now()/1000;
-  if (!kid || alg!=="RS256" || claim.iss!==issuer || !Array.isArray(claim.aud) ||
-      !claim.aud.includes(aud) || !claim.email || claim.type!=="app" ||
-      !Number.isFinite(claim.exp) || claim.exp<=now || claim.nbf>now) return false;
-  if (cache?.issuer!==issuer || now>=cache.until) {
-    const response=await fetch(issuer+"/cdn-cgi/access/certs",{redirect:"error"});
-    if(!response.ok) return false;
-    cache={issuer,until:now+300,keys:(await response.json()).keys};
+  if(!kid || alg!=="RS256")return 'algorithm';
+  if(claim.iss!==issuer)return 'issuer';
+  if(![claim.aud].flat().includes(aud))return 'audience';
+  if(!claim.email || claim.type!=="app")return 'identity';
+  if(!Number.isFinite(claim.exp) || claim.exp<=now || claim.nbf>now)return 'expired';
+  if(cache?.issuer!==issuer || now>=cache.until){
+    try{
+      const response=await fetch(issuer+"/cdn-cgi/access/certs",{redirect:"error"});
+      if(!response.ok)return 'certs';
+      cache={issuer,until:now+300,keys:(await response.json()).keys};
+    }catch{return 'fetch'}
   }
   const jwk=cache.keys.find(k=>k.kid===kid && k.kty==="RSA");
-  if (!jwk) return false;
-  const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-  return crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s),new TextEncoder().encode(h+"."+b));
+  if(!jwk)return 'key';
+  try{
+    const key=await crypto.subtle.importKey("jwk",{kty:'RSA',n:jwk.n,e:jwk.e,alg:'RS256'},{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(s),new TextEncoder().encode(h+"."+b)) ? null : 'signature';
+  }catch{return 'crypto'}
 }
 const headers={"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"};
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -31,8 +50,12 @@ export async function view(request,env,participation) {
   const config=host==='tus-fantasista-festa60.pages.dev' ? {
     FESTA_VIEW_ISSUER:'https://fantasista-review-202605-staging-pages.cloudflareaccess.com',
     FESTA_VIEW_AUD:'833cdf41eaa58e7397e8059821a179783404c3f9fe9293234a7b22c5d95782ad'
+  } : demo ? {
+    FESTA_VIEW_ISSUER:'https://fantasista-review-202605-staging-pages.cloudflareaccess.com',
+    FESTA_VIEW_AUD:'9fa379a2c0ad4cc653d920afe3eb845ace2b5f2b63fb8796a8447d5de4005847'
   } : host==='test.invalid' ? env : {};
-  if(!demo && !await verify(request,config).catch(()=>false))return new Response("閲覧権限を確認できません。",{status:403,headers});
+  const error=await verify(request,config);
+  if(error)return new Response("閲覧権限を確認できません。"+(demo?' ['+error+']':''),{status:403,headers});
   const [summary,rows]=demo ? sample() : await Promise.all([participation(env.DB),readRows(env.DB)]);
   return new Response(render(summary,rows,demo),{headers});
 }
