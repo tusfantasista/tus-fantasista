@@ -25,7 +25,7 @@ async function token(fields={}){
  const data=encode({alg:'RS256',kid:'test'})+'.'+encode({iss:env.FESTA_VIEW_ISSUER,exp:Date.now()/1000+60,type:'app',aud:['viewer'],email:'user@example.invalid',...fields});
  return data+'.'+Buffer.from(await crypto.subtle.sign(alg,pair.privateKey,Buffer.from(data))).toString('base64url')
 }
-globalThis.fetch=async ()=>Response.json({keys:[{...await crypto.subtle.exportKey('jwk',pair.publicKey),kid:'test'}]});
+globalThis.fetch=async (url,options)=>{assert.equal(options.redirect,"manual");return Response.json({keys:[{...await crypto.subtle.exportKey('jwk',pair.publicKey),kid:'test'}]});};
 const req=(jwt,method='GET',cfg=env)=>worker.fetch(new Request('https://test.invalid/festa60-view/',{method,headers:{'cf-access-jwt-assertion':jwt,'cf-access-authenticated-user-email':'example@example.invalid'}}),cfg,{});
 const good=await token();
 for(const bad of ['',good+'x',await token({aud:['admin']}),await token({exp:1}),await token({iss:'other'}),await token({email:''})])assert.equal((await req(bad)).status,403);

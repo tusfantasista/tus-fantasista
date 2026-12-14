@@ -29,8 +29,8 @@ async function checkToken(token,issuer,aud){
   if(!Number.isFinite(claim.exp) || claim.exp<=now || claim.nbf>now)return 'expired';
   if(cache?.issuer!==issuer || now>=cache.until){
     try{
-      const response=await fetch(issuer+"/cdn-cgi/access/certs",{redirect:"error"});
-      if(!response.ok)return 'certs';
+      const response=await fetch(issuer+"/cdn-cgi/access/certs",{redirect:"manual"});
+      if(response.status!==200)return 'certs';
       cache={issuer,until:now+300,keys:(await response.json()).keys};
     }catch{return 'fetch'}
   }
