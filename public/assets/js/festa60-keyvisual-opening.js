@@ -164,7 +164,7 @@
   let play = !reduced.matches && !network?.saveData;
 
   function update() {
-    control.textContent = play ? "一時停止" : "映像を再生";
+    control.textContent = video.ended && !play ? "もう一度見る" : play ? "一時停止" : "映像を再生";
     if (!play || !visible || document.hidden) {
       video.pause();
       return;
@@ -183,8 +183,13 @@
     if (reduced.matches || network?.saveData) play = false;
     update();
   }
+  video.addEventListener("ended", () => {
+    play = false;
+    update();
+  });
   control.hidden = false;
   control.addEventListener("click", () => {
+    if (video.ended) video.currentTime = 0;
     play = !play;
     update();
   });

@@ -76,7 +76,7 @@
 .jump a:hover{color:var(--gold)}
 .jump a:after{display:inline-block;content:"";margin-left:12px;height:6px;width:6px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg)}
 /* Archive, accessible by decade even while motion is suppressed. */
-.memory {background:radial-gradient(ellipse at 23% 40%,#122b4d,transparent 56%),#050e1e}
+.memory {background:radial-gradient(ellipse at 24% 36%,#273342,transparent 64%),#0a111e}
 .memory-lead{display:grid;grid-template-columns:1.16fr 1fr;gap:6%;align-items:center}
 .memory-copy p{font-size:16px;line-height:2;color:#e0e4ee}
 .sculpture{position:relative}
@@ -240,3 +240,9 @@
  .f60-home main .footer-links {display:grid;grid-template-columns:1fr 1fr}
  .f60-home main .footer-links .btn--primary {grid-column:1/-1}
 }
+
+.album-years{display:flex;align-items:center;gap:16px;color:var(--gold);font:22px var(--roman);letter-spacing:.11em;margin-bottom:12px}
+.album-years::after{content:"";width:70px;height:1px;background:currentColor}
+.memory .sculpture button{position:static;display:block;margin:6px 0 0 auto;padding:7px 14px;font-size:13px}
+.memory .sculpture button[hidden]{display:none}
+.memory .sculpture video{box-shadow:0 18px 48px #0004}
