@@ -75,29 +75,11 @@
 .jump a+a{border-left:1px solid var(--f60-line)}
 .jump a:hover{color:var(--gold)}
 .jump a:after{display:inline-block;content:"";margin-left:12px;height:6px;width:6px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg)}
-/* Archive, accessible by decade even while motion is suppressed. */
-.memory {background:radial-gradient(ellipse at 24% 36%,#273342,transparent 64%),#0a111e}
-.memory-lead{display:grid;grid-template-columns:1.16fr 1fr;gap:6%;align-items:center}
-.memory-copy p{font-size:16px;line-height:2;color:#e0e4ee}
-.sculpture{position:relative}
-.sculpture video,.performance img{display:block;width:100%;height:auto}
-.sculpture button{position:absolute;bottom:9px;right:9px;padding:10px 16px;font-size:12px;line-height:1.6;font-family:inherit;color:var(--cream);background:#071426df;border:1px solid #e5c79066}
-.era-reader {margin-top:42px;border-block:1px solid #ddbf8452}
+.performance img{display:block;width:100%;height:auto}
 .era-reader summary, .chair-message summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;color:var(--gold);font-weight:600}
 .era-reader summary::-webkit-details-marker,.chair-message summary::-webkit-details-marker{display:none}
 .era-reader summary:after,.chair-message summary:after{content:"+";font:24px var(--roman)}
 .era-reader[open] summary:after,.chair-message details[open] summary:after{content:"−"}
-.festa-film-decade-nav,.festa-film-era-flow{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.era-reader button{width:100%;min-height:50px;color:#f7e6c6;background:transparent;border:1px solid var(--f60-line);font:inherit;padding:9px 4px}
-.era-reader button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.era-reader button>*{display:block}
-.festa-film-era-flow{margin:10px 0}
-.festa-film-era-flow li{flex:1}
-.festa-film-era-flow button{font-size:14px}
-.festa-film-era-story{display:grid;grid-template-columns:1fr 3fr;padding:25px 0 34px;gap:22px}
-.festa-film-era-story__year strong{display:block;color:var(--gold);font:40px var(--roman)}
-.festa-film-era-story dl div{display:grid;grid-template-columns:100px 1fr;gap:8px;margin-bottom:12px}
-.festa-film-era-story dt{color:var(--gold)}
 .f60-home main .home-compact-links,.fee-guide-actions{display:flex;gap:15px 30px;flex-wrap:wrap;margin-top:24px;font-size:14px}
 .home-compact-links a,.festa-pr-video__notice a,.festa-pr-video__info a,.latest-news a,.footer__inner a{color:var(--gold)}
 /* Programme and access on warm paper. */
@@ -161,8 +143,6 @@
  .invitation .btn--primary{min-width:145px}
  .f60-home main .btn{padding:12px 16px;font-size:14px}
  .jump a{font-size:13px}.jump a:after{margin-left:7px}
- .memory-lead{gap:4%;grid-template-columns:1fr 1fr}
- .memory-copy p{font-size:14px}
  .performance,.chair-message{gap:5%}
  .running-order>div{grid-template-columns:78px 1fr}
  .running-order dt{font-size:25px}
@@ -186,9 +166,9 @@
  .f60-home .invitation .keyvisual-figure{width:min(92%,max(270px,36svh),390px)}
  .invitation:before{background-size:cover;background-position:center top}
  .invitation:after{background:radial-gradient(ellipse 75% 50% at 50% 68%,#dfb67852,transparent),linear-gradient(#050c19ad,#061428ee)}
- .jump .wrap{grid-template-columns:1.2fr 1.2fr 1fr .8fr;padding:8px 0}
+ .jump .wrap{grid-template-columns:1.65fr 1.15fr .9fr .7fr;padding:8px 0}
  .jump a{font-size:clamp(11px,3.15vw,14px);padding:5px 0}.jump a:after{display:none}
- .memory-lead,.performance,.chair-message,.outline-grid,.festa-video-overview,.home-support-plans,.festa-film-era-story{grid-template-columns:1fr;gap:26px}
+ .performance,.chair-message,.outline-grid,.festa-video-overview,.home-support-plans,.festa-film-era-story{grid-template-columns:1fr;gap:26px}
  .f60-home main h2{font-size:clamp(24px,6.8vw,34px)}
  .era-reader summary{font-size:14px}
  .festa-film-decade-nav,.festa-film-era-flow{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -241,8 +221,5 @@
  .f60-home main .footer-links .btn--primary {grid-column:1/-1}
 }
 
-.album-years{display:flex;align-items:center;gap:16px;color:var(--gold);font:22px var(--roman);letter-spacing:.11em;margin-bottom:12px}
-.album-years::after{content:"";width:70px;height:1px;background:currentColor}
-.memory .sculpture button{position:static;display:block;margin:6px 0 0 auto;padding:7px 14px;font-size:13px}
-.memory .sculpture button[hidden]{display:none}
-.memory .sculpture video{box-shadow:0 18px 48px #0004}
+
+.jump a#sixty-year-film:after{transform:translateY(-1px) rotate(-45deg)}

@@ -1,0 +1,17 @@
+.era-reader{--ink:#071426;--gold:#e7c787;--roman:Georgia,serif;--f60-line:#a7b4ca55;margin:24px 0;color:white;background:#071426;padding:0 18px;line-height:1.7}
+.era-reader summary{cursor:pointer;padding:16px 0;color:var(--gold)}
+.era-reader button{cursor:pointer}
+.era-reader li[hidden]{display:none}
+.era-reader dd{margin:0}
+.festa-film-decade-nav,.festa-film-era-flow{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.era-reader button{width:100%;min-height:50px;color:#f7e6c6;background:transparent;border:1px solid var(--f60-line);font:inherit;padding:9px 4px}
+.era-reader button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.era-reader button>*{display:block}
+.festa-film-era-flow{margin:10px 0}
+.festa-film-era-flow li{flex:1}
+.festa-film-era-flow button{font-size:14px}
+.festa-film-era-story{display:grid;grid-template-columns:1fr 3fr;padding:25px 0 34px;gap:22px}
+.festa-film-era-story__year strong{display:block;color:var(--gold);font:40px var(--roman)}
+.festa-film-era-story dl div{display:grid;grid-template-columns:100px 1fr;gap:8px;margin-bottom:12px}
+.festa-film-era-story dt{color:var(--gold)}
+@media(max-width:740px){.festa-film-decade-nav{display:grid;grid-template-columns:repeat(3,1fr)}.festa-film-era-flow{flex-wrap:wrap}.festa-film-era-flow li{flex:1 0 40%}.festa-film-era-story{display:block}.festa-film-era-story dl div{grid-template-columns:1fr;gap:0}.era-reader button{font-size:13px}}

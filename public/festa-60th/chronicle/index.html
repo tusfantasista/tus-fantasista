@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="../../assets/css/festa60-navigation.css?v=20260810-1">
     <link rel="stylesheet" href="../../assets/css/festa60-edition-pages.css?v=20261213">
     <link rel="stylesheet" href="../../assets/css/festa60-edition-nav.css?v=20261213">
+  <link rel="stylesheet" href="../../assets/css/chronicle-years.css">
+    <script src="../../assets/js/festa60-film-hero.js?v=20261213-1" defer></script>
   </head>
   <body class="f60-edition chronicle-edition">
     <a class="f60-skip" href="#f60-main">本文へ移動</a>
@@ -39,6 +41,49 @@
         </div>
         <div class="photo-library-shelves" data-photo-library data-layout="shelves" data-select-decade data-role="gallery" data-source="../../assets/data/public-photo-library.json?v=20260809-1" aria-live="polite"></div>
         <p class="photo-library-status" data-photo-library-status role="status">写真を読み込んでいます。</p>
+        <noscript><style>.era-reader{display:none}</style></noscript>
+        <details class="era-reader" data-film-hero>
+              <summary>年表を開く</summary>
+            <div class="festa-film-decade-nav" role="group" aria-label="創部からの10年区分">
+              <button type="button" data-decade-button data-decade="1" aria-pressed="true"><strong>1〜10年</strong><span>1966–76</span></button>
+              <button type="button" data-decade-button data-decade="2" aria-pressed="false"><strong>11〜20年</strong><span>1977–86</span></button>
+              <button type="button" data-decade-button data-decade="3" aria-pressed="false"><strong>21〜30年</strong><span>1987–96</span></button>
+              <button type="button" data-decade-button data-decade="4" aria-pressed="false"><strong>31〜40年</strong><span>1997–06</span></button>
+              <button type="button" data-decade-button data-decade="5" aria-pressed="false"><strong>41〜50年</strong><span>2007–16</span></button>
+              <button type="button" data-decade-button data-decade="6" aria-pressed="false"><strong>51〜60年</strong><span>2017–26</span></button>
+            </div>
+            <ol class="festa-film-era-flow" aria-label="表示する約3年区間を選択">
+              <li data-decade-group="1"><button type="button" data-era-button data-era="1966-68" aria-pressed="true"><span>昭和41〜43年</span><small>1966–68</small></button></li>
+              <li data-decade-group="1"><button type="button" data-era-button data-era="1969-71" aria-pressed="false"><span>昭和44〜46年</span><small>1969–71</small></button></li>
+              <li data-decade-group="1"><button type="button" data-era-button data-era="1972-74" aria-pressed="false"><span>昭和47〜49年</span><small>1972–74</small></button></li>
+              <li data-decade-group="1"><button type="button" data-era-button data-era="1975-76" aria-pressed="false"><span>昭和50〜51年</span><small>1975–76</small></button></li>
+              <li data-decade-group="2" hidden><button type="button" data-era-button data-era="1977-79" aria-pressed="false"><span>昭和52〜54年</span><small>1977–79</small></button></li>
+              <li data-decade-group="2" hidden><button type="button" data-era-button data-era="1980-82" aria-pressed="false"><span>昭和55〜57年</span><small>1980–82</small></button></li>
+              <li data-decade-group="2" hidden><button type="button" data-era-button data-era="1983-86" aria-pressed="false"><span>昭和58〜61年</span><small>1983–86</small></button></li>
+              <li data-decade-group="3" hidden><button type="button" data-era-button data-era="1987-89" aria-pressed="false"><span>昭和62〜平成元年</span><small>1987–89</small></button></li>
+              <li data-decade-group="3" hidden><button type="button" data-era-button data-era="1990-92" aria-pressed="false"><span>平成2〜4年</span><small>1990–92</small></button></li>
+              <li data-decade-group="3" hidden><button type="button" data-era-button data-era="1993-96" aria-pressed="false"><span>平成5〜8年</span><small>1993–96</small></button></li>
+              <li data-decade-group="4" hidden><button type="button" data-era-button data-era="1997-99" aria-pressed="false"><span>平成9〜11年</span><small>1997–99</small></button></li>
+              <li data-decade-group="4" hidden><button type="button" data-era-button data-era="2000-02" aria-pressed="false"><span>平成12〜14年</span><small>2000–02</small></button></li>
+              <li data-decade-group="4" hidden><button type="button" data-era-button data-era="2003-06" aria-pressed="false"><span>平成15〜18年</span><small>2003–06</small></button></li>
+              <li data-decade-group="5" hidden><button type="button" data-era-button data-era="2007-09" aria-pressed="false"><span>平成19〜21年</span><small>2007–09</small></button></li>
+              <li data-decade-group="5" hidden><button type="button" data-era-button data-era="2010-12" aria-pressed="false"><span>平成22〜24年</span><small>2010–12</small></button></li>
+              <li data-decade-group="5" hidden><button type="button" data-era-button data-era="2013-16" aria-pressed="false"><span>平成25〜28年</span><small>2013–16</small></button></li>
+              <li data-decade-group="6" hidden><button type="button" data-era-button data-era="2017-19" aria-pressed="false"><span>平成29〜令和元年</span><small>2017–19</small></button></li>
+              <li data-decade-group="6" hidden><button type="button" data-era-button data-era="2020-22" aria-pressed="false"><span>令和2〜4年</span><small>2020–22</small></button></li>
+              <li data-decade-group="6" hidden><button type="button" data-era-button data-era="2023-26" aria-pressed="false"><span>令和5〜8年</span><small>2023–26</small></button></li>
+            </ol>
+            <div class="festa-film-era-story" data-era-story aria-live="polite">
+              <p class="festa-film-era-story__year"><span data-era-label>1〜10年｜昭和41〜43年</span><strong data-era-year>1966–68</strong></p>
+              <dl>
+                <div><dt>舞研</dt><dd data-era-club>1966年、吉澤幸男らが舞踏研究部を創部。練習・合宿・ダンスパーティーの原型が生まれる。</dd></div>
+                <div class="festa-film-era-story__competition"><dt>競技の潮流</dt><dd data-era-competition>両部門｜創部期の競技記録を整理中</dd></div>
+                <div><dt>理科大</dt><dd data-era-tus>1967年、野田校舎に理工学部を開設。神楽坂から教育研究の場が広がる。</dd></div>
+                <div><dt>時代</dt><dd data-era-world>高度経済成長の只中。テレビと若者文化が、学生生活を大きく変える。</dd></div>
+              </dl>
+            </div>
+            </details>
+        <p id="photo-submit"><a href="https://tus-fantasista.pages.dev/contact/?type=general#contact-form">写真を提供する</a></p>
       </div></section>
       <section id="competition-history" class="festa-band edition-paper" aria-labelledby="competition-history-title">
         <div class="wrap">
