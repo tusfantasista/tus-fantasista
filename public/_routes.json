@@ -8,6 +8,7 @@
     "/admin/*",
     "/festa60-admin",
     "/festa60-admin/*",
+    "/festa60-view/*",
     "/api/contact",
     "/api/festa60/admin/applications",
     "/api/festa60/admin/applications/*",

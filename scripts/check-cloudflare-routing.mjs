@@ -27,6 +27,7 @@ const expectedProtectedRoutes = [
   "/admin/*",
   "/festa60-admin",
   "/festa60-admin/*",
+  "/festa60-view/*",
 ];
 const expectedFunctionRoutes = [...expectedProtectedRoutes, ...expectedApiRoutes];
 
