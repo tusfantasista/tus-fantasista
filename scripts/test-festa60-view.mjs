@@ -15,7 +15,7 @@ ALTER TABLE payments ADD COLUMN amount_total;
 CREATE TABLE application_plan_upgrades(application_id,amount_jpy,refunded_amount_jpy,applied_at);
 CREATE TABLE companions(application_id,attendee_type,reception_attendance);
 INSERT INTO companions VALUES(1,'adult','attending');
-UPDATE applications SET reception_attendance='attending',total_amount_jpy=12000 WHERE id=1;
+UPDATE applications SET graduation_year=2008,reception_attendance='attending',total_amount_jpy=12000 WHERE id=1;
 INSERT INTO applications(id,full_name,ticket_type,payment_status,payment_method,total_amount_jpy) VALUES(4,'寄付例','absent_donation_5000','paid','card',5000);`);
 const env={FESTA_VIEW_ISSUER:'https://test-only.cloudflareaccess.com',FESTA_VIEW_AUD:'viewer',DB:{prepare(sql){return {first(){return db.prepare(sql).get()},all(){return {results:db.prepare(sql).all()}}}}}};
 const alg={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
@@ -36,6 +36,9 @@ const s=await r.text();assert.doesNotMatch(s,/private|取消済テスト申込�
 assert.match(s,/FESTA参加予定<.span><strong>3名/);
 assert.match(s,/有効な申込 3件/);
 assert.match(s,/¥17,000/);
+assert.match(s,/例&lt;甲&gt;<\/strong><small>2008年度卒/);
+assert.match(s,/例乙<\/strong><small>現役/);
+assert.match(s,/寄付例<\/strong><small>卒部年度未登録/);
 assert.doesNotMatch(s,/admin[/]|電話|メール|受付番号|stripe|決済ID|詳細|編集/);
 const {readFileSync}=await import('node:fs');
 const admin=readFileSync('public/assets/js/festa60-admin.js','utf8');

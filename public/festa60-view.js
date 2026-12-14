@@ -65,7 +65,7 @@ async function readRows(db){
   const {results}=await db.prepare(`WITH upgrades AS (
     SELECT application_id, SUM(amount_jpy-refunded_amount_jpy) paid_jpy
     FROM application_plan_upgrades WHERE applied_at IS NOT NULL GROUP BY application_id)
-    SELECT a.full_name,a.ticket_type,a.reception_attendance,a.payment_status,a.payment_method,
+    SELECT a.full_name,a.graduation_year,a.ticket_type,a.reception_attendance,a.payment_status,a.payment_method,
       a.total_amount_jpy,a.donation_equivalent_jpy,a.paid_at,a.application_received_email_sent_at,
       p.status latest_payment_status,p.payment_method latest_payment_method,
       COALESCE(p.stripe_checkout_session_id,'')<>'' stripe_checkout_session_id,
@@ -84,7 +84,7 @@ function sample(){
     confirmed_reception_attendee_count:2,reception_non_attendee_count:1,application_count:2,companion_count:1,
     obog_applicant_count:1,current_student_applicant_count:1,adult_companion_count:1,obog_reception_count:1,
     adult_companion_reception_count:1,cohort_eleven_over_count:1,cohort_current_student_count:1},[
-    {full_name:'見本 一郎',ticket_type:'obog',reception_attendance:'attending',payment_status:'paid',amount_total:20000},
+    {full_name:'見本 一郎',graduation_year:2008,ticket_type:'obog',reception_attendance:'attending',payment_status:'paid',amount_total:20000},
     {full_name:'見本 花子',ticket_type:'current_student',reception_attendance:'without_reception',payment_status:'unpaid',amount_total:5000},
     {full_name:'見本 次郎',ticket_type:'absent_donation_5000',payment_status:'paid',amount_total:5000,donation_equivalent_jpy:5000}
   ]];
@@ -228,14 +228,16 @@ ${metric('入金済みサポーター',supporters.length+'名','匿名を含む'
 ${bars('参加プラン（取消・返金を除く）',plans)}</div></section>
 <section id="list"><div class="admin-section-heading"><div><p class="admin-section-label">Applications</p><h2>申込一覧</h2></div>
 <button type="button" class="admin-button" id="refresh">更新</button></div>
-<div class="admin-filters"><label class="admin-field">検索<input type="search" id="query" placeholder="申込者名" autocomplete="off"></label>
+<div class="admin-filters"><label class="admin-field">検索<input type="search" id="query" placeholder="申込者名・卒部年度" autocomplete="off"></label>
 <label class="admin-field">入金状態<select id="payment"><option value="">すべて</option></select></label>
 <label class="admin-field">プラン<select id="plan"><option value="">すべて</option></select></label>
 <label class="admin-field">並び順<select id="order"><option>申込が新しい順</option><option>申込が古い順</option><option>氏名順</option></select></label></div>
-<p id="count" aria-live="polite">有効な申込 ${active.length}件</p><div class="admin-table-wrapper"><table class="admin-table"><thead><tr><th>申込者</th><th>プラン</th><th>懇親会（本人）</th><th>入金状態</th></tr></thead>
+<p id="count" aria-live="polite">有効な申込 ${active.length}件</p><div class="admin-table-wrapper"><table class="admin-table"><thead><tr><th>申込者・卒部年度</th><th>プラン</th><th>懇親会（本人）</th><th>入金状態</th></tr></thead>
 <tbody>${active.map(r=>{
     const status=effectivePaymentStatus(r);
     const reception=r.ticket_type.startsWith('absent_donation_')?'対象外':r.reception_attendance==='attending'?'参加':r.reception_attendance==='without_reception'?'不参加':'未確認';
-    return `<tr><td data-label="申込者"><strong>${esc(r.full_name)}</strong></td><td data-label="プラン">${esc(planLabel(r.ticket_type))}</td><td data-label="懇親会（本人）">${reception}</td><td data-label="入金状態"><span class="admin-status admin-status--${status==='paid'?'paid':status==='partially_funded'?'partial':'pending'}">${labels[status]||'未確認'}</span></td></tr>`;
+    const cohort=r.ticket_type==='current_student'?'現役':
+      /^\d{4}$/.test(String(r.graduation_year))?r.graduation_year+'年度卒':'卒部年度未登録';
+    return `<tr><td data-label="申込者"><div><strong>${esc(r.full_name)}</strong><small>${cohort}</small></div></td><td data-label="プラン">${esc(planLabel(r.ticket_type))}</td><td data-label="懇親会（本人）">${reception}</td><td data-label="入金状態"><span class="admin-status admin-status--${status==='paid'?'paid':status==='partially_funded'?'partial':'pending'}">${labels[status]||'未確認'}</span></td></tr>`;
   }).join('')}</tbody></table></div><a href="#dashboard">参加状況へ戻る</a></section></main></body></html>`;
 }
