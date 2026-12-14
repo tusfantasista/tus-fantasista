@@ -5512,7 +5512,7 @@ var cloneResponse = /* @__PURE__ */ __name((response) => (
 ), "cloneResponse");
 var fantasista_worker_default = {
   async fetch(request, env, workerContext) {
-    if (new URL(request.url).pathname === "/festa60-view/") return registrationView(request,env);
+    if (new URL(request.url).pathname === "/festa60-view/") return registrationView(request,env,getAdminParticipationSummary);
     if (new URL(request.url).pathname === "/api/contact") {
       const rateLimited = await enforceRateLimit(request, env, "CONTACT_RATE_LIMITER", "contact");
       if (rateLimited) return rateLimited;
