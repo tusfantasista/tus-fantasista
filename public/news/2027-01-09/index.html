@@ -16,6 +16,19 @@
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/pages.css">
     <link rel="stylesheet" href="../../assets/css/enhancements.css">
+    <style>
+      .announcement-lead { font-size: clamp(0.93rem, 4vw, 1.15rem); margin-bottom: 12px; padding-left: 12px; }
+      .announcement-lead time { font-size: 1.25em; }
+      .announcement-lead a { text-decoration: underline; }
+      .announcement-section { margin-top: 28px; scroll-margin-top: 100px; }
+      .workshop-schedule { display: grid; grid-template-columns: auto 1fr; font-variant-numeric: tabular-nums; }
+      .workshop-schedule > * { margin: 0; padding: 9px 0; border-top: 1px solid #dedfe2; }
+      .workshop-schedule dt { padding-right: 1em; }
+      @media (max-width: 480px) {
+        .workshop-schedule { font-size: 0.9rem; }
+        .workshop-schedule dt { padding-right: 0.6em; }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header site-header--light">
@@ -38,28 +51,41 @@
           <article class="announcement-article">
             <div class="announcement-meta"><span class="announcement-meta__tag">イベント</span><time datetime="2026-12-22">2026年12月22日</time></div>
             <h1 style="font-size: clamp(18px, 6vw, 42px)">第2回 OBOGステップ講習会<br>～理科大ベーシック～<br>開催のお知らせ（第1報）</h1>
-            <p class="announcement-lead">開催趣旨</p>
-            <p>2月11日（木・祝）に開催する60周年FESTAには、幅広い世代のOBOGが集まります。</p>
-            <p>現役部員と一緒に「理科大ベーシック」を復習し、世代を超えた交流を深めることを目的に、理大祭に続く第2回の講習会を開催します。</p>
-            <p>久しぶりに踊る方にも、懐かしいステップを通じて、誰かと踊る楽しさを思い出していただければ幸いです。FESTA当日には、初めて顔を合わせる先輩や後輩とも「一曲いかがですか」と気軽に声をかけ合えることを願っています。</p>
-            <p><strong>講習会　2027年1月9日（土）</strong><br>
+            <div class="announcement-lead">
+              <time datetime="2027-01-09">2027年1月9日（土）</time><br>
+              15:15 受付　15:30〜17:50 開催<br>
+              <a href="#access">赤羽体育館1階 エクササイズスタジオ</a>
+            </div>
+            <p><strong>参加費・参加方法</strong>は後日ご案内します。</p>
+
+            <section class="announcement-section">
+              <h2>開催趣旨</h2>
+              <p>2月11日（木・祝）の60周年FESTAを前に、理大祭に続く第2回の講習会を開催します。現役部員と「理科大ベーシック」をおさらいし、世代を超えて交流を深めることが目的です。</p>
+              <p>久しぶりに踊る方にも、懐かしいステップを通じて踊る楽しさを思い出していただければ幸いです。FESTA当日は、初めて会う先輩や後輩とも「一曲いかがですか」と気軽に声をかけ合えることを願っています。</p>
+            </section>
+
+            <section class="announcement-section">
+              <h2>当日の流れと講師</h2>
+              <dl class="workshop-schedule">
+                <dt>15:15</dt><dd>開場・受付</dd>
+                <dt>15:30〜16:30</dt>
+                <dd><strong>ラテン</strong><br>飯塚隆嗣（伊達）<br>勝山美優（マリー）</dd>
+                <dt>16:40〜17:40</dt>
+                <dd><strong>スタンダード</strong><br>矢嶋太門（ヤンシー）<br>下垣内咲帆（パトラッシュ）</dd>
+                <dt>17:40〜17:50</dt><dd>復習・交流</dd>
+                <dt>18:00</dt><dd>完全退館</dd>
+              </dl>
+            </section>
+
+            <section class="announcement-section" id="access">
+              <h2>会場・アクセス</h2>
+              <p>
               <a style="text-decoration: underline" href="https://www.city.kita.lg.jp/culture-tourism-sports/sports/1010385/1010387/1010416/1010420/1010423.html">赤羽体育館1階 エクササイズスタジオ</a><br>
               東京都北区志茂3-46-16　<a style="text-decoration: underline" href="https://www.google.com/maps/search/?api=1&amp;query=東京都北区志茂3-46-16+赤羽体育館">地図を見る</a></p>
-            <p><strong>アクセス</strong><br>
-              東京メトロ南北線 志茂駅1番出口から徒歩7分<br>
-              JR赤羽駅東口から徒歩17分<br>
-              都営バス「北車庫入口」から徒歩3分</p>
-            <p>15:15　開場・受付</p>
-            <p><strong>講師・タイムテーブル</strong><br>
-              15:30〜16:30　<strong>ラテン</strong><br>
-              飯塚隆嗣（伊達）<br>
-              勝山美優（マリー）</p>
-            <p>16:40〜17:40　<strong>スタンダード</strong><br>
-              矢嶋太門（ヤンシー）<br>
-              下垣内咲帆（パトラッシュ）</p>
-            <p>17:40〜17:50　復習・交流<br>
-              18:00　完全退館</p>
-            <p>参加費・参加方法は後日ご案内します。</p>
+              <p>東京メトロ南北線「志茂駅」1番出口 <span style="white-space: nowrap">徒歩7分</span><br>
+                JR赤羽駅東口から徒歩17分<br>
+                都営バス「北車庫入口」から徒歩3分</p>
+            </section>
 
             <div class="announcement-actions">
               <a class="button button--primary" href="../../contact/">お問い合わせ</a>
