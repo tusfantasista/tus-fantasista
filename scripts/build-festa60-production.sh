@@ -35,6 +35,10 @@ cp "$root_dir/production/google710a6c95640111d9.html" "$output_dir/google710a6c9
 # Include current prices in the raw HTML as well as the browser-rendered Event.
 node "$root_dir/scripts/build-festa60-event-schema.mjs" "$output_dir/festa-60th/index.html"
 
+# The standalone FESTA site shares announcements with the main site.
+perl -0pi -e 's{href="(?:\.\./)+news/2027-01-09/"}{href="https://tus-fantasista.pages.dev/news/2027-01-09/"}g' \
+  "$output_dir/festa-60th/index.html" "$output_dir/festa-60th/news/index.html"
+
 # Remove internal review-phase markers from the standalone production artifact.
 find "$output_dir" -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" \) \
   -exec perl -0pi -e 's~/\*\s*REVIEW_[^*]*\*/~~g; s~<!--\s*REVIEW_[^-]*-->~~g' {} +
