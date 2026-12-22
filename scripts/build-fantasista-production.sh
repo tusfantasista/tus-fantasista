@@ -17,6 +17,9 @@ for directory in about archive assets contact css data documents festa gallery h
   cp -R "$source_dir/$directory" "$output_dir/$directory"
 done
 
+# Keep the registration viewer bundle on the FESTA site only.
+rm -f "$output_dir/assets/js/festa60-view.js"
+
 cp "$source_dir/index.html" "$output_dir/index.html"
 cp "$source_dir/thanks.html" "$output_dir/thanks.html"
 cp "$root_dir/production/fantasista-404.html" "$output_dir/404.html"
