@@ -6,6 +6,11 @@ export const REGISTRATION_STATUS = "open";
 export const REGISTRATION_STATUS_MESSAGE = "参加申込を受け付けています。";
 
 export const FEE_PERIODS = ["early", "year_end", "regular"];
+// Exclusive JST boundaries shared by the registration timer and server pricing.
+export const FEE_PERIOD_END_MS = {
+  early: Date.parse("2026-11-01T00:00:00+09:00"),
+  year_end: Date.parse("2027-01-01T00:00:00+09:00"),
+};
 export const RECEPTION_ATTENDANCE = ["attending", "without_reception"];
 export const PAYMENT_STATUSES = ["unpaid", "pending", "paid", "cancelled", "refunded"];
 
@@ -138,9 +143,8 @@ export function isApplicationOpen(date = new Date()) {
 export function feePeriodForDate(date = new Date()) {
   const instant = date instanceof Date ? date : new Date(date);
   if (Number.isNaN(instant.getTime())) return "regular";
-  const jstDate = new Date(instant.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  if (jstDate <= "2026-10-31") return "early";
-  if (jstDate <= "2026-12-31") return "year_end";
+  if (instant.getTime() < FEE_PERIOD_END_MS.early) return "early";
+  if (instant.getTime() < FEE_PERIOD_END_MS.year_end) return "year_end";
   return "regular";
 }
 

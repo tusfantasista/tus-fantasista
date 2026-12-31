@@ -7,6 +7,8 @@ import {
   CURRENT_PRICING_VERSION,
   REGISTRATION_STATUS,
   REGISTRATION_STATUS_MESSAGE,
+  FEE_PERIODS,
+  FEE_PERIOD_END_MS,
   FEE_PERIOD_LABELS,
   STAFF_TICKET_TYPES,
   SUPPORT_PLAN_DETAILS,
@@ -20,7 +22,7 @@ import {
   feePeriodForDate as sharedFeePeriodForDate,
   pricingConfig,
   publicBaseTicketType,
-} from "./festa60-pricing.js?v=20260829-1";
+} from "./festa60-pricing.js?v=20261231-1";
 
 (function () {
   const form = document.getElementById("festa60-form");
@@ -45,6 +47,9 @@ import {
   const receptionAttendance = document.getElementById("reception_attendance");
   const receptionAttendanceHelp = document.getElementById("reception-attendance-help");
   const feePreview = document.getElementById("fee-preview");
+  const feeChangeNotice = document.getElementById("fee-change-notice");
+  const feeChangeText = document.getElementById("fee-change-text");
+  const acknowledgeFeeChange = document.getElementById("acknowledge-fee-change");
   const entryPanel = document.getElementById("entry-panel");
   const registrationSteps = document.getElementById("registration-steps");
   const registrationComingSoon = document.getElementById("registration-coming-soon");
@@ -115,6 +120,14 @@ import {
   let applicationStatus = REGISTRATION_STATUS;
   let lastLookedUpPostalCode = "";
   let stripeAvailable = false;
+  let clockOffset = 0;
+  let feeTimer;
+  let configRequest;
+  let pricesLoaded = false;
+  let turnstileLoaded = false;
+  let reviewing = false;
+  let paymentBusy = false;
+  let feeChange = null;
   let activePricingVersion = CURRENT_PRICING_VERSION;
   const obogSixTenFrom = 2016;
   const obogSixTenTo = 2020;
@@ -139,34 +152,54 @@ import {
     setMessage("お支払いが完了しなかったため、申込は完了していません。内容をご確認のうえ、もう一度お申し込みください。", "error");
   }
 
-  fetch("/api/festa60/config")
-    .then((response) => response.json())
-    .then((config) => {
-      activePricingVersion = config.pricing_version || CURRENT_PRICING_VERSION;
-      companionFees = pricingConfig(activePricingVersion).companion_fees;
-      applyFeePeriod(config.fee_period || feePeriodForNow(), config.fee_periods || feePeriodLabels);
+  function loadTurnstile(sitekey) {
+    if (turnstileLoaded || !sitekey) return;
+    turnstileLoaded = true;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => window.turnstile.render("#turnstile-slot", {
+      sitekey,
+      callback(token) { turnstileToken = token; },
+    });
+    document.head.appendChild(script);
+  }
+
+  // Focus and visibility events often arrive together. Never apply two
+  // concurrent responses out of order or mount a second Turnstile widget.
+  function refreshConfig() {
+    if (!configRequest) {
+      configRequest = fetchConfig().finally(() => { configRequest = null; });
+    }
+    return configRequest;
+  }
+
+  async function fetchConfig() {
+    const startedAt = Date.now();
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("/api/festa60/config", { cache: "no-store", signal: controller.signal });
+      const config = await response.json();
+      if (!response.ok || !config.ok || !FEE_PERIODS.includes(config.fee_period)) throw new Error();
+      if (Number.isFinite(config.server_time_ms)) {
+        const now = Date.now();
+        clockOffset = config.server_time_ms - Math.round((startedAt + now) / 2);
+        // A December response may only arrive in January.
+        if (FEE_PERIOD_END_MS[config.fee_period] <= now + clockOffset) config.fee_period = feePeriodForNow();
+      }
+      refreshPricing(config, pricesLoaded || reviewing || Boolean(pendingPayload));
+      pricesLoaded = true;
       updateApplicationDeadline(config);
       updateStripeAvailability(config);
-      if (!config.turnstile_site_key) return;
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      script.defer = true;
-      script.onload = function () {
-        window.turnstile.render("#turnstile-slot", {
-          sitekey: config.turnstile_site_key,
-          callback(token) {
-            turnstileToken = token;
-          },
-        });
-      };
-      document.head.appendChild(script);
-    })
-    .catch(() => {
-      applyFeePeriod(feePeriodForNow(), feePeriodLabels);
-      updateApplicationDeadline({ application_open: applicationOpenForNow() });
-      updateStripeAvailability({ stripe_mode: "not_configured" });
-    });
+      loadTurnstile(config.turnstile_site_key);
+    } catch {
+      throw new Error("最新の料金を確認できませんでした。通信状況をご確認のうえ、もう一度お試しください。");
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
 
   companionCount.addEventListener("input", renderCompanions);
   applicationMode.addEventListener("change", updateApplicationMode);
@@ -235,12 +268,23 @@ import {
   updateApplicationMode();
   updatePlanDetails();
   updateFeePreview();
+  updateStripeAvailability({});
+  scheduleFeeChange();
+  refreshConfig().catch(() => setMessage("通信状況を確認してください。申込時に最新の料金を再確認します。", "error"));
+  window.addEventListener("focus", refreshOnReturn);
+  window.addEventListener("online", refreshOnReturn);
+  window.addEventListener("pageshow", (event) => { if (event.persisted) refreshOnReturn(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshOnReturn();
+  });
 
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (reviewApplicationButton.disabled) return;
+    reviewing = true;
     reviewApplicationButton.disabled = true;
     try {
+      await refreshConfig();
       if (!applicationOpen) throw new Error(applicationStatus === "coming_soon" ? REGISTRATION_STATUS_MESSAGE : "参加申込は2027年1月31日をもって締め切りました。変更や確認はFESTA事務局へお問い合わせください。");
       const payload = formPayload(new FormData(form));
       payload.client_submission_id = crypto.randomUUID();
@@ -281,6 +325,7 @@ import {
     } catch (error) {
       setMessage(error.message, "error");
     } finally {
+      reviewing = false;
       reviewApplicationButton.disabled = !applicationOpen;
     }
   });
@@ -288,6 +333,7 @@ import {
   editApplicationButton.addEventListener("click", async function () {
     await cancelBankPreview();
     pendingPayload = null;
+    feeChangeNotice.hidden = true;
     clearBankTransferPreview();
     resetTurnstile();
     confirmationPanel.hidden = true;
@@ -297,10 +343,9 @@ import {
     form.querySelector("input, select, textarea")?.focus({ preventScroll: true });
   });
 
-  confirmApplicationButton.addEventListener("click", submitConfirmedApplication);
-  confirmBankTransferButton.addEventListener("click", function () {
-    submitApplication("confirm_bank_transfer");
-  });
+  acknowledgeFeeChange.addEventListener("change", updatePaymentButtons);
+  confirmApplicationButton.addEventListener("click", () => submitConfirmedApplication(false));
+  confirmBankTransferButton.addEventListener("click", () => submitConfirmedApplication(true));
   changeToOnlinePaymentButton.addEventListener("click", function () {
     const onlineChoice = paymentChoiceInputs.find((input) => input.value === "online");
     if (onlineChoice) onlineChoice.checked = true;
@@ -590,13 +635,16 @@ import {
 
   function updatePlanDetails() {
     const support = supportPlanDetails[supportTier.value];
+    const discountNote = feePeriod.value === "regular"
+      ? "現在は通常申込期間です。卒部年度に応じた割引は引き続き適用されます。"
+      : "申込時期と卒部年度に応じて割引額を計算します。";
     if (support) {
       const discountedAmount = attendeePlanAmount(supportTier.value, ticketType.value, feePeriod.value, receptionAttendance.value);
       const ticketUnitAmount = danceTicketUnitAmount(supportTier.value);
       const donationEquivalent = ATTENDING_DONATION_EQUIVALENTS[supportTier.value] || 0;
       const staffExplanation = staffMode
         ? "<p>参加費15,000円から申込時期割引と卒部年度割引を引いた後、参加費相当分を50%にします。寄付相当額部分は割引しません。第一部のみの場合は、半額後に4,000円を控除します。</p>"
-        : "<p>申込時期割引と卒部年度割引を併用しています。</p>";
+        : `<p>${discountNote}</p>`;
       supportPlanDetail.innerHTML = `${planDetailMarkup(support)}<p><strong>寄付相当額：約${donationEquivalent.toLocaleString("ja-JP")}円</strong><br><small>基準参加費15,000円とダンスタイムチケット券面総額を除いた金額です。</small></p><p><strong>現在の割引・控除適用額：${discountedAmount.toLocaleString("ja-JP")}円</strong></p><p>通常参加分の300円券は別途配布しません。有料の大人同伴者には${ticketUnitAmount}円券を1枚配布し、当日の追加購入も原則として${ticketUnitAmount}円券です。</p>${staffExplanation}`;
     } else {
       const standardDanceTicket = publicTicketType(ticketType.value) === "obog" ? "300円券×3枚" : "300円券×2枚";
@@ -604,7 +652,7 @@ import {
       const standardAmount = attendeePlanAmount("none", ticketType.value, feePeriod.value, receptionAttendance.value);
       supportPlanDetail.innerHTML = staffMode
         ? `<h3>役員・当日お手伝い 通常参加</h3><p>参加費15,000円から申込時期割引と卒部年度割引を引いた後、参加費相当分を50%にします。第一部のみの場合は、半額後に4,000円を控除します。</p><p><strong>現在の割引・控除適用額：${staffAmount.toLocaleString("ja-JP")}円</strong></p><p>ダンスタイム用の${standardDanceTicket}が付きます。有料の大人同伴者には300円券を1枚配布し、当日の追加購入も原則として300円券です。</p>`
-        : `<h3>通常参加（基準額15,000円）</h3><p>申込時期割引・卒部年度割引を適用します。第一部のみの場合は、さらに4,000円を控除します。</p><p><strong>現在の割引・控除適用額：${standardAmount.toLocaleString("ja-JP")}円</strong></p><p>ダンスタイム用の${standardDanceTicket}が付きます。有料の大人同伴者には300円券を1枚配布し、当日の追加購入も原則として300円券です。</p>`;
+        : `<h3>通常参加（基準額15,000円）</h3><p>${discountNote}第一部のみの場合は、さらに4,000円を控除します。</p><p><strong>現在の割引・控除適用額：${standardAmount.toLocaleString("ja-JP")}円</strong></p><p>ダンスタイム用の${standardDanceTicket}が付きます。有料の大人同伴者には300円券を1枚配布し、当日の追加購入も原則として300円券です。</p>`;
     }
     const absent = absentPlanDetails[absentDonationTier.value];
     absentPlanDetail.innerHTML = absent ? planDetailMarkup(absent) : "";
@@ -633,6 +681,10 @@ import {
     confirmationMessage.hidden = true;
     clearBankTransferPreview();
     renderConfirmation(payload);
+    const onlineChoice = paymentChoiceInputs.find((input) => input.value === "online");
+    if (onlineChoice) onlineChoice.checked = true;
+    updateConfirmationPaymentChoice();
+    showFeeChange(payload);
     entryPanel.hidden = true;
     confirmationPanel.hidden = false;
     setStep("confirm");
@@ -640,78 +692,66 @@ import {
     document.getElementById("confirmation-title")?.focus({ preventScroll: true });
   }
 
-  async function submitConfirmedApplication() {
-    if (!pendingPayload) {
-      setConfirmationMessage("入力内容を再度確認してください。", "error");
-      return;
-    }
-
-    if (selectedConfirmationPaymentMethod() === "bank_transfer") {
-      await previewBankTransfer();
-      return;
-    }
-
-    await submitApplication(bankPreviewToken ? "switch_to_online" : "submit_online");
+  function needsFeeAcknowledgement() {
+    return !feeChangeNotice.hidden && !acknowledgeFeeChange.checked;
   }
 
-  async function previewBankTransfer() {
-    confirmApplicationButton.disabled = true;
-    editApplicationButton.disabled = true;
-    setConfirmationMessage("振込先を確認しています。まだ申込は確定しません...", "");
-
-    try {
-      if (!stripeAvailable) throw new Error("銀行振込は現在利用できません。時間をおいて再度お試しください。");
-      const payload = clonePendingPayload();
-      payload.action = "preview_bank_transfer";
-      payload.payment_method = "bank_transfer";
-      payload.turnstile_token = turnstileToken;
-      const result = await postApplication(payload);
-      bankPreviewToken = result.bank_preview_token;
-      bankPreviewDetails = result.bank_transfer_preview;
-      renderBankTransferPreview(bankPreviewDetails);
-      paymentChoice.hidden = true;
-      confirmationActions.hidden = true;
-      bankTransferPreview.hidden = false;
-      confirmationMessage.hidden = true;
-      setStep("payment");
-      bankTransferPreview.scrollIntoView({ behavior: "smooth", block: "start" });
-      document.getElementById("bank-transfer-preview-title")?.focus({ preventScroll: true });
-    } catch (error) {
-      resetTurnstile();
-      setConfirmationMessage(error.message, "error");
-    } finally {
-      confirmApplicationButton.disabled = false;
-      editApplicationButton.disabled = false;
-    }
+  function updatePaymentButtons() {
+    const blocked = paymentBusy || !applicationOpen || needsFeeAcknowledgement();
+    confirmApplicationButton.disabled = blocked;
+    confirmBankTransferButton.disabled = blocked;
+    editApplicationButton.disabled = paymentBusy;
+    changeToOnlinePaymentButton.disabled = paymentBusy;
+    paymentChoice.disabled = paymentBusy;
+    acknowledgeFeeChange.disabled = paymentBusy;
   }
 
-  async function submitApplication(action) {
-    if (!pendingPayload) {
-      setConfirmationMessage("入力内容を再度確認してください。", "error");
-      return;
-    }
-
+  async function submitConfirmedApplication(confirmBank) {
+    if (!pendingPayload || paymentBusy || needsFeeAcknowledgement()) return;
+    paymentBusy = true;
+    updatePaymentButtons();
     let applicationSaved = false;
-    confirmApplicationButton.disabled = true;
-    editApplicationButton.disabled = true;
-    confirmBankTransferButton.disabled = true;
-    changeToOnlinePaymentButton.disabled = true;
-    setStep("payment");
-    setConfirmationMessage("申込内容を送信しています...", "");
-
     try {
-      const payload = clonePendingPayload();
-      payload.action = action;
-      payload.payment_method = action === "confirm_bank_transfer" ? "bank_transfer" : "stripe";
-      if (action === "submit_online") payload.turnstile_token = turnstileToken;
-      if (action === "confirm_bank_transfer" || action === "switch_to_online") payload.bank_preview_token = bankPreviewToken;
-      if (!stripeAvailable) {
-        throw new Error("オンライン決済は現在準備中です。時間をおいて再度お試しいただくか、事務局へお問い合わせください。");
+      setConfirmationMessage("最新の料金を確認しています…", "");
+      await refreshConfig();
+      if (!applicationOpen) throw new Error("参加申込の受付は終了しました。");
+      if (needsFeeAcknowledgement()) {
+        confirmationMessage.hidden = true;
+        return;
       }
+      if (!stripeAvailable) throw new Error("現在お支払いを受け付けられません。時間をおいてもう一度お試しください。");
+
+      const preview = !confirmBank && selectedConfirmationPaymentMethod() === "bank_transfer";
+      const payload = clonePendingPayload();
+      payload.action = confirmBank ? "confirm_bank_transfer" : preview ? "preview_bank_transfer"
+        : bankPreviewToken ? "switch_to_online" : "submit_online";
+      payload.payment_method = confirmBank || preview ? "bank_transfer" : "stripe";
+      payload.expected_amount_jpy = calculateAmount(payload);
+      if (preview || payload.action === "submit_online") payload.turnstile_token = turnstileToken;
+      else payload.bank_preview_token = bankPreviewToken;
+
+      if (preview) {
+        setConfirmationMessage("振込先を確認しています。まだ申込は確定しません...", "");
+        const result = await postApplication(payload);
+        bankPreviewToken = result.bank_preview_token;
+        bankPreviewDetails = result.bank_transfer_preview;
+        renderBankTransferPreview(bankPreviewDetails);
+        feeChangeNotice.hidden = true;
+        paymentChoice.hidden = true;
+        confirmationActions.hidden = true;
+        bankTransferPreview.hidden = false;
+        confirmationMessage.hidden = true;
+        setStep("payment");
+        bankTransferPreview.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("bank-transfer-preview-title")?.focus({ preventScroll: true });
+        return;
+      }
+
+      setStep("payment");
+      setConfirmationMessage("申込内容を送信しています...", "");
       payload.pay_now = true;
       const result = await postApplication(payload);
       applicationSaved = true;
-
       if (result.payment?.checkoutUrl) {
         const checkoutUrl = new URL(result.payment.checkoutUrl, window.location.href);
         if (checkoutUrl.protocol !== "https:") {
@@ -733,13 +773,17 @@ import {
       setStep("complete");
       completionPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
-      setStep(action === "confirm_bank_transfer" ? "payment" : "confirm");
-      setConfirmationMessage(error.message, "error");
+      setStep(bankTransferPreview.hidden ? "confirm" : "payment");
+      if (needsFeeAcknowledgement()) confirmationMessage.hidden = true;
+      else setConfirmationMessage(error.message, "error");
+      if (!bankPreviewToken) resetTurnstile();
     } finally {
-      confirmApplicationButton.disabled = applicationSaved;
-      editApplicationButton.disabled = applicationSaved;
-      confirmBankTransferButton.disabled = applicationSaved;
-      changeToOnlinePaymentButton.disabled = applicationSaved;
+      if (!applicationSaved) {
+        paymentBusy = false;
+        checkFeeClock();
+        updatePaymentButtons();
+        if (needsFeeAcknowledgement()) feeChangeNotice.scrollIntoView({ block: "center" });
+      }
     }
   }
 
@@ -757,6 +801,9 @@ import {
     });
     const result = await response.json();
     if (!response.ok || !result.ok) {
+      if (result.error === "fee_changed" && FEE_PERIODS.includes(result.fee_period)) {
+        refreshPricing(result);
+      }
       if (result.application?.application_code) {
         throw new Error(`${safeApplicationErrorMessage(result)}\n受付番号: ${result.application.application_code}`);
       }
@@ -890,11 +937,6 @@ import {
     });
 
     confirmationSummary.replaceChildren(...groups.map(createConfirmationGroup));
-    const onlineChoice = paymentChoiceInputs.find((input) => input.value === "online");
-    if (onlineChoice) onlineChoice.checked = true;
-    paymentChoice.hidden = false;
-    confirmationActions.hidden = false;
-    updateConfirmationPaymentChoice();
   }
 
   function createConfirmationGroup(group) {
@@ -1007,10 +1049,95 @@ import {
   }
 
   function updateFeePreview() {
-    const data = new FormData(form);
-    const payload = formPayload(data);
-    const amount = calculateAmount(payload);
-    feePreview.textContent = `お支払い予定額: ${amount.toLocaleString("ja-JP")}円`;
+    const amount = calculateAmount(formPayload(new FormData(form)));
+    if (feeChange && feeChange.after !== amount) feeChange = null;
+    feePreview.textContent = `お支払い予定額 ${formatYen(amount)}`;
+    if (feeChange) {
+      const note = document.createElement("small");
+      note.textContent = `${feeChange.reason}変更前 ${formatYen(feeChange.before)}`;
+      feePreview.append(document.createElement("br"), note);
+    }
+  }
+
+  function showFeeChange(payload) {
+    acknowledgeFeeChange.checked = false;
+    feeChangeNotice.hidden = !feeChange || payload.coupon_applied || feeChange.after !== calculateAmount(payload);
+    if (!feeChangeNotice.hidden) {
+      const { reason, before, after, bank } = feeChange;
+      const amount = document.createElement("strong");
+      amount.textContent = `${formatYen(before)} → ${formatYen(after)}`;
+      feeChangeText.replaceChildren(reason, document.createElement("br"), "お支払い予定額 ", amount);
+      if (bank) feeChangeText.append(document.createElement("br"), "変更前の振込先は使用せず、振込先をもう一度ご確認ください。すでに振り込まれた場合は、事務局へご連絡ください。");
+    }
+    updatePaymentButtons();
+  }
+
+  // Reprice the existing form/confirmation without resetting attendee details,
+  // consent, coupon pricing or the selected payment method.
+  function refreshPricing(config, announce = true) {
+    if (!completionPanel.hidden) return;
+    const next = config.fee_period;
+    const version = config.pricing_version || activePricingVersion;
+    const previous = feePeriod.value;
+    if (previous !== next || version !== activePricingVersion) {
+      const current = pendingPayload || formPayload(new FormData(form));
+      const before = calculateAmount(current);
+      activePricingVersion = version;
+      companionFees = pricingConfig(version).companion_fees;
+      const updated = { ...current, pricing_version: version, fee_period: current.coupon_applied ? "early" : next };
+      const after = calculateAmount(updated);
+      if (announce && before !== after) {
+        const reason = previous === "year_end" && next === "regular" ? "早期申込割引が終了しました。" : "参加料金が変更されました。";
+        feeChange = { before, after, reason, bank: Boolean(bankPreviewToken) };
+      }
+      applyFeePeriod(next, config.fee_periods || feePeriodLabels);
+      if (pendingPayload) {
+        // A signed preview cannot be reused at another amount. Abandoned
+        // previews are handled by the existing funds-aware expiry cleanup.
+        if (before !== after && bankPreviewToken) {
+          clearBankTransferPreview();
+          resetTurnstile();
+          setStep("confirm");
+        }
+        if (!bankPreviewToken) pendingPayload = updated;
+        renderConfirmation(pendingPayload);
+        if (before !== after) {
+          confirmationMessage.hidden = true;
+          showFeeChange(pendingPayload);
+        }
+      }
+    }
+    scheduleFeeChange();
+  }
+
+  function scheduleFeeChange() {
+    window.clearTimeout(feeTimer);
+    const boundary = FEE_PERIOD_END_MS[feePeriod.value];
+    if (!boundary || !completionPanel.hidden) return;
+    const delay = boundary - (Date.now() + clockOffset);
+    // Keep long waits inside the browser's signed 32-bit timeout range.
+    feeTimer = window.setTimeout(() => {
+      if (paymentBusy) return; // The payment handler checks again on return.
+      if (checkFeeClock()) refreshConfig().catch(() => {});
+    }, Math.max(1, Math.min(delay, 86_400_000)));
+  }
+
+  function checkFeeClock() {
+    const period = feePeriodForNow();
+    if (FEE_PERIODS.indexOf(period) > FEE_PERIODS.indexOf(feePeriod.value)) {
+      refreshPricing({ fee_period: period });
+      return true;
+    }
+    scheduleFeeChange();
+    return false;
+  }
+
+  function refreshOnReturn() {
+    if (paymentBusy || !completionPanel.hidden) return;
+    checkFeeClock();
+    // Offline tabs still update at the boundary. A fresh successful config
+    // request is mandatory before any new confirmation or payment.
+    refreshConfig().catch(() => {});
   }
 
   function updateStripeAvailability(config) {
@@ -1038,7 +1165,7 @@ import {
   }
 
   function feePeriodForNow() {
-    return sharedFeePeriodForDate(new Date());
+    return sharedFeePeriodForDate(new Date(Date.now() + clockOffset));
   }
 
   function applicationOpenForNow() {
@@ -1048,11 +1175,12 @@ import {
   function updateApplicationDeadline(config) {
     applicationStatus = config.application_status || REGISTRATION_STATUS;
     applicationOpen = config.application_open ?? applicationOpenForNow();
-    reviewApplicationButton.disabled = !applicationOpen;
-    const checkoutCompleted = checkoutState.get("checkout") === "success";
+    reviewApplicationButton.disabled = reviewing || !applicationOpen;
+    updatePaymentButtons();
+    const checkoutCompleted = !completionPanel.hidden;
     registrationComingSoon.hidden = applicationOpen || checkoutCompleted;
     registrationSteps.hidden = !applicationOpen && !checkoutCompleted;
-    if (!checkoutCompleted) entryPanel.hidden = !applicationOpen;
+    if (!checkoutCompleted) entryPanel.hidden = !applicationOpen || Boolean(pendingPayload);
     if (!applicationOpen && applicationStatus !== "coming_soon" && !checkoutCompleted) {
       setMessage("参加申込は2027年1月31日をもって締め切りました。変更や確認はFESTA事務局へお問い合わせください。", "error");
     }

@@ -3893,6 +3893,11 @@ async function onRequestPost6({ request, env, waitUntil }) {
     if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(String(payload.client_submission_id || ""))) {
       payload.client_submission_id = crypto.randomUUID();
     }
+    // Compare the reviewed quote with server pricing, even when midnight falls
+    // between the browser's last config request and this POST.
+    const reviewedPeriod = payload.fee_period;
+    const reviewedAmount = payload.expected_amount_jpy;
+    delete payload.expected_amount_jpy;
     payload.fee_period = feePeriodForDate();
     payload.pricing_version = activePricingVersion(env);
     payload.pricing_effective_at = pricingEffectiveAt(env);
@@ -3934,11 +3939,25 @@ async function onRequestPost6({ request, env, waitUntil }) {
       delete payload.coupon_code;
       delete payload.coupon_applied;
     }
-    const db = requireDb(env);
-    scheduleExpiredBankTransferPreviewCleanup(waitUntil, env, db);
     payload.ticket_type = normalizeTicketType(payload.ticket_type);
     const companions = Array.isArray(payload.companions) ? payload.companions.filter((item) => item.full_name) : [];
+    const donationOnly = payload.ticket_type.startsWith("absent_donation_");
+    // A donation is independent of the fee period. Preserve its signed bank preview.
+    if (donationOnly && ["confirm_bank_transfer", "switch_to_online", "cancel_bank_preview"].includes(action)
+        && payload.bank_preview_token && FEE_PERIODS.includes(reviewedPeriod)) {
+      payload.fee_period = reviewedPeriod;
+    }
     let amount = lineItemsTotal(buildPaymentLineItems(payload, companions, payload.pricing_version));
+    const stalePeriod = reviewedPeriod && reviewedPeriod !== payload.fee_period && !donationOnly && !coupon.applied;
+    if (action !== "cancel_bank_preview" && (stalePeriod || (reviewedAmount !== undefined && reviewedAmount !== amount))) {
+      return json({
+        ok: false, error: "fee_changed", fee_period: payload.fee_period, pricing_version: payload.pricing_version,
+        amount_jpy: amount,
+        message: "お支払い予定額が変更されました。申込はまだ確定していません。ページを再読み込みして金額をご確認ください。"
+      }, { status: 409 });
+    }
+    const db = requireDb(env);
+    scheduleExpiredBankTransferPreviewCleanup(waitUntil, env, db);
     const couponPayloadHash = coupon.applied ? await bankPreviewPayloadHash(payload) : null;
     let couponClaim = null;
 
@@ -4453,6 +4472,7 @@ async function onRequestGet7({ env }) {
     application_status_message: REGISTRATION_STATUS_MESSAGE,
     application_open: isApplicationOpen(),
     application_deadline: APPLICATION_DEADLINE_ISO,
+    server_time_ms: Date.now(),
     fee_period: feePeriodForDate(),
     pricing_version: pricingVersion,
     pricing_effective_at: pricingEffectiveAt(env),

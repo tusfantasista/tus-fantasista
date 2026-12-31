@@ -218,7 +218,7 @@
                 <option value="attending">第一部FESTA＋第二部懇親会</option>
                 <option value="without_reception">第一部FESTAのみ（4,000円控除）</option>
               </select>
-              <p id="reception-attendance-help" class="crm-help">第一部のみの場合は、すべての参加プラン料金から4,000円を控除します。申込時期割引・卒部年度割引とも併用します。</p>
+              <p id="reception-attendance-help" class="crm-help">第一部のみの場合は、すべての参加プラン料金から4,000円を控除します。対象となる割引と併用できます。</p>
             </div>
             <div class="crm-field">
               <label for="companion_count">OBOG以外の同伴者人数 <span class="crm-required">必須</span></label>
@@ -565,6 +565,13 @@
             <button id="confirm-bank-transfer" class="crm-button" type="button">この銀行振込で申込を確定する</button>
           </div>
         </section>
+        <div id="fee-change-notice" class="crm-notice" hidden>
+          <p role="alert" id="fee-change-text"></p>
+          <label class="crm-check">
+            <input type="checkbox" id="acknowledge-fee-change" />
+            <span>変更後の金額を確認しました。</span>
+          </label>
+        </div>
         <div id="confirmation-actions" class="crm-confirmation-actions">
           <button id="edit-application" class="crm-button crm-button--ghost" type="button">入力内容を修正する</button>
           <button id="confirm-application" class="crm-button" type="button">この内容で申し込む</button>
@@ -637,7 +644,7 @@
       </div>
     </dialog>
     <footer class="crm-legal-footer"><a href="https://tus-fantasista.pages.dev/terms/">サイト利用条件</a><a href="../festa-60th/terms/">FESTA参加申込条件</a><a href="../festa-60th/legal/">特定商取引法に基づく表記</a><a href="../festa-60th/privacy/">プライバシーポリシー</a></footer>
-    <script type="module" src="../assets/js/festa60-register.js?v=20261111-2"></script>
+    <script type="module" src="../assets/js/festa60-register.js?v=20261231-1"></script>
     <script type="module" src="../assets/js/festa60-page-metrics.js?v=20261111-1"></script>
   </body>
 </html>
