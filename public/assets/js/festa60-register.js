@@ -635,15 +635,13 @@ import {
 
   function updatePlanDetails() {
     const support = supportPlanDetails[supportTier.value];
-    const discountNote = feePeriod.value === "regular"
-      ? "現在は通常申込期間です。卒部年度に応じた割引は引き続き適用されます。"
-      : "申込時期と卒部年度に応じて割引額を計算します。";
+    const discountNote = "卒部年度に応じた割引を適用します。";
     if (support) {
       const discountedAmount = attendeePlanAmount(supportTier.value, ticketType.value, feePeriod.value, receptionAttendance.value);
       const ticketUnitAmount = danceTicketUnitAmount(supportTier.value);
       const donationEquivalent = ATTENDING_DONATION_EQUIVALENTS[supportTier.value] || 0;
       const staffExplanation = staffMode
-        ? "<p>参加費15,000円から申込時期割引と卒部年度割引を引いた後、参加費相当分を50%にします。寄付相当額部分は割引しません。第一部のみの場合は、半額後に4,000円を控除します。</p>"
+        ? "<p>参加費15,000円から適用対象の割引を引いた後、参加費相当分を50%にします。寄付相当額部分は割引しません。第一部のみの場合は、半額後に4,000円を控除します。</p>"
         : `<p>${discountNote}</p>`;
       supportPlanDetail.innerHTML = `${planDetailMarkup(support)}<p><strong>寄付相当額：約${donationEquivalent.toLocaleString("ja-JP")}円</strong><br><small>基準参加費15,000円とダンスタイムチケット券面総額を除いた金額です。</small></p><p><strong>現在の割引・控除適用額：${discountedAmount.toLocaleString("ja-JP")}円</strong></p><p>通常参加分の300円券は別途配布しません。有料の大人同伴者には${ticketUnitAmount}円券を1枚配布し、当日の追加購入も原則として${ticketUnitAmount}円券です。</p>${staffExplanation}`;
     } else {
@@ -651,7 +649,7 @@ import {
       const staffAmount = staffMode ? staffParticipationAmount(ticketType.value, feePeriod.value, receptionAttendance.value) : null;
       const standardAmount = attendeePlanAmount("none", ticketType.value, feePeriod.value, receptionAttendance.value);
       supportPlanDetail.innerHTML = staffMode
-        ? `<h3>役員・当日お手伝い 通常参加</h3><p>参加費15,000円から申込時期割引と卒部年度割引を引いた後、参加費相当分を50%にします。第一部のみの場合は、半額後に4,000円を控除します。</p><p><strong>現在の割引・控除適用額：${staffAmount.toLocaleString("ja-JP")}円</strong></p><p>ダンスタイム用の${standardDanceTicket}が付きます。有料の大人同伴者には300円券を1枚配布し、当日の追加購入も原則として300円券です。</p>`
+        ? `<h3>役員・当日お手伝い 通常参加</h3><p>参加費15,000円から適用対象の割引を引いた後、参加費相当分を50%にします。第一部のみの場合は、半額後に4,000円を控除します。</p><p><strong>現在の割引・控除適用額：${staffAmount.toLocaleString("ja-JP")}円</strong></p><p>ダンスタイム用の${standardDanceTicket}が付きます。有料の大人同伴者には300円券を1枚配布し、当日の追加購入も原則として300円券です。</p>`
         : `<h3>通常参加（基準額15,000円）</h3><p>${discountNote}第一部のみの場合は、さらに4,000円を控除します。</p><p><strong>現在の割引・控除適用額：${standardAmount.toLocaleString("ja-JP")}円</strong></p><p>ダンスタイム用の${standardDanceTicket}が付きます。有料の大人同伴者には300円券を1枚配布し、当日の追加購入も原則として300円券です。</p>`;
     }
     const absent = absentPlanDetails[absentDonationTier.value];
@@ -673,7 +671,7 @@ import {
     attendanceTicketNotice.hidden = false;
     ticketType.value = "obog_staff";
     ticketTypeDisplay.value = "一般OBOG（11年目以上）／役員・当日お手伝い";
-    receptionAttendanceHelp.textContent = "役員・当日お手伝いは、参加費15,000円から申込時期割引と卒部年度割引を引いた後、参加費相当分を50%にします。第一部のみの場合は、半額後に4,000円を控除します。寄付相当額部分と同伴者料金には役員割引を適用しません。";
+    receptionAttendanceHelp.textContent = "役員・当日お手伝いは、参加費15,000円から適用対象の割引を引いた後、参加費相当分を50%にします。第一部のみの場合は、半額後に4,000円を控除します。寄付相当額部分と同伴者料金には役員割引を適用しません。";
   }
 
   function showConfirmation(payload) {
@@ -887,10 +885,10 @@ import {
         title: "参加・寄付内容",
         rows: [
           ["卒部区分（割引・チケット判定）", ticketTypeDisplay.value],
-          ["参加費区分", payload.coupon_applied ? `超早期クーポン適用${staffMode ? "／役員・当日お手伝い（参加費部分50%）" : ""}` : staffMode ? "役員・当日お手伝い（参加費部分50%）" : feePeriodDisplay.value],
+          ["参加費区分", payload.coupon_applied ? `クーポン適用${staffMode ? "／役員・当日お手伝い（参加費部分50%）" : ""}` : staffMode ? "役員・当日お手伝い（参加費部分50%）" : feePeriodDisplay.value],
           ...(payload.coupon_applied ? [["クーポンコード", payload.coupon_code]] : []),
           ["参加プラン", selectedLabel(supportTier)],
-          ["申込時期割引", applicationPeriodDiscount(payload.fee_period) ? `-${formatYen(applicationPeriodDiscount(payload.fee_period))}` : "割引なし"],
+          ...(applicationPeriodDiscount(payload.fee_period) ? [[payload.coupon_applied ? "クーポン割引" : "料金調整", `-${formatYen(applicationPeriodDiscount(payload.fee_period))}`]] : []),
           ["卒部年度割引", graduationDiscount(payload.ticket_type) ? `-${formatYen(graduationDiscount(payload.ticket_type))}` : "割引なし"],
           ["懇親会", selectedLabel(receptionAttendance)],
           ...companionRows,
@@ -1087,7 +1085,7 @@ import {
       const updated = { ...current, pricing_version: version, fee_period: current.coupon_applied ? "early" : next };
       const after = calculateAmount(updated);
       if (announce && before !== after) {
-        const reason = previous === "year_end" && next === "regular" ? "早期申込割引が終了しました。" : "参加料金が変更されました。";
+        const reason = "参加料金が変更されました。";
         feeChange = { before, after, reason, bank: Boolean(bankPreviewToken) };
       }
       applyFeePeriod(next, config.fee_periods || feePeriodLabels);

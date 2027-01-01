@@ -166,17 +166,14 @@
           <div id="support-plan-detail" class="crm-notice crm-notice--plain"></div>
 
           <div id="fee-period-section" class="crm-field">
-            <label for="fee_period_display">申込時期</label>
-            <input id="fee_period_display" value="判定中" readonly />
-            <input id="fee_period" name="fee_period" type="hidden" value="early" />
-            <p class="crm-help">申込時期と卒部年度による割引を自動計算します。</p>
+            <input id="fee_period_display" type="hidden" value="通常料金" />
+            <input id="fee_period" name="fee_period" type="hidden" value="regular" />
+            <p class="crm-help">卒部年度による割引を自動計算します。</p>
             <details class="crm-inline-disclosure">
               <summary>割引条件を詳しく見る</summary>
               <ul class="crm-help">
-                <li>2026年10月31日まで：各プランの基準価格から2,000円引き</li>
-                <li>2026年11月1日〜12月31日：各プランの基準価格から1,000円引き</li>
-                <li>卒部6〜10年目（OBOG6〜10年目／2016〜2020年度卒部）：さらに2,000円引き</li>
-                <li>卒部1〜5年目（OBOG1〜5年目／2021〜2025年度卒部）：さらに4,000円引き</li>
+                <li>卒部6〜10年目（OBOG6〜10年目／2016〜2020年度卒部）：2,000円引き</li>
+                <li>卒部1〜5年目（OBOG1〜5年目／2021〜2025年度卒部）：4,000円引き</li>
               </ul>
             </details>
           </div>
@@ -243,7 +240,7 @@
 
           <div id="absent-donation-section" class="crm-notice crm-notice--plain" hidden>
             <h3>欠席者向け寄付パッケージ</h3>
-            <p>FESTAを欠席し、寄付のみお申し込みになる方のパッケージです。申込時期による割引はありません。</p>
+            <p>FESTAを欠席し、寄付のみお申し込みになる方のパッケージです。</p>
             <div class="crm-field">
               <label for="absent_donation_tier">寄付パッケージ <span class="crm-required">必須</span></label>
               <select id="absent_donation_tier" name="absent_donation_tier">
@@ -644,7 +641,7 @@
       </div>
     </dialog>
     <footer class="crm-legal-footer"><a href="https://tus-fantasista.pages.dev/terms/">サイト利用条件</a><a href="../festa-60th/terms/">FESTA参加申込条件</a><a href="../festa-60th/legal/">特定商取引法に基づく表記</a><a href="../festa-60th/privacy/">プライバシーポリシー</a></footer>
-    <script type="module" src="../assets/js/festa60-register.js?v=20261231-1"></script>
+    <script type="module" src="../assets/js/festa60-register.js?v=20270101-1"></script>
     <script type="module" src="../assets/js/festa60-page-metrics.js?v=20261111-1"></script>
   </body>
 </html>

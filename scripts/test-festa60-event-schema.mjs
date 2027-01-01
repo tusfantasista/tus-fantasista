@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { buildEventOffers, buildEventPriceCopy, refreshEventSchema } from "../public/assets/js/festa60-event-schema.js";
-import { ticketLineAmount, feePeriodForDate, CURRENT_PRICING_VERSION } from "../public/assets/js/festa60-pricing.js";
+import { ticketLineAmount, CURRENT_PRICING_VERSION } from "../public/assets/js/festa60-pricing.js";
 
 const home = await fs.readFile("public/festa-60th/index.html", "utf8");
 const program = await fs.readFile("public/festa-60th/program/index.html", "utf8");
@@ -18,12 +18,13 @@ for (const performer of event.performer) {
 
 const cohorts = ["obog_5_under", "obog_6_10", "obog"];
 const receptions = ["attending", "without_reception"];
-// Independent expected fees at Japan-time boundaries, including the application deadline.
+// Once the public site has moved to regular prices, even an old browser clock
+// must not reintroduce expired offers. Historical calculation remains tested separately.
 const cases = [
-  ["2026-10-13T12:00:00+09:00", [9000, 5000, 11000, 7000, 13000, 9000], "2026-10-31"],
-  ["2026-10-31T23:59:59+09:00", [9000, 5000, 11000, 7000, 13000, 9000], "2026-10-31"],
-  ["2026-11-01T00:00:00+09:00", [10000, 6000, 12000, 8000, 14000, 10000], "2026-12-31"],
-  ["2026-12-31T23:59:59+09:00", [10000, 6000, 12000, 8000, 14000, 10000], "2026-12-31"],
+  ["2026-10-13T12:00:00+09:00", [11000, 7000, 13000, 9000, 15000, 11000], "2027-01-31"],
+  ["2026-10-31T23:59:59+09:00", [11000, 7000, 13000, 9000, 15000, 11000], "2027-01-31"],
+  ["2026-11-01T00:00:00+09:00", [11000, 7000, 13000, 9000, 15000, 11000], "2027-01-31"],
+  ["2026-12-31T23:59:59+09:00", [11000, 7000, 13000, 9000, 15000, 11000], "2027-01-31"],
   ["2027-01-01T00:00:00+09:00", [11000, 7000, 13000, 9000, 15000, 11000], "2027-01-31"],
   ["2027-01-31T23:59:59+09:00", [11000, 7000, 13000, 9000, 15000, 11000], "2027-01-31"],
 ];
@@ -49,8 +50,8 @@ for (const [date, prices, expiry] of cases) {
     assert.equal(offer.validThrough, `${expiry}T23:59:59+09:00`);
     assert.equal(offer.url, "https://tus-fantasista-festa60.pages.dev/festa60-register/");
     assert(home.includes('href="../festa60-register/"'), "Purchase URL is linked from the Event page");
-    assert.equal(offer.price, ticketLineAmount(cohorts[Math.floor(i / 2)], feePeriodForDate(now), receptions[i % 2], CURRENT_PRICING_VERSION), "Schema agrees with checkout prices");
-    assert.equal(offer.validFrom, "2026-08-30", "Sale opening date agrees with the public announcement; no time invented");
+    assert.equal(offer.price, ticketLineAmount(cohorts[Math.floor(i / 2)], "regular", receptions[i % 2], CURRENT_PRICING_VERSION), "Schema agrees with current regular checkout prices");
+    assert.equal(offer.validFrom, "2027-01-01", "Regular prices began January 1");
   }
   refreshEventSchema(scope, now);
   const rendered = JSON.parse(schemaElement.textContent);
@@ -79,4 +80,4 @@ assert(!/^Disallow:\s*\/festa60-register\/?\s*$/m.test(robots), "Google can craw
 assert(robots.includes("Disallow: /api/"), "API crawl restriction preserved");
 const register = await fs.readFile("festa60-public/festa60-register/index.html", "utf8");
 assert(register.includes('content="noindex,nofollow"'), "Registration stays out of search results");
-console.log("PASS FESTA Event: 5 published groups, 6 conditional offers, JST price/deadline boundaries, build fallback, crawlable noindex registration");
+console.log("PASS FESTA Event: 5 published groups, 6 conditional offers, regular-only public offers and JST deadline, build fallback, crawlable noindex registration");

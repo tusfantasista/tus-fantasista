@@ -1,6 +1,6 @@
 import {
   contextLimit, followupsFor, needsPrivateContact, normalizeQuestion, privateAnswer, publicFacts, publicFaq, questionLimit,
-} from "./festa60-faq-guide.js?v=20261212-2";
+} from "./festa60-faq-guide.js?v=20270101-1";
 
 const dialog = document.querySelector("#festa-chat");
 if (dialog && typeof dialog.showModal === "function") setupChat(dialog);

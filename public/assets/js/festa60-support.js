@@ -3,13 +3,10 @@ import {
   BASE_FEES,
   COHORTS,
   CURRENT_PRICING_VERSION,
-  FEE_PERIOD_LABELS,
-  FEE_PERIODS,
   FUNDRAISING_CONFIG,
   RECEPTION_ATTENDANCE,
   attendingPlanAmount,
   danceTicketBenefit,
-  feePeriodForDate,
   isApplicationOpen,
   noReceptionDiscount,
   ticketLineAmount,
@@ -67,9 +64,8 @@ function initializeSupportAnchors(scope) {
 
 function renderCurrentPrices(scope) {
   const now = new Date();
-  const currentPeriod = feePeriodForDate(now);
   const isOpen = isApplicationOpen(now);
-  const period = isOpen ? currentPeriod : "regular";
+  const period = "regular";
   const cohortKeys = ["obog", "obog_6_10", "obog_5_under"];
   const standardCells = [...scope.querySelectorAll("[data-support-current-amount]")];
   const planCells = [...scope.querySelectorAll("[data-support-current-plan]")];
@@ -90,13 +86,8 @@ function renderCurrentPrices(scope) {
   }
   if (!updates.length) return;
 
-  const periodLabels = {
-    early: "2026年10月31日までの申込料金",
-    year_end: "2026年11月1日〜12月31日の申込料金",
-    regular: "2027年1月1日〜1月31日の申込料金",
-  };
   updates.forEach(([element, amount]) => { element.textContent = formatCurrency(amount); });
-  setText(scope, "[data-support-current-period]", isOpen ? periodLabels[period] : "申込受付は終了しました（2027年1月の料金）");
+  setText(scope, "[data-support-current-period]", isOpen ? "2027年1月1日〜1月31日の参加料金" : "申込受付は終了しました（2027年1月の料金）");
   scope.querySelectorAll("[data-support-current-closed-note]").forEach((element) => { element.hidden = isOpen; });
   scope.querySelectorAll("[data-support-apply]").forEach((element) => { element.hidden = !isOpen; });
   scope.querySelectorAll("[data-support-current-loaded]").forEach((element) => { element.hidden = false; });
@@ -106,8 +97,7 @@ function renderCurrentPrices(scope) {
 function initializeCalculator(form) {
   const cohortSelect = form.querySelector("#support-cohort");
   const receptionSelect = form.querySelector("#support-reception");
-  const periodSelect = form.querySelector("#support-period");
-  if (!cohortSelect || !receptionSelect || !periodSelect) return;
+  if (!cohortSelect || !receptionSelect) return;
 
   const scope = form.closest("main") || form;
   const cohortLabels = {
@@ -117,12 +107,10 @@ function initializeCalculator(form) {
   };
   const planBases = { standard: BASE_FEES.obog.regular, ...ATTENDING_PLAN_TOTALS };
 
-  periodSelect.value = feePeriodForDate(new Date());
-
   function updatePrices() {
     const cohort = Object.hasOwn(cohortLabels, cohortSelect.value) ? cohortSelect.value : "";
     const reception = RECEPTION_ATTENDANCE.includes(receptionSelect.value) ? receptionSelect.value : "attending";
-    const period = FEE_PERIODS.includes(periodSelect.value) ? periodSelect.value : feePeriodForDate(new Date());
+    const period = "regular";
     const planAmounts = { ...planBases };
 
     if (cohort) {
@@ -135,13 +123,11 @@ function initializeCalculator(form) {
     setText(scope, "[data-support-total]", cohort ? formatCurrency(planAmounts.standard) : "—");
     setText(scope, "[data-support-price-heading]", cohort ? "あなたの料金" : "基準料金（FESTA＋懇親会）");
     setText(scope, "[data-support-conditions]", cohort
-      ? `${cohortLabels[cohort]}／${reception === "attending" ? "FESTA＋懇親会" : "FESTAのみ"}／${FEE_PERIOD_LABELS[period]}`
+      ? `${cohortLabels[cohort]}／${reception === "attending" ? "FESTA＋懇親会" : "FESTAのみ"}`
       : "卒部年度を選ぶと、割引後の本人料金を確認できます。");
 
-    const periodDiscount = BASE_FEES.obog.regular - BASE_FEES.obog[period];
     const cohortDiscount = cohort ? BASE_FEES.obog[period] - BASE_FEES[cohort][period] : 0;
     const discounts = [
-      ["申込時期", periodDiscount],
       ["卒部年次", cohortDiscount],
       ["FESTAのみ", noReceptionDiscount(reception, CURRENT_PRICING_VERSION)],
     ].filter(([, amount]) => amount > 0).map(([label, amount]) => `${label} ${formatCurrency(amount)}引き`);
@@ -166,7 +152,7 @@ function initializeCalculator(form) {
   }
 
   updatePrices();
-  [cohortSelect, receptionSelect, periodSelect].forEach((select) => select.addEventListener("change", updatePrices));
+  [cohortSelect, receptionSelect].forEach((select) => select.addEventListener("change", updatePrices));
   form.addEventListener("submit", (event) => { event.preventDefault(); });
   form.hidden = false;
   scope.querySelectorAll("[data-support-calculator-fallback]").forEach((element) => { element.hidden = true; });
