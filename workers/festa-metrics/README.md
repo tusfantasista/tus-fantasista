@@ -14,3 +14,11 @@ node staging/config.mjs 新規D1のUUID 専用KVのID 1時間以内の失効Unix
 ## 本番用の参考設定（別途承認が必要）
 専用KVと本番D1を指定する configure.mjs production は外部向けAPIを生成するため、今回のテストでは使用禁止。collectorにSTRIPE_READ_KEY、APIにSUMMARY_KEYを個別に設定する。
 本番APIのホスト名（例 festa-metrics-api.example.workers.dev）のみを、台帳正本の scripts/metrics.host に改行1行で設定。Macのキーチェーンに `/usr/bin/security add-generic-password -s FESTA60-Metrics-Read -a 実際のホスト名 -w` でAPI鍵のみ対話入力。API鍵ではD1やStripeへ接続できない。キーチェーンのアクセス許可を全アプリに付けない。正本で `node scripts/client.mjs` を朝の有効期間に検証。設定撤回時はAPIとCronを停止し、専用Secrets・キーチェーン項目を失効させる。
+
+## 30日間の日別集計
+
+archive.mjs は外部URLなし、既存の集計用KVだけをバインドする。毎日08:01、08:16、08:46、09:16（日本時間）に実行する。UTCの指定は 1,16,46 23 * * * と 16 0 * * * 。07:40以降の当日分だけを有効時間内に検査する。日付ごとの初回保存から30日で消去し、再試行で延長しない。公開集計の障害時は検証済みの内部集計を保護して次回に再試行する。D1への直接接続や追加の決済キーは不要。
+
+api.mjs の GET /v1/archive/YYYY-MM-DD は既存の認証と失効時刻を継承し、署名には日付を含める。通常の /v1/summary の2時間制限を維持する。既存のMacキーチェーンからのみ署名する archive-client.mjs をMacの日次処理に配置する。利用開始日が記録されるまで履歴取得は無効。検証日と復帰後の取込日を区別し、過去値を今日の実績に使わない。
+
+テストは node --test test.mjs staging/test.mjs archive.test.mjs 。クラウド試験では staging/archive-check.mjs を独立した非公開の一時スケジュールで実行し、テスト専用KVと合成データだけを使う。試験データは1時間以内で失効する。停止時は新設した保存ジョブのトリガーだけを外し、APIを変更前のバージョンに戻す。既存の集計と公開サイトの設定は維持する。
